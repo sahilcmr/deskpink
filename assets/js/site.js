@@ -1,0 +1,321 @@
+/* Desk Pink website interactions. Plain JavaScript, no libraries. */
+(() => {
+  const C = window.DESK_PINK || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const body = document.body;
+  const REGION = body.dataset.region || "sa";
+  const REGION_NAME = { sa: "Saudi Arabia", uae: "UAE", global: "Global" }[REGION];
+  const state = { cr: "", activity: "", pkg: "", plan: "yearly", docs: [], need: [] };
+  const fmtN = n => Math.round(n).toLocaleString("en-US");
+  const fmtD = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  /* 1. Header: hide the region bar on scroll, thin reading progress line */
+  const head = $(".site-head"), bar = $(".progress");
+  const onScroll = () => {
+    const y = scrollY;
+    head && head.classList.toggle("scrolled", y > 40);
+    if (y < 300) $$(".nav ul a.on").forEach(l => l.classList.remove("on"));
+    if (bar) {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    }
+    rail();
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+
+  /* 2. Region switcher: the white pill follows the pointer and rests on the current region */
+  $$(".regions").forEach(r => {
+    const pill = $(".pill", r), on = $("a.on", r);
+    const move = a => { if (!a || !pill) return; pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px"; };
+    requestAnimationFrame(() => move(on));
+    document.fonts && document.fonts.ready.then(() => move(on));
+    $$("a", r).forEach(a => {
+      a.addEventListener("mouseenter", () => move(a));
+      a.addEventListener("focus", () => move(a));
+      a.addEventListener("click", () => { try { localStorage.setItem("dp-region", a.dataset.r); } catch (e) {} });
+    });
+    r.addEventListener("mouseleave", () => move(on));
+    addEventListener("resize", () => move(on));
+  });
+
+  /* 3. Local time in the region bar */
+  const clock = $("[data-clock]");
+  if (clock) {
+    const tz = clock.dataset.clock;
+    const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+    const tick = () => { clock.textContent = f.format(new Date()); };
+    tick(); setInterval(tick, 20000);
+  }
+
+  /* 4. Reveal on scroll, and count-up numbers */
+  const countUp = el => {
+    const to = +el.dataset.count, dur = 1200, t0 = performance.now();
+    if (reduce) { el.textContent = fmtN(to); return; }
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmtN(to * e);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    $$("[data-count]", e.target).forEach(countUp);
+    if (e.target.matches("[data-count]")) countUp(e.target);
+    io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  $$(".rv, .hero-media").forEach(el => io.observe(el));
+
+  /* 5. Lead forms: two fields, chips, live Ejar card, WhatsApp hand-off */
+  const forms = $$("[data-form]");
+  const idLabel = form => ($("[name=cr]", form).closest(".field").querySelector("label") || {}).textContent || "Registration number";
+  const message = form => {
+    const L = ["Hello Desk Pink, I'd like to start.", "", `Region: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `Activity: ${state.activity}`];
+    if (state.pkg) L.push(`Package: ${state.pkg}`);
+    if (state.docs.length) L.push(`Documents ready: ${state.docs.length} of 5`);
+    if (state.need.length) L.push(`Looking for: ${state.need.join(", ")}`);
+    return L.join("\n");
+  };
+  const waUrl = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+  const mailUrl = text => `mailto:${C.email}?subject=${encodeURIComponent("Desk Pink " + REGION_NAME + ": new enquiry")}&body=${encodeURIComponent(text)}`;
+
+  const sync = (name, value, from) => {
+    state[name === "cr" ? "cr" : "activity"] = value;
+    forms.forEach(f => {
+      const i = $(`[name=${name}]`, f);
+      if (i && i !== from) i.value = value;
+      if (name === "activity") $$(".chip", f).forEach(c => c.classList.toggle("on", c.dataset.v === value));
+    });
+    live(name);
+  };
+
+  const liveEls = { cr: $$('[data-live="cr"]'), activity: $$('[data-live="activity"]'), pkg: $$('[data-live="pkg"]'), status: $$('[data-live="status"]') };
+  const live = changed => {
+    const put = (els, v, empty) => els.forEach(el => {
+      el.textContent = v || el.dataset.empty || empty;
+      el.classList.toggle("empty", !v);
+      if (v && changed) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    });
+    put(liveEls.cr, state.cr, "Your CR number");
+    put(liveEls.activity, state.activity, "Your activity");
+    put(liveEls.pkg, state.pkg ? state.pkg.split(" · ")[0].replace("Ejar ", "") : "", "Office, Riyadh");
+    const ready = state.cr.trim().length >= 4 && state.activity.trim().length >= 2;
+    liveEls.status.forEach(t => { t.textContent = ready ? "Ready to start" : "Draft"; t.classList.toggle("pink", ready); });
+  };
+
+  const valid = form => {
+    let ok = true;
+    const cr = $("[name=cr]", form), act = $("[name=activity]", form);
+    const crOk = /\d/.test(cr.value) && cr.value.trim().length >= 4;
+    const actOk = act.value.trim().length >= 2;
+    cr.closest(".field").classList.toggle("bad", !crOk);
+    act.closest(".field").classList.toggle("bad", !actOk);
+    if (!crOk) { cr.focus(); ok = false; } else if (!actOk) { act.focus(); ok = false; }
+    return ok;
+  };
+
+  forms.forEach(form => {
+    $$("input[name]", form).forEach(i => i.addEventListener("input", () => {
+      i.closest(".field").classList.remove("bad");
+      sync(i.name, i.value, i);
+    }));
+    $$(".chip", form).forEach(c => c.addEventListener("click", () => {
+      const v = c.dataset.v, act = $("[name=activity]", form);
+      if (v === "Other") { sync("activity", "", null); act.value = ""; act.focus(); return; }
+      act.closest(".field").classList.remove("bad");
+      sync("activity", v, null);
+    }));
+    const unpick = $("[data-unpick]", form);
+    unpick && unpick.addEventListener("click", () => setPkg(""));
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!valid(form)) return;
+      const text = message(form);
+      const wa = waUrl(text);
+      window.open(wa, "_blank", "noopener");
+      if (C.formEndpoint) {
+        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
+      }
+      $$("[data-wa]", form).forEach(a => a.href = wa);
+      $$("[data-mail]", form).forEach(a => a.href = mailUrl(text));
+      form.classList.add("sent");
+    });
+    const edit = $(".edit", form);
+    edit && edit.addEventListener("click", () => { form.classList.remove("sent"); $("[name=cr]", form).focus(); });
+  });
+
+  /* 6. Package picks from the price cards carry into the form */
+  const setPkg = v => {
+    state.pkg = v;
+    forms.forEach(f => {
+      const p = $(".picked", f); if (!p) return;
+      p.classList.toggle("show", !!v);
+      $("[data-picked]", p).textContent = v ? `Package: ${v}` : "";
+    });
+    live("pkg");
+  };
+  const goStart = () => {
+    const f = $("#start"); if (!f) return;
+    f.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    setTimeout(() => { const empty = $$("input[name]", f).find(i => !i.value); (empty || $("[type=submit]", f)).focus({ preventScroll: true }); }, reduce ? 0 : 650);
+  };
+  $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
+    const plan = b.closest("[data-name]");
+    setPkg(`${plan.dataset.name} · ${state.plan === "yearly" ? "paid yearly" : "paid quarterly"}`);
+    goStart();
+  }));
+  $$("[data-go]").forEach(b => b.addEventListener("click", e => {
+    const t = $(b.dataset.go); if (!t) return;
+    e.preventDefault();
+    if (b.dataset.go === "#start") goStart(); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }));
+
+  /* 7. Yearly / quarterly toggle with a sliding pill and number tween */
+  const tg = $(".toggle");
+  if (tg) {
+    const pill = $(".pill", tg);
+    const place = b => { pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; };
+    const tween = (el, to) => {
+      const from = +(el.dataset.v || to); el.dataset.v = to;
+      if (reduce || from === to) { el.textContent = fmtN(to); return; }
+      const t0 = performance.now(), dur = 700;
+      const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const apply = plan => {
+      state.plan = plan;
+      $$("button", tg).forEach(b => { const on = b.dataset.plan === plan; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (on) place(b); });
+      $$(".plan[data-name]").forEach(p => {
+        const y = plan === "yearly";
+        tween($("[data-amt]", p), +(y ? p.dataset.yearly : p.dataset.quarterly));
+        $("[data-per]", p).textContent = y ? "a year, paid on signing" : "a quarter, the first on signing";
+        $("[data-per2]", p).textContent = `SAR ${fmtN(+(y ? p.dataset.ym : p.dataset.qm))} a month`;
+      });
+      if (state.pkg) setPkg(state.pkg.replace(/paid (yearly|quarterly)/, y => plan === "yearly" ? "paid yearly" : "paid quarterly"));
+    };
+    $$("button", tg).forEach(b => b.addEventListener("click", () => apply(b.dataset.plan)));
+    requestAnimationFrame(() => place($("button.on", tg)));
+    document.fonts && document.fonts.ready.then(() => place($("button.on", tg)));
+    addEventListener("resize", () => place($("button.on", tg)));
+  }
+
+  /* 8. Document checklist */
+  const checks = $$(".check input");
+  if (checks.length) {
+    const meter = $(".meter .bar i"), cap = $("[data-ready]");
+    const upd = () => {
+      state.docs = checks.filter(c => c.checked).map(c => c.value);
+      const n = state.docs.length;
+      meter.style.width = (n / checks.length * 100) + "%";
+      cap.textContent = `${n} of ${checks.length}`;
+    };
+    checks.forEach(c => c.addEventListener("change", upd)); upd();
+  }
+
+  /* 9. Needs (UAE and Global pages): pick what you are looking for */
+  $$("[data-need]").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.need, i = state.need.indexOf(v);
+    if (b.dataset.only) { state.need = [v]; goStart(); return; }
+    i < 0 ? state.need.push(v) : state.need.splice(i, 1);
+    b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+  }));
+
+  /* 10. CR confirmation calculator, with a year dial */
+  const dial = $("#cr-dial");
+  if (dial) {
+    const svg = $("svg", dial), N = 73, C0 = 170, RO = 158, RI = 132;
+    const ticks = [];
+    for (let k = 0; k < N; k++) {
+      const a = -Math.PI / 2 + 2 * Math.PI * (k + .5) / N;
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", C0 + RI * Math.cos(a)); l.setAttribute("y1", C0 + RI * Math.sin(a));
+      l.setAttribute("x2", C0 + RO * Math.cos(a)); l.setAttribute("y2", C0 + RO * Math.sin(a));
+      l.setAttribute("stroke", "#DCD3C7"); l.setAttribute("stroke-width", "3");
+      l.style.transitionDelay = (k * 9) + "ms";
+      svg.appendChild(l); ticks.push(l);
+    }
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", C0); dot.setAttribute("cy", C0 - RO - 10); dot.setAttribute("r", 6); dot.setAttribute("fill", "#E8236F");
+    svg.appendChild(dot);
+    const inp = $("#cr-date"), out = k => $(`[data-r="${k}"]`), warn = $("#cr-warn");
+    const big = $("#cr-days"), capn = $("#cr-cap");
+    const addY = (d, n) => { const r = new Date(d); r.setFullYear(d.getFullYear() + n); if (r.getDate() !== d.getDate()) r.setDate(0); return r; };
+    const addD = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+    inp.max = new Date().toISOString().slice(0, 10);
+    const run = () => {
+      warn.classList.remove("show");
+      if (!inp.value) return;
+      const [y, m, d] = inp.value.split("-").map(Number);
+      const reg = new Date(y, m - 1, d), today = new Date(); today.setHours(0, 0, 0, 0);
+      if (reg > today) { warn.textContent = "That date is in the future. Add the date your CR was registered."; warn.classList.add("show"); return; }
+      let k = 1; while (addY(reg, k) < today) k++;
+      const next = addY(reg, k), prev = addY(reg, k - 1);
+      const left = Math.round((next - today) / 864e5), share = (today - prev) / (next - prev);
+      out("next").textContent = fmtD(next);
+      out("suspend").textContent = fmtD(addD(next, 90));
+      out("left").textContent = left === 0 ? "Due today" : `${fmtN(left)} days`;
+      out("reg").textContent = fmtD(reg);
+      big.textContent = fmtN(left); capn.textContent = left === 1 ? "day until your CR confirmation" : "days until your CR confirmation";
+      ticks.forEach((t, i) => t.setAttribute("stroke", i < Math.round(share * N) ? "#38363D" : "#DCD3C7"));
+      if (k > 1 && today <= addD(prev, 90)) {
+        warn.textContent = `Your last due date was ${fmtD(prev)}. If you haven't confirmed it yet, do it before ${fmtD(addD(prev, 90))}.`;
+        warn.classList.add("show");
+      }
+    };
+    inp.addEventListener("change", run); inp.addEventListener("input", run);
+  }
+
+  /* 11. Setup rail fills as you scroll through the steps */
+  const steps = $(".steps"), railFill = steps && $(".rail i", steps), stepEls = steps ? $$(".step", steps) : [];
+  function rail() {
+    if (!steps) return;
+    const r = steps.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(0, Math.min(1, (vh * 0.72 - r.top) / (r.height * 0.9)));
+    railFill.style.setProperty("--p", p.toFixed(3));
+    stepEls.forEach((s, i) => s.classList.toggle("lit", p >= i / (stepEls.length - 1) - 0.02));
+  }
+
+  /* 12. Gentle depth on hover for the illustration cards and the hero photo */
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    $$("[data-tilt]").forEach(box => {
+      const layers = $$("[data-depth]", box);
+      box.addEventListener("mousemove", e => {
+        const r = box.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+        layers.forEach(l => { const d = +l.dataset.depth; l.style.transform = `translate3d(${dx * d}px, ${dy * d}px, 0)`; });
+      });
+      box.addEventListener("mouseleave", () => layers.forEach(l => l.style.transform = ""));
+    });
+  }
+
+  /* 13. Mobile menu and the floating Start now bar */
+  const nav = $(".nav"), mb = $(".menu-btn");
+  mb && mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  $$(".nav ul a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb && mb.setAttribute("aria-expanded", "false"); }));
+  const mbar = $(".mbar");
+  if (mbar) {
+    const seen = new Set();
+    const mo = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      mbar.classList.toggle("show", seen.size === 0 && scrollY > 400);
+    });
+    $$("[data-form], .hero").forEach(el => mo.observe(el));
+    addEventListener("scroll", () => mbar.classList.toggle("show", seen.size === 0 && scrollY > 400), { passive: true });
+  }
+  $$("[data-wa-direct]").forEach(a => a.href = waUrl(`Hello Desk Pink (${REGION_NAME}), I have a question.`));
+
+  /* 14. Nav highlights the section in view */
+  const links = $$(".nav ul a[href^='#']");
+  if (links.length) {
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(a => { const s = $(a.getAttribute("href")); s && so.observe(s); });
+  }
+
+  live(); onScroll();
+})();
