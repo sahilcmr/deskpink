@@ -7,7 +7,8 @@
   const body = document.body;
   const REGION = body.dataset.region || "sa";
   const REGION_NAME = { sa: "Saudi Arabia", uae: "UAE", global: "Global" }[REGION];
-  const state = { cr: "", activity: "", pkg: "", plan: "yearly", docs: [], need: [] };
+  const TOPIC = body.dataset.topic || "";
+  const state = { cr: "", activity: "", code: "", pkg: "", plan: "yearly", docs: [], need: [] };
   const fmtN = n => Math.round(n).toLocaleString("en-US");
   const fmtD = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -25,29 +26,20 @@
   };
   addEventListener("scroll", onScroll, { passive: true });
 
-  /* 2. Region switcher: the white pill follows the pointer and rests on the current region */
-  $$(".regions").forEach(r => {
-    const pill = $(".pill", r), on = $("a.on", r);
-    const move = a => { if (!a || !pill) return; pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px"; };
-    requestAnimationFrame(() => move(on));
-    document.fonts && document.fonts.ready.then(() => move(on));
-    $$("a", r).forEach(a => {
-      a.addEventListener("mouseenter", () => move(a));
-      a.addEventListener("focus", () => move(a));
-      a.addEventListener("click", () => { try { localStorage.setItem("dp-region", a.dataset.r); } catch (e) {} });
+  /* 2. Region menu: the flag next to the logo opens Saudi Arabia, UAE and Global */
+  $$("[data-region]").forEach(box => {
+    const btn = $(".region-btn", box);
+    const set = open => { box.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+    btn.addEventListener("click", e => { e.stopPropagation(); set(!box.classList.contains("open")); if (box.classList.contains("open")) { const a = $(".region-menu a.on", box) || $(".region-menu a", box); a && a.focus({ preventScroll: true }); } });
+    document.addEventListener("click", e => { if (!box.contains(e.target)) set(false); });
+    box.addEventListener("keydown", e => {
+      const items = $$(".region-menu a", box), i = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { set(false); btn.focus(); }
+      if (e.key === "ArrowDown" && box.classList.contains("open")) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === "ArrowUp" && box.classList.contains("open")) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     });
-    r.addEventListener("mouseleave", () => move(on));
-    addEventListener("resize", () => move(on));
+    $$(".region-menu a", box).forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("dp-region", a.getAttribute("href")); } catch (err) {} }));
   });
-
-  /* 3. Local time in the region bar */
-  const clock = $("[data-clock]");
-  if (clock) {
-    const tz = clock.dataset.clock;
-    const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
-    const tick = () => { clock.textContent = f.format(new Date()); };
-    tick(); setInterval(tick, 20000);
-  }
 
   /* 4. Reveal on scroll, and count-up numbers */
   const countUp = el => {
@@ -70,10 +62,62 @@
   $$(".rv, .hero-media").forEach(el => io.observe(el));
 
   /* 5. Lead forms: two fields, chips, live Ejar card, WhatsApp hand-off */
+
+  /* Activity dropdown: search the full list, pick one, or choose Other and type your own */
+  const ACTS = window.DP_ACTIVITIES || [];
+  const esc = t => String(t).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  function initCombo(form) {
+    const box = $("[data-combo]", form); if (!box) return;
+    const input = $("input", box), list = $(".combo-list", box);
+    let active = -1, opts = [];
+    const open = on => { box.classList.toggle("open", on); input.setAttribute("aria-expanded", on); if (!on) { active = -1; input.removeAttribute("aria-activedescendant"); } };
+    const render = q => {
+      const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const W = window.DP_ACT_WORDS || {};
+      const hit = (g, it) => terms.every(t => (it[1] + " " + it[0] + " " + g + " " + (W[it[0]] || "")).toLowerCase().includes(t));
+      let html = "", n = 0, seen = new Set();
+      ACTS.forEach(g => {
+        const items = g.items.filter(it => hit(g.group, it) && !(terms.length && g.group === "Popular"));
+        const rows = items.filter(it => !terms.length || !seen.has(it[0] + it[1]));
+        if (!rows.length) return;
+        html += `<div class="cg-h">${esc(g.group)}</div>`;
+        rows.forEach(it => { seen.add(it[0] + it[1]); html += `<div class="opt" role="option" id="${input.id}-o${n++}" data-v="${esc(it[1])}" data-code="${it[0]}"><span>${esc(it[1])}</span><em>${it[0]}</em></div>`; });
+      });
+      if (!n) html += `<div class="combo-empty">No match in the list. Keep your own words, or choose Other.</div>`;
+      html += `<div class="opt other" role="option" id="${input.id}-o${n}" data-other="1"><span>Other: I’ll type my activity</span></div>`;
+      if (REGION === "sa") html += `<div class="combo-note">From the Saudi activity classification (ISIC4). Pick the closest match.</div>`;
+      list.innerHTML = html; opts = $$(".opt", list); active = -1;
+    };
+    const mark = i => {
+      opts.forEach(o => o.classList.remove("active"));
+      active = i; const o = opts[i]; if (!o) return;
+      o.classList.add("active"); input.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" });
+    };
+    const choose = o => {
+      if (!o) return;
+      box.classList.remove("bad");
+      if (o.dataset.other) { sync("activity", "", input); input.value = ""; input.placeholder = "Type your activity"; open(false); input.focus(); return; }
+      input.value = o.dataset.v; input.dataset.typed = ""; sync("activity", o.dataset.v, input, o.dataset.code); open(false);
+    };
+    input.addEventListener("focus", () => { render(input.dataset.typed ? input.value : ""); open(true); });
+    input.addEventListener("click", () => { if (!box.classList.contains("open")) { render(""); open(true); } });
+    input.addEventListener("input", () => { input.dataset.typed = "1"; render(input.value); open(true); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (!box.classList.contains("open")) { render(""); open(true); } mark(Math.min(active + 1, opts.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(active - 1, 0)); }
+      else if (e.key === "Enter" && box.classList.contains("open") && active >= 0) { e.preventDefault(); choose(opts[active]); }
+      else if (e.key === "Escape") open(false);
+    });
+    list.addEventListener("mousedown", e => { const o = e.target.closest(".opt"); if (o) { e.preventDefault(); choose(o); } });
+    document.addEventListener("click", e => { if (!box.contains(e.target)) open(false); });
+  }
+
   const forms = $$("[data-form]");
   const idLabel = form => ($("[name=cr]", form).closest(".field").querySelector("label") || {}).textContent || "Registration number";
   const message = form => {
-    const L = ["Hello Desk Pink, I'd like to start.", "", `Region: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `Activity: ${state.activity}`];
+    const hello = TOPIC === "solutions" ? "Hello Desk Pink, I'd like to talk about branding and marketing." : "Hello Desk Pink, I'd like to start.";
+    const act = state.code ? `${state.activity} (ISIC ${state.code})` : state.activity;
+    const L = [hello, "", `Region: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `Activity: ${act}`];
     if (state.pkg) L.push(`Package: ${state.pkg}`);
     if (state.docs.length) L.push(`Documents ready: ${state.docs.length} of 5`);
     if (state.need.length) L.push(`Looking for: ${state.need.join(", ")}`);
@@ -82,12 +126,11 @@
   const waUrl = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
   const mailUrl = text => `mailto:${C.email}?subject=${encodeURIComponent("Desk Pink " + REGION_NAME + ": new enquiry")}&body=${encodeURIComponent(text)}`;
 
-  const sync = (name, value, from) => {
-    state[name === "cr" ? "cr" : "activity"] = value;
+  const sync = (name, value, from, code) => {
+    if (name === "cr") state.cr = value; else { state.activity = value; state.code = code || ""; }
     forms.forEach(f => {
       const i = $(`[name=${name}]`, f);
       if (i && i !== from) i.value = value;
-      if (name === "activity") $$(".chip", f).forEach(c => c.classList.toggle("on", c.dataset.v === value));
     });
     live(name);
   };
@@ -122,14 +165,9 @@
       i.closest(".field").classList.remove("bad");
       sync(i.name, i.value, i);
     }));
-    $$(".chip", form).forEach(c => c.addEventListener("click", () => {
-      const v = c.dataset.v, act = $("[name=activity]", form);
-      if (v === "Other") { sync("activity", "", null); act.value = ""; act.focus(); return; }
-      act.closest(".field").classList.remove("bad");
-      sync("activity", v, null);
-    }));
+    initCombo(form);
     const unpick = $("[data-unpick]", form);
-    unpick && unpick.addEventListener("click", () => setPkg(""));
+    unpick && unpick.addEventListener("click", () => { if (state.pkg) setPkg(""); else { state.need = []; $$("[data-need].on").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); const h = $(".pick-hint", b); if (h) h.textContent = "Tap to add"; }); forms.forEach(f => $(".picked", f).classList.remove("show")); } });
     form.addEventListener("submit", e => {
       e.preventDefault();
       if (!valid(form)) return;
@@ -222,6 +260,8 @@
     if (b.dataset.only) { state.need = [v]; goStart(); return; }
     i < 0 ? state.need.push(v) : state.need.splice(i, 1);
     b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+    const h = $(".pick-hint", b); if (h) h.textContent = i < 0 ? "Added to your message" : "Tap to add";
+    forms.forEach(f => { const p = $(".picked", f); if (!p || state.pkg) return; p.classList.toggle("show", state.need.length > 0); $("[data-picked]", p).textContent = state.need.length ? `Looking for: ${state.need.join(", ")}` : ""; });
   }));
 
   /* 10. CR confirmation calculator, with a year dial */
@@ -279,19 +319,6 @@
     stepEls.forEach((s, i) => s.classList.toggle("lit", p >= i / (stepEls.length - 1) - 0.02));
   }
 
-  /* 12. Gentle depth on hover for the illustration cards and the hero photo */
-  if (!reduce && matchMedia("(pointer: fine)").matches) {
-    $$("[data-tilt]").forEach(box => {
-      const layers = $$("[data-depth]", box);
-      box.addEventListener("mousemove", e => {
-        const r = box.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-        layers.forEach(l => { const d = +l.dataset.depth; l.style.transform = `translate3d(${dx * d}px, ${dy * d}px, 0)`; });
-      });
-      box.addEventListener("mouseleave", () => layers.forEach(l => l.style.transform = ""));
-    });
-  }
-
   /* 13. Mobile menu and the floating Start now bar */
   const nav = $(".nav"), mb = $(".menu-btn");
   mb && mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
@@ -302,11 +329,12 @@
     const mo = new IntersectionObserver(es => {
       es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
       mbar.classList.toggle("show", seen.size === 0 && scrollY > 400);
+      body.classList.toggle("mbar-on", mbar.classList.contains("show"));
     });
     $$("[data-form], .hero").forEach(el => mo.observe(el));
-    addEventListener("scroll", () => mbar.classList.toggle("show", seen.size === 0 && scrollY > 400), { passive: true });
+    addEventListener("scroll", () => { mbar.classList.toggle("show", seen.size === 0 && scrollY > 400); body.classList.toggle("mbar-on", mbar.classList.contains("show")); }, { passive: true });
   }
-  $$("[data-wa-direct]").forEach(a => a.href = waUrl(`Hello Desk Pink (${REGION_NAME}), I have a question.`));
+  $$("[data-wa-direct]").forEach(a => a.href = waUrl(TOPIC === "solutions" ? "Hello Desk Pink, I have a question about branding and marketing." : `Hello Desk Pink (${REGION_NAME}), I have a question.`));
 
   /* 14. Nav highlights the section in view */
   const links = $$(".nav ul a[href^='#']");

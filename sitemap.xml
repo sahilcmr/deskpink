@@ -6,4 +6,5 @@
     <xhtml:link rel="alternate" hreflang="en-SA" href="https://deskpink.com/"/><xhtml:link rel="alternate" hreflang="en-AE" href="https://deskpink.com/uae/"/><xhtml:link rel="alternate" hreflang="en" href="https://deskpink.com/global/"/></url>
   <url><loc>https://deskpink.com/global/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-SA" href="https://deskpink.com/"/><xhtml:link rel="alternate" hreflang="en-AE" href="https://deskpink.com/uae/"/><xhtml:link rel="alternate" hreflang="en" href="https://deskpink.com/global/"/></url>
+  <url><loc>https://deskpink.com/solutions/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
