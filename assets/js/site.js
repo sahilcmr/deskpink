@@ -259,10 +259,70 @@
     const v = b.dataset.need, i = state.need.indexOf(v);
     if (b.dataset.only) { state.need = [v]; goStart(); return; }
     i < 0 ? state.need.push(v) : state.need.splice(i, 1);
-    b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+    $$("[data-need]").filter(x => x.dataset.need === v).forEach(x => { x.classList.toggle("on", i < 0); x.setAttribute("aria-pressed", i < 0); });
+    const be = $('[data-err="1"]'); if (be && state.need.length) be.classList.remove("show");
     const h = $(".pick-hint", b); if (h) h.textContent = i < 0 ? "Added to your message" : "Tap to add";
     forms.forEach(f => { const p = $(".picked", f); if (!p || state.pkg) return; p.classList.toggle("show", state.need.length > 0); $("[data-picked]", p).textContent = state.need.length ? `Looking for: ${state.need.join(", ")}` : ""; });
   }));
+
+
+  /* Project brief (Business solutions): services, project, contact. Sends to the form service if set, else WhatsApp */
+  const brief = $("[data-brief]");
+  if (brief) {
+    const N = 3; let step = 1;
+    const steps = $$(".bstep", brief), prev = $("[data-prev]", brief), next = $("[data-next]", brief), send = $("[data-send]", brief);
+    const stepn = $("[data-stepn]", brief), barI = $(".bprog .bar i", brief);
+    const val = n => (brief.elements[n] ? brief.elements[n].value.trim() : "");
+    const seg = n => { const o = $(`[data-seg="${n}"] .on`, brief); return o ? o.dataset.v : ""; };
+    $$("[data-seg]", brief).forEach(g => $$("button", g).forEach(b => b.addEventListener("click", () => {
+      $$("button", g).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+    })));
+    const okStep = n => n === 1 ? state.need.length > 0
+      : n === 2 ? val("company").length >= 2 && !!seg("timeline")
+      : val("name").length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) && val("phone").replace(/\D/g, "").length >= 7;
+    const show = n => {
+      step = n;
+      steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
+      prev.hidden = n === 1; next.hidden = n === N; send.hidden = n !== N;
+      stepn.textContent = `${n} of ${N}`; barI.style.width = (n / N * 100) + "%";
+      $$(".berr", brief).forEach(e => e.classList.remove("show"));
+    };
+    const go = n => {
+      if (n > step && !okStep(step)) { $(`[data-err="${step}"]`, brief).classList.add("show"); return; }
+      show(n);
+      const f = $(".bstep.on input, .bstep.on .seg button", brief); f && f.focus({ preventScroll: true });
+    };
+    next.addEventListener("click", () => go(step + 1));
+    prev.addEventListener("click", () => go(step - 1));
+    brief.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && step < N) { e.preventDefault(); go(step + 1); } });
+    brief.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!okStep(3)) { $('[data-err="3"]', brief).classList.add("show"); return; }
+      const d = { services: state.need.join(", "), company: val("company"), timeline: seg("timeline"), budget: val("budget"), notes: val("notes"),
+                  name: val("name"), email: val("email"), phone: `${val("cc")} ${val("phone")}`.trim(), contact: seg("contact") || "WhatsApp" };
+      const text = ["Hello Desk Pink, here's my project brief.", "", `Services: ${d.services}`, `Company: ${d.company}`, `Start: ${d.timeline}`, `Budget: ${d.budget}`]
+        .concat(d.notes ? [`Notes: ${d.notes}`] : [])
+        .concat(["", `Name: ${d.name}`, `Email: ${d.email}`, `Phone: ${d.phone}`, `Best way to reach me: ${d.contact}`]).join("\n");
+      const wa = waUrl(text);
+      $$("[data-wa]", brief).forEach(a => a.href = wa);
+      $$("[data-mail]", brief).forEach(a => { a.href = mailUrl(text); a.hidden = false; });
+      if (!C.formEndpoint) { window.open(wa, "_blank", "noopener"); brief.classList.add("sent"); return; }
+      let saved = false;
+      try {
+        const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ form: "Business solutions brief", region: REGION_NAME, ...d, message: text }) });
+        saved = r.ok;
+      } catch (err) {}
+      if (saved) {
+        $("[data-done-h]", brief).textContent = "Brief received. Thank you.";
+        $("[data-done-p]", brief).textContent = `We’ll contact you by ${d.contact.toLowerCase()} within 24 hours.`;
+        $("[data-wa]", brief).textContent = "Chat on WhatsApp now";
+        $$("[data-mail]", brief).forEach(a => a.hidden = true);
+      }
+      brief.classList.add("sent");
+    });
+    $(".edit", brief).addEventListener("click", () => { brief.classList.remove("sent"); show(1); });
+  }
 
   /* 10. CR confirmation calculator, with a year dial */
   const dial = $("#cr-dial");

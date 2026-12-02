@@ -24,6 +24,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 p,h1,h2,h3,li{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* type */
@@ -439,6 +440,46 @@ body[data-region=uae] .hero h1,body[data-region=global] .hero h1,body[data-topic
 .svc-chip.on{background:var(--ink);color:#fff;box-shadow:none}
 .svc-chip.on::before{transform:rotate(45deg);opacity:.9}
 .svc-more{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 26px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--graphite)}
+
+/* project brief: three steps */
+.brief{position:relative;background:#fff;border-radius:26px;padding:26px 26px 20px;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.bh h3{font-size:23px}
+.bh p{color:var(--muted);font-size:15px;margin-top:4px}
+.bprog{display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;padding-top:4px}
+.bprog .bar{width:72px;height:4px;border-radius:4px;background:var(--sand);overflow:hidden}
+.bprog .bar i{display:block;height:100%;width:33.4%;background:var(--pink);border-radius:4px;transition:width .45s var(--ease)}
+.bstep{display:none;margin-top:16px;min-height:318px}
+.bstep.on{display:block;animation:stepIn .4s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.bstep .field:first-child{margin-top:0}
+.bstep .field{margin-top:14px}
+.bq{font-size:14px;font-weight:500;color:var(--graphite);margin-bottom:12px}
+.bchips{display:flex;flex-wrap:wrap;gap:7px}
+.bchips .svc-chip{height:34px;font-size:13.5px;padding:0 12px 0 10px;gap:6px}
+.bchips .svc-chip::before{width:10px;height:10px;background-size:10px 1.5px,1.5px 10px}
+.field select,.field textarea{width:100%;border-radius:14px;border:1px solid transparent;background:var(--shell);font-size:16px;transition:border-color .2s,background .2s}
+.field select{height:54px;padding:0 40px 0 16px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%237A736B' stroke-width='1.6'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field textarea{min-height:76px;padding:14px 18px;resize:vertical;line-height:1.45;font-family:inherit}
+.field select:focus,.field textarea:focus{outline:none;background-color:#fff;border-color:var(--ink)}
+.opt-l{font-weight:400;color:var(--muted);font-size:13px;margin-left:4px}
+.phone{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:8px}
+.phone select{font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{height:40px;padding:0 15px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--graphite);transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{box-shadow:inset 0 0 0 1px var(--stone)}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:none}
+.berr{display:none;margin-top:12px;font-size:13.5px;color:var(--pink-deep)}
+.berr.show{display:block}
+.bnav{display:flex;gap:10px;margin-top:18px}
+.bnav .btn{height:54px}
+.bnav .btn.pink{flex:1;font-size:16.5px}
+.brief .fine{margin-top:12px}
+.brief .done{border-radius:26px}
+.brief.sent .tick path{animation:draw .7s .25s var(--ease) forwards}
+.brief.sent .done{opacity:1;visibility:visible;transform:none}
+.final-cta{display:flex;flex-direction:column;gap:12px;justify-self:end;width:min(100%,420px)}
+.final-cta .btn{height:58px;font-size:16.5px}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}

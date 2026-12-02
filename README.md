@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 | Saudi Arabia | `index.html` | The main site: Ejar virtual office in Riyadh, prices, CR law, setup, terms, questions |
 | UAE | `uae/index.html` | Lighter enquiry page. No prices or legal claims yet |
 | Global | `global/index.html` | Region chooser that sends people to Saudi Arabia first |
-| Business solutions | `solutions/index.html` | Bespoke branding and marketing: brand identity, websites, profiles, social, campaigns |
+| Business solutions | `solutions/index.html` | Bespoke branding and marketing, with a three-step project brief (services, project, contact) |
 
 ## The one thing it is built for: contact faster
 
@@ -56,13 +56,23 @@ The package and the documents line are added automatically if the visitor picked
 
 **Photos:** in `assets/img/`. Replace a file with one of the same name and shape (WebP or JPG).
 
-**Save a copy of every enquiry by email (optional):** make a free form at formspree.io, copy its URL into `formEndpoint` in `assets/js/config.js`. WhatsApp still opens as before.
+**Receive enquiries and briefs by email (recommended):** make a free form at formspree.io, copy its URL into `formEndpoint` in `assets/js/config.js`.
+- The Business solutions brief (services, company, timing, budget, name, email, phone, best way to reach) is then saved straight to your inbox and the visitor sees "Brief received". Without it, the brief opens in WhatsApp ready to send.
+- The Start now forms still open WhatsApp and also send you a copy.
 
 ## See it on your computer
 
 Double-click `index.html`. It opens in your browser and works without internet, apart from WhatsApp.
 
-## Put it live (GitHub Pages, free)
+## How it's live
+
+**deskpink.com runs on Vercel**, connected to this repository. Every push to `main` deploys within about a minute. `vercel.json` turns on clean addresses, so `/index.html` redirects to `/` and pages live at `/solutions/`, `/uae/` and `/global/`.
+
+Vercel blocks a deployment when the commit author isn't linked to your GitHub account. Commit with your GitHub email or `256926476+sahilcmr@users.noreply.github.com`.
+
+A copy also runs on GitHub Pages at `https://sahilcmr.github.io/deskpink/`.
+
+## Alternative: GitHub Pages only (free)
 
 1. On GitHub, open this repository, then **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
