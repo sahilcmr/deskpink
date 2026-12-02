@@ -7,9 +7,6 @@ window.DESK_PINK = {
   // Email used by the "Email instead" button.
   email: "riyadh@deskpink.com",
 
-  // Name shown in the contact blocks.
-  contactName: "Anastasia Minakova",
-
   // Optional. Paste a form service URL (for example from formspree.io) to also save
   // a copy of every enquiry. Leave empty to use WhatsApp only.
   formEndpoint: ""

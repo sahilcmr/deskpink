@@ -19,7 +19,7 @@ Every page has the same short form, in the first screen and again at the end:
 
 **Your activity** is a searchable list of every division of the Saudi activity classification (ISIC4), grouped by section, with a Popular group on top. Everyday words work too (software, contracting, e-commerce, logistics). **Other** lets people type their own activity.
 
-Pressing **Start now** opens WhatsApp with a ready-written message to Anastasia, for example:
+Pressing **Start now** opens WhatsApp with a ready-written message to Desk Pink, for example:
 
 ```
 Hello Desk Pink, I'd like to start.
@@ -40,13 +40,13 @@ The package and the documents line are added automatically if the visitor picked
 3. **Useful interaction, not decoration.** The CR calculator turns the 2025 law into the visitor's own dates (next confirmation, suspension risk, days left) on a 12-month dial. The document checklist shows how ready they are. The price toggle switches yearly and quarterly in place.
 4. **Every path ends at the form.** "Choose this plan", "Start with what I have", the header button and the floating mobile bar all jump to the form with their choices carried over.
 5. **Saudi first, regions one tap away.** The flag next to the logo opens Saudi Arabia, United Arab Emirates and Global, like a real multi-country site. UAE and Global stay generic and point back to Saudi Arabia.
-8. **More than an address.** Business solutions offers bespoke branding and marketing. Visitors tap the services they want and those go into the same WhatsApp message.
+8. **More than an address.** Business solutions offers bespoke branding and marketing in four groups (Brand; Film, photo and 3D; Digital; Launches and spaces). Visitors tap the services they want and those go into the same WhatsApp message.
 6. **Calm, not busy.** Same system as the Desk Pink documents: sand and shell backgrounds, Funnel Display and Funnel Sans, soft corners, pink only for the logo, small markers and the main button. Motion is gentle and switches off for people who turn off animations on their device.
 7. **Easy to find.** Search-friendly titles and descriptions, a question section marked up for Google, business and price details for search engines, sitemap, and region links between the three pages.
 
 ## Change things yourself
 
-**WhatsApp number, email, contact name:** open `assets/js/config.js`, change the value between the quotes, save.
+**WhatsApp number and email:** open `assets/js/config.js`, change the value between the quotes, save.
 
 **Text on a page:** open the page file (for example `index.html`), search for the sentence (Cmd+F), change the words, save. Keep the tags around the words (`<p>…</p>`) as they are.
 
@@ -87,7 +87,7 @@ global/index.html     Global
 solutions/index.html  Business solutions (branding and marketing)
 404.html              Page not found
 assets/css/site.css   All styles (colours and fonts at the top)
-assets/js/config.js   WhatsApp, email, contact name, optional form URL
+assets/js/config.js   WhatsApp, email, optional form URL
 assets/js/site.js     All interactions
 assets/js/activities.js  Activity list (Saudi ISIC4 divisions) and search words
 assets/img/           Logos, flags, photos, social preview image

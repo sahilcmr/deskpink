@@ -35,9 +35,9 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 .lead{font-size:clamp(18px,1.45vw,20px);line-height:1.5;color:var(--graphite);max-width:36ch}
 .small{font-size:14px;color:var(--muted)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:500;color:var(--graphite)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--graphite)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:22px;box-shadow:11px 0 0 #F29BBD,22px 0 0 #F8D0E0;flex:none}
-.kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:18px}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
 .kicker b{color:var(--pink);font-weight:600}
 .big{font-family:var(--display);font-weight:400;letter-spacing:-.04em;line-height:.9;font-variant-numeric:lining-nums tabular-nums}
 
@@ -61,8 +61,8 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 .nav{background:rgba(246,242,236,.82);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
 .site-head.scrolled .nav{border-bottom-color:var(--line)}
 .nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.nav .logo img{height:25px;width:auto}
-.nav ul{display:flex;list-style:none;gap:30px;font-size:15.5px}
+.nav .logo img{height:28px;width:auto}
+.nav ul{display:flex;list-style:none;gap:28px;font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
 .nav ul a{position:relative;color:var(--graphite);padding:6px 0}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
 .nav ul a:hover::after,.nav ul a.on::after{transform:scaleX(1)}
@@ -382,7 +382,7 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 body[data-region=uae] .hero h1,body[data-region=global] .hero h1,body[data-topic=solutions] .hero h1{font-size:clamp(42px,5.1vw,76px)}
 .hero .lead{max-width:34ch}
 .lead-form.hero-form{margin:0;max-width:none}
-.hero-band{position:relative;margin:clamp(34px,4vw,60px) auto 0;max-width:1400px;width:calc(100% - 2 * clamp(12px,1.6vw,24px));height:clamp(340px,40vw,600px);border-radius:clamp(22px,2.4vw,36px);overflow:hidden;background:var(--sand)}
+.hero-band{position:relative;margin:clamp(30px,3.4vw,52px) auto 0;max-width:1400px;width:calc(100% - 2 * clamp(12px,1.6vw,24px));height:clamp(280px,31vw,470px);border-radius:clamp(22px,2.4vw,36px);overflow:hidden;background:var(--sand)}
 .hero-band img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.8s var(--ease)}
 .hero-band.in img{transform:none}
 .proof{position:relative;z-index:2;margin:-46px auto 0;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-radius:22px;padding:6px;box-shadow:0 0 0 1px var(--line),var(--shadow)}
@@ -427,6 +427,19 @@ body[data-region=uae] .hero h1,body[data-region=global] .hero h1,body[data-topic
 .how h3{margin-top:14px;font-size:22px}
 .how p{margin-top:6px;color:var(--graphite)}
 
+/* grouped services with tappable chips */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc-card{background:var(--g-sand);border-radius:26px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column}
+.svc-card h3{margin-top:20px;font-size:clamp(22px,2vw,26px)}
+.svc-card p{color:var(--graphite);margin-top:6px;max-width:42ch}
+.svc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.svc-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--graphite);transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.svc-chip::before{content:"";width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;opacity:.55;transition:transform .25s var(--ease)}
+.svc-chip:hover{box-shadow:inset 0 0 0 1px var(--stone);transform:translateY(-1px)}
+.svc-chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.svc-chip.on::before{transform:rotate(45deg);opacity:.9}
+.svc-more{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 26px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--graphite)}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -451,7 +464,7 @@ body[data-region=uae] .hero h1,body[data-region=global] .hero h1,body[data-topic
   .nav ul{display:none}
   .menu-btn{display:flex}
   .nav.open ul{display:flex;position:absolute;left:0;right:0;top:76px;flex-direction:column;gap:0;background:var(--shell);padding:10px var(--gut) 20px;border-bottom:1px solid var(--line)}
-  .nav.open ul a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
+  .nav.open ul a{display:block;padding:16px 0;font-size:14px;border-bottom:1px solid var(--line)}
   .nav.open ul a::after{display:none}
   .plans{grid-template-columns:1fr 1fr}
   .notes{grid-column:1/-1}
@@ -470,7 +483,7 @@ body[data-region=uae] .hero h1,body[data-region=global] .hero h1,body[data-topic
   body{font-size:16px}
     .hero-grid,.vo,.calc,.docs-card,.faq,.final,.sec-head,.ksa-band{grid-template-columns:1fr}
   .sec-head p,.toggle{justify-self:start}
-  .hero-top,.biz,.how{grid-template-columns:1fr}
+  .hero-top,.biz,.how,.svc{grid-template-columns:1fr}
   .region-menu{position:fixed;left:16px;right:16px;top:70px;width:auto}
   .proof{grid-template-columns:1fr;margin:-36px 16px 0}
   .proof>div+div{border-left:0;border-top:1px solid var(--line)}
