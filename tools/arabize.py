@@ -4,10 +4,10 @@ Edit the Arabic wording in tools/i18n_ar.py (key = the exact English text), run 
 It prints any visible English text that has no Arabic translation yet."""
 import json, os, posixpath, re, sys
 from bs4 import BeautifulSoup, Comment, Doctype, NavigableString
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from i18n_ar import AR
 
-OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 SITE = "https://www.deskpink.com/"
 PAGES = {"index.html": "", "uae/index.html": "uae/", "global/index.html": "global/", "solutions/index.html": "solutions/"}
 ATTRS = ("alt", "aria-label", "placeholder", "title", "data-need", "data-v", "data-name", "data-empty")
