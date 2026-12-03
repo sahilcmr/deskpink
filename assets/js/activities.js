@@ -5,7 +5,7 @@
    Sections O, T and U (government, households, international bodies) are left out
    because companies don't register under them, and division 92 (gambling) is left out. */
 window.DP_ACTIVITIES = [
-  { group: "Popular", items: [
+  { group: "Popular", popular: true, items: [
     ["70", "Management consultancy"],
     ["62", "Computer programming and IT consultancy"],
     ["73", "Advertising and market research"],

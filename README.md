@@ -10,6 +10,19 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 | Global | `global/index.html` | Region chooser that sends people to Saudi Arabia first |
 | Business solutions | `solutions/index.html` | Bespoke branding and marketing, with a three-step project brief (services, project, contact) |
 
+## Arabic and English
+
+Every page has an Arabic twin under `/ar/` (`/ar/`, `/ar/solutions/`, `/ar/uae/`, `/ar/global/`). The **العربية / English** button in the header switches between them and keeps you on the same page. Arabic pages are right-to-left, use IBM Plex Sans Arabic and Noto Kufi Arabic, and send the WhatsApp message and the project brief in Arabic. The activity list is searchable in Arabic as well as English.
+
+The Arabic pages are generated from the English ones, so the two never drift apart:
+
+1. Edit the English page (or its text).
+2. Edit any Arabic wording in `tools/i18n_ar.py` (each line is the exact English text, then its Arabic).
+3. Run `pip install beautifulsoup4` once, then `python3 tools/arabize.py`. It rewrites everything under `ar/`, updates `sitemap.xml`, and lists any English text that still has no Arabic.
+4. Commit and push.
+
+Arabic activity names and search words are in `assets/js/activities.ar.js`. Interface messages (form errors, calculator, WhatsApp text) are at the top of `assets/js/site.js`.
+
 ## The one thing it is built for: contact faster
 
 Every page has the same short form, in the first screen and again at the end:

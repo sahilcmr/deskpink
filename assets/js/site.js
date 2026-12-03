@@ -6,11 +6,46 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const body = document.body;
   const REGION = body.dataset.region || "sa";
-  const REGION_NAME = { sa: "Saudi Arabia", uae: "UAE", global: "Global" }[REGION];
+  const AR = document.documentElement.lang === "ar";
+  const T = AR ? {
+    region: { sa: "المملكة العربية السعودية", uae: "الإمارات", global: "عالمي" },
+    helloSol: "السلام عليكم ديسك بينك، أود الحديث عن العلامة التجارية والتسويق.", hello: "السلام عليكم ديسك بينك، أود البدء.",
+    lRegion: "المنطقة", lActivity: "النشاط", lPackage: "الباقة", lDocs: "المستندات الجاهزة", lLooking: "ما أبحث عنه", docsOf: (n, m) => `${n} من ${m}`,
+    mailSubject: r => `ديسك بينك ${r}: استفسار جديد`, regNo: "رقم التسجيل",
+    comboEmpty: "لا توجد نتيجة مطابقة. اكتب نشاطك بكلماتك أو اختر «أخرى».", comboOther: "أخرى: سأكتب نشاطي بنفسي",
+    comboNote: "من التصنيف السعودي للأنشطة الاقتصادية (ISIC4). اختر الأقرب لنشاطك.", typeAct: "اكتب نشاطك",
+    crEmpty: "رقم سجلك التجاري", actEmpty: "نشاطك", pkgEmpty: "مكتب، الرياض", ready: "جاهز للبدء", draft: "مسودة",
+    pkgWord: "الباقة", paidY: "مدفوع سنوياً", paidQ: "مدفوع ربع سنوي", perY: "في السنة، تُدفع عند التوقيع", perQ: "في الربع، الأول عند التوقيع", perMonth: n => `${n} ر.س شهرياً`,
+    ofN: (n, m) => `${n} من ${m}`, tapAdd: "اضغط للإضافة", added: "أُضيف إلى رسالتك",
+    bHello: "السلام عليكم ديسك بينك، هذا ملخص مشروعي.", bServices: "الخدمات", bCompany: "الشركة", bStart: "موعد البدء", bBudget: "الميزانية", bNotes: "ملاحظات",
+    bName: "الاسم", bEmail: "البريد الإلكتروني", bPhone: "الجوال", bReach: "أفضل طريقة للتواصل معي", bWa: "واتساب",
+    bDoneH: "تم استلام ملخصك. شكراً لك.", bDoneP: c => `سنتواصل معك عبر ${c} خلال 24 ساعة.`, bChat: "تحدث معنا على واتساب الآن",
+    future: "هذا التاريخ في المستقبل. أضف تاريخ تسجيل سجلك التجاري.", dueToday: "مستحق اليوم",
+    days: n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? `${fmtN(n)} أيام` : `${fmtN(n)} يوماً`,
+    dayWord: n => n === 1 ? "يوم" : n === 2 ? "يومان" : n <= 10 ? "أيام" : "يوماً", capSuffix: "حتى تأكيد سجلك التجاري",
+    lastDue: (p, q) => `كان آخر موعد استحقاق لك ${p}. إن لم تؤكد سجلك بعد، فافعل ذلك قبل ${q}.`
+  } : {
+    region: { sa: "Saudi Arabia", uae: "UAE", global: "Global" },
+    helloSol: "Hello Desk Pink, I'd like to talk about branding and marketing.", hello: "Hello Desk Pink, I'd like to start.",
+    lRegion: "Region", lActivity: "Activity", lPackage: "Package", lDocs: "Documents ready", lLooking: "Looking for", docsOf: (n, m) => `${n} of ${m}`,
+    mailSubject: r => `Desk Pink ${r}: new enquiry`, regNo: "Registration number",
+    comboEmpty: "No match in the list. Keep your own words, or choose Other.", comboOther: "Other: I’ll type my activity",
+    comboNote: "From the Saudi activity classification (ISIC4). Pick the closest match.", typeAct: "Type your activity",
+    crEmpty: "Your CR number", actEmpty: "Your activity", pkgEmpty: "Office, Riyadh", ready: "Ready to start", draft: "Draft",
+    pkgWord: "Package", paidY: "paid yearly", paidQ: "paid quarterly", perY: "a year, paid on signing", perQ: "a quarter, the first on signing", perMonth: n => `SAR ${n} a month`,
+    ofN: (n, m) => `${n} of ${m}`, tapAdd: "Tap to add", added: "Added to your message",
+    bHello: "Hello Desk Pink, here's my project brief.", bServices: "Services", bCompany: "Company", bStart: "Start", bBudget: "Budget", bNotes: "Notes",
+    bName: "Name", bEmail: "Email", bPhone: "Phone", bReach: "Best way to reach me", bWa: "WhatsApp",
+    bDoneH: "Brief received. Thank you.", bDoneP: c => `We’ll contact you by ${c.toLowerCase()} within 24 hours.`, bChat: "Chat on WhatsApp now",
+    future: "That date is in the future. Add the date your CR was registered.", dueToday: "Due today",
+    days: n => `${fmtN(n)} days`, dayWord: n => n === 1 ? "day" : "days", capSuffix: "until your CR confirmation",
+    lastDue: (p, q) => `Your last due date was ${p}. If you haven't confirmed it yet, do it before ${q}.`
+  };
+  const REGION_NAME = T.region[REGION];
   const TOPIC = body.dataset.topic || "";
   const state = { cr: "", activity: "", code: "", pkg: "", plan: "yearly", docs: [], need: [] };
   const fmtN = n => Math.round(n).toLocaleString("en-US");
-  const fmtD = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const fmtD = d => d.toLocaleDateString(document.documentElement.lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   /* 1. Header: hide the region bar on scroll, thin reading progress line */
   const head = $(".site-head"), bar = $(".progress");
@@ -74,18 +109,19 @@
     const render = q => {
       const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
       const W = window.DP_ACT_WORDS || {};
-      const hit = (g, it) => terms.every(t => (it[1] + " " + it[0] + " " + g + " " + (W[it[0]] || "")).toLowerCase().includes(t));
+      const nz = x => AR ? x.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي") : x;
+      const hit = (g, it) => { const hay = nz((it[1] + " " + it[0] + " " + g + " " + (W[it[0]] || "")).toLowerCase()); return terms.every(t => hay.includes(nz(t))); };
       let html = "", n = 0, seen = new Set();
       ACTS.forEach(g => {
-        const items = g.items.filter(it => hit(g.group, it) && !(terms.length && g.group === "Popular"));
+        const items = g.items.filter(it => hit(g.group, it) && !(terms.length && g.popular));
         const rows = items.filter(it => !terms.length || !seen.has(it[0] + it[1]));
         if (!rows.length) return;
         html += `<div class="cg-h">${esc(g.group)}</div>`;
         rows.forEach(it => { seen.add(it[0] + it[1]); html += `<div class="opt" role="option" id="${input.id}-o${n++}" data-v="${esc(it[1])}" data-code="${it[0]}"><span>${esc(it[1])}</span><em>${it[0]}</em></div>`; });
       });
-      if (!n) html += `<div class="combo-empty">No match in the list. Keep your own words, or choose Other.</div>`;
-      html += `<div class="opt other" role="option" id="${input.id}-o${n}" data-other="1"><span>Other: I’ll type my activity</span></div>`;
-      if (REGION === "sa") html += `<div class="combo-note">From the Saudi activity classification (ISIC4). Pick the closest match.</div>`;
+      if (!n) html += `<div class="combo-empty">${T.comboEmpty}</div>`;
+      html += `<div class="opt other" role="option" id="${input.id}-o${n}" data-other="1"><span>${T.comboOther}</span></div>`;
+      if (REGION === "sa") html += `<div class="combo-note">${T.comboNote}</div>`;
       list.innerHTML = html; opts = $$(".opt", list); active = -1;
     };
     const mark = i => {
@@ -96,7 +132,7 @@
     const choose = o => {
       if (!o) return;
       box.classList.remove("bad");
-      if (o.dataset.other) { sync("activity", "", input); input.value = ""; input.placeholder = "Type your activity"; open(false); input.focus(); return; }
+      if (o.dataset.other) { sync("activity", "", input); input.value = ""; input.placeholder = T.typeAct; open(false); input.focus(); return; }
       input.value = o.dataset.v; input.dataset.typed = ""; sync("activity", o.dataset.v, input, o.dataset.code); open(false);
     };
     input.addEventListener("focus", () => { render(input.dataset.typed ? input.value : ""); open(true); });
@@ -113,18 +149,18 @@
   }
 
   const forms = $$("[data-form]");
-  const idLabel = form => ($("[name=cr]", form).closest(".field").querySelector("label") || {}).textContent || "Registration number";
+  const idLabel = form => ($("[name=cr]", form).closest(".field").querySelector("label") || {}).textContent || T.regNo;
   const message = form => {
-    const hello = TOPIC === "solutions" ? "Hello Desk Pink, I'd like to talk about branding and marketing." : "Hello Desk Pink, I'd like to start.";
+    const hello = TOPIC === "solutions" ? T.helloSol : T.hello;
     const act = state.code ? `${state.activity} (ISIC ${state.code})` : state.activity;
-    const L = [hello, "", `Region: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `Activity: ${act}`];
-    if (state.pkg) L.push(`Package: ${state.pkg}`);
-    if (state.docs.length) L.push(`Documents ready: ${state.docs.length} of 5`);
-    if (state.need.length) L.push(`Looking for: ${state.need.join(", ")}`);
+    const L = [hello, "", `${T.lRegion}: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `${T.lActivity}: ${act}`];
+    if (state.pkg) L.push(`${T.lPackage}: ${state.pkg}`);
+    if (state.docs.length) L.push(`${T.lDocs}: ${T.docsOf(state.docs.length, 5)}`);
+    if (state.need.length) L.push(`${T.lLooking}: ${state.need.join(AR ? "، " : ", ")}`);
     return L.join("\n");
   };
   const waUrl = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
-  const mailUrl = text => `mailto:${C.email}?subject=${encodeURIComponent("Desk Pink " + REGION_NAME + ": new enquiry")}&body=${encodeURIComponent(text)}`;
+  const mailUrl = text => `mailto:${C.email}?subject=${encodeURIComponent(T.mailSubject(REGION_NAME))}&body=${encodeURIComponent(text)}`;
 
   const sync = (name, value, from, code) => {
     if (name === "cr") state.cr = value; else { state.activity = value; state.code = code || ""; }
@@ -142,11 +178,11 @@
       el.classList.toggle("empty", !v);
       if (v && changed) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     });
-    put(liveEls.cr, state.cr, "Your CR number");
-    put(liveEls.activity, state.activity, "Your activity");
-    put(liveEls.pkg, state.pkg ? state.pkg.split(" · ")[0].replace("Ejar ", "") : "", "Office, Riyadh");
+    put(liveEls.cr, state.cr, T.crEmpty);
+    put(liveEls.activity, state.activity, T.actEmpty);
+    put(liveEls.pkg, state.pkg ? state.pkg.split(" · ")[0].replace("Ejar ", "") : "", T.pkgEmpty);
     const ready = state.cr.trim().length >= 4 && state.activity.trim().length >= 2;
-    liveEls.status.forEach(t => { t.textContent = ready ? "Ready to start" : "Draft"; t.classList.toggle("pink", ready); });
+    liveEls.status.forEach(t => { t.textContent = ready ? T.ready : T.draft; t.classList.toggle("pink", ready); });
   };
 
   const valid = form => {
@@ -167,7 +203,7 @@
     }));
     initCombo(form);
     const unpick = $("[data-unpick]", form);
-    unpick && unpick.addEventListener("click", () => { if (state.pkg) setPkg(""); else { state.need = []; $$("[data-need].on").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); const h = $(".pick-hint", b); if (h) h.textContent = "Tap to add"; }); forms.forEach(f => $(".picked", f).classList.remove("show")); } });
+    unpick && unpick.addEventListener("click", () => { if (state.pkg) setPkg(""); else { state.need = []; $$("[data-need].on").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); const h = $(".pick-hint", b); if (h) h.textContent = T.tapAdd; }); forms.forEach(f => $(".picked", f).classList.remove("show")); } });
     form.addEventListener("submit", e => {
       e.preventDefault();
       if (!valid(form)) return;
@@ -176,7 +212,7 @@
       window.open(wa, "_blank", "noopener");
       if (C.formEndpoint) {
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
+          body: JSON.stringify({ language: AR ? "ar" : "en", region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
       }
       $$("[data-wa]", form).forEach(a => a.href = wa);
       $$("[data-mail]", form).forEach(a => a.href = mailUrl(text));
@@ -192,7 +228,7 @@
     forms.forEach(f => {
       const p = $(".picked", f); if (!p) return;
       p.classList.toggle("show", !!v);
-      $("[data-picked]", p).textContent = v ? `Package: ${v}` : "";
+      $("[data-picked]", p).textContent = v ? `${T.pkgWord}: ${v}` : "";
     });
     live("pkg");
   };
@@ -203,7 +239,7 @@
   };
   $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
     const plan = b.closest("[data-name]");
-    setPkg(`${plan.dataset.name} · ${state.plan === "yearly" ? "paid yearly" : "paid quarterly"}`);
+    setPkg(`${plan.dataset.name} · ${state.plan === "yearly" ? T.paidY : T.paidQ}`);
     goStart();
   }));
   $$("[data-go]").forEach(b => b.addEventListener("click", e => {
@@ -230,10 +266,10 @@
       $$(".plan[data-name]").forEach(p => {
         const y = plan === "yearly";
         tween($("[data-amt]", p), +(y ? p.dataset.yearly : p.dataset.quarterly));
-        $("[data-per]", p).textContent = y ? "a year, paid on signing" : "a quarter, the first on signing";
-        $("[data-per2]", p).textContent = `SAR ${fmtN(+(y ? p.dataset.ym : p.dataset.qm))} a month`;
+        $("[data-per]", p).textContent = y ? T.perY : T.perQ;
+        $("[data-per2]", p).textContent = T.perMonth(fmtN(+(y ? p.dataset.ym : p.dataset.qm)));
       });
-      if (state.pkg) setPkg(state.pkg.replace(/paid (yearly|quarterly)/, y => plan === "yearly" ? "paid yearly" : "paid quarterly"));
+      if (state.pkg) setPkg(state.pkg.replace(new RegExp(`${T.paidY}|${T.paidQ}`), () => plan === "yearly" ? T.paidY : T.paidQ));
     };
     $$("button", tg).forEach(b => b.addEventListener("click", () => apply(b.dataset.plan)));
     requestAnimationFrame(() => place($("button.on", tg)));
@@ -249,7 +285,7 @@
       state.docs = checks.filter(c => c.checked).map(c => c.value);
       const n = state.docs.length;
       meter.style.width = (n / checks.length * 100) + "%";
-      cap.textContent = `${n} of ${checks.length}`;
+      cap.textContent = T.ofN(n, checks.length);
     };
     checks.forEach(c => c.addEventListener("change", upd)); upd();
   }
@@ -261,8 +297,8 @@
     i < 0 ? state.need.push(v) : state.need.splice(i, 1);
     $$("[data-need]").filter(x => x.dataset.need === v).forEach(x => { x.classList.toggle("on", i < 0); x.setAttribute("aria-pressed", i < 0); });
     const be = $('[data-err="1"]'); if (be && state.need.length) be.classList.remove("show");
-    const h = $(".pick-hint", b); if (h) h.textContent = i < 0 ? "Added to your message" : "Tap to add";
-    forms.forEach(f => { const p = $(".picked", f); if (!p || state.pkg) return; p.classList.toggle("show", state.need.length > 0); $("[data-picked]", p).textContent = state.need.length ? `Looking for: ${state.need.join(", ")}` : ""; });
+    const h = $(".pick-hint", b); if (h) h.textContent = i < 0 ? T.added : T.tapAdd;
+    forms.forEach(f => { const p = $(".picked", f); if (!p || state.pkg) return; p.classList.toggle("show", state.need.length > 0); $("[data-picked]", p).textContent = state.need.length ? `${T.lLooking}: ${state.need.join(AR ? "، " : ", ")}` : ""; });
   }));
 
 
@@ -284,7 +320,7 @@
       step = n;
       steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
       prev.hidden = n === 1; next.hidden = n === N; send.hidden = n !== N;
-      stepn.textContent = `${n} of ${N}`; barI.style.width = (n / N * 100) + "%";
+      stepn.textContent = T.ofN(n, N); barI.style.width = (n / N * 100) + "%";
       $$(".berr", brief).forEach(e => e.classList.remove("show"));
     };
     const go = n => {
@@ -299,10 +335,10 @@
       e.preventDefault();
       if (!okStep(3)) { $('[data-err="3"]', brief).classList.add("show"); return; }
       const d = { services: state.need.join(", "), company: val("company"), timeline: seg("timeline"), budget: val("budget"), notes: val("notes"),
-                  name: val("name"), email: val("email"), phone: `${val("cc")} ${val("phone")}`.trim(), contact: seg("contact") || "WhatsApp" };
-      const text = ["Hello Desk Pink, here's my project brief.", "", `Services: ${d.services}`, `Company: ${d.company}`, `Start: ${d.timeline}`, `Budget: ${d.budget}`]
-        .concat(d.notes ? [`Notes: ${d.notes}`] : [])
-        .concat(["", `Name: ${d.name}`, `Email: ${d.email}`, `Phone: ${d.phone}`, `Best way to reach me: ${d.contact}`]).join("\n");
+                  name: val("name"), email: val("email"), phone: `${val("cc")} ${val("phone")}`.trim(), contact: seg("contact") || T.bWa };
+      const text = [T.bHello, "", `${T.bServices}: ${d.services}`, `${T.bCompany}: ${d.company}`, `${T.bStart}: ${d.timeline}`, `${T.bBudget}: ${d.budget}`]
+        .concat(d.notes ? [`${T.bNotes}: ${d.notes}`] : [])
+        .concat(["", `${T.bName}: ${d.name}`, `${T.bEmail}: ${d.email}`, `${T.bPhone}: ${d.phone}`, `${T.bReach}: ${d.contact}`]).join("\n");
       const wa = waUrl(text);
       $$("[data-wa]", brief).forEach(a => a.href = wa);
       $$("[data-mail]", brief).forEach(a => { a.href = mailUrl(text); a.hidden = false; });
@@ -310,13 +346,13 @@
       let saved = false;
       try {
         const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ form: "Business solutions brief", region: REGION_NAME, ...d, message: text }) });
+          body: JSON.stringify({ form: "Business solutions brief", language: AR ? "ar" : "en", region: REGION_NAME, ...d, message: text }) });
         saved = r.ok;
       } catch (err) {}
       if (saved) {
-        $("[data-done-h]", brief).textContent = "Brief received. Thank you.";
-        $("[data-done-p]", brief).textContent = `We’ll contact you by ${d.contact.toLowerCase()} within 24 hours.`;
-        $("[data-wa]", brief).textContent = "Chat on WhatsApp now";
+        $("[data-done-h]", brief).textContent = T.bDoneH;
+        $("[data-done-p]", brief).textContent = T.bDoneP(d.contact);
+        $("[data-wa]", brief).textContent = T.bChat;
         $$("[data-mail]", brief).forEach(a => a.hidden = true);
       }
       brief.classList.add("sent");
@@ -351,18 +387,18 @@
       if (!inp.value) return;
       const [y, m, d] = inp.value.split("-").map(Number);
       const reg = new Date(y, m - 1, d), today = new Date(); today.setHours(0, 0, 0, 0);
-      if (reg > today) { warn.textContent = "That date is in the future. Add the date your CR was registered."; warn.classList.add("show"); return; }
+      if (reg > today) { warn.textContent = T.future; warn.classList.add("show"); return; }
       let k = 1; while (addY(reg, k) < today) k++;
       const next = addY(reg, k), prev = addY(reg, k - 1);
       const left = Math.round((next - today) / 864e5), share = (today - prev) / (next - prev);
       out("next").textContent = fmtD(next);
       out("suspend").textContent = fmtD(addD(next, 90));
-      out("left").textContent = left === 0 ? "Due today" : `${fmtN(left)} days`;
+      out("left").textContent = left === 0 ? T.dueToday : T.days(left);
       out("reg").textContent = fmtD(reg);
-      big.textContent = fmtN(left); capn.textContent = left === 1 ? "day until your CR confirmation" : "days until your CR confirmation";
+      big.textContent = fmtN(left); capn.textContent = `${T.dayWord(left)} ${T.capSuffix}`;
       ticks.forEach((t, i) => t.setAttribute("stroke", i < Math.round(share * N) ? "#38363D" : "#DCD3C7"));
       if (k > 1 && today <= addD(prev, 90)) {
-        warn.textContent = `Your last due date was ${fmtD(prev)}. If you haven't confirmed it yet, do it before ${fmtD(addD(prev, 90))}.`;
+        warn.textContent = T.lastDue(fmtD(prev), fmtD(addD(prev, 90)));
         warn.classList.add("show");
       }
     };
