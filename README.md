@@ -14,18 +14,20 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 
 **Guides (English and Arabic):** `/ejar-requirement/`, `/guides/90-day-activity-licence-rule/`, `/guides/national-address/`, `/guides/cr-annual-confirmation/`, `/guides/balady-licence/`, `/guides/misa-licence-address/`, `/guides/virtual-office-vs-office-lease/`, `/glossary/`, `/privacy/`. Arabic twins live under `/ar/`.
 
+**Answers hub (English and Arabic):** `/answers/` plus 40 question pages at `/answers/<question>/`, grouped into six topics. Each opens with a short, dated answer, key facts, the price, related questions and official sources. Text lives in `tools/build/answers_1.py`, `answers_2.py` and `answers_3.py`; topics and the "Quick answers" shown on each guide are in `tools/build/content_answers.py`.
+
 **Founders abroad (English):** `/abroad/` plus `/abroad/uk/`, `/abroad/uae/`, `/abroad/usa/`, `/abroad/india/`, `/abroad/pakistan/`, `/abroad/egypt/`.
 
-**AI search and search engines:** `llms.txt` and `llms-full.txt` (plain-text summaries for AI assistants), `robots.txt` (all crawlers, including AI search bots, allowed), `sitemap.xml` (every page with its Arabic twin), structured data on every page (organisation, service and prices, articles, FAQs, how-to steps, breadcrumbs), share images in `assets/og/`, and an IndexNow key file at the root.
+**AI search and search engines:** `llms.txt` and `llms-full.txt` (plain-text summaries for AI assistants), `robots.txt` (all crawlers, including AI search bots, allowed), `sitemap.xml` (every page with its Arabic twin), structured data on every page (organisation, service and prices, articles, FAQs, how-to steps, breadcrumbs), share images in `assets/og/`, and an IndexNow key file at the root. Every guide and answer also has a Markdown copy for AI readers: add `.md` to the address without the final slash (for example `/answers/what-is-ejar.md`), linked from each page's head.
 
 **Tracking:** set the IDs in `assets/js/config.js`:
 - `ga4`: Google Analytics 4 measurement ID (`G-...`)
 - `clarity`: Microsoft Clarity project ID
 - `vercelAnalytics`: `true` once Web Analytics is switched on in Vercel
 
-Events sent: `generate_lead` (Start now form and project brief), `whatsapp_click`, `email_click`, `select_plan`, `use_calculator`, `language_switch`. Visitors in Europe see a short consent bar first. Links tagged with `utm_source`, `utm_medium` and `utm_campaign` add a "Source" line to the WhatsApp message, and every message ends with the page it came from.
+Events sent: `generate_lead` (Start now form and project brief), `whatsapp_click`, `email_click`, `select_plan`, `use_calculator`, `language_switch`, `ai_referral` (a visit arriving from ChatGPT, Perplexity, Gemini, Copilot, Claude or another AI assistant; the WhatsApp message then says "Source: AI: chatgpt" and so on). Visitors in Europe see a short consent bar first. Links tagged with `utm_source`, `utm_medium` and `utm_campaign` add a "Source" line to the WhatsApp message, and every message ends with the page it came from.
 
-Search Console and Bing verification codes go in `GOOGLE_VERIFY` and `BING_VERIFY` at the top of `tools/build/gen.py`.
+Search Console and Bing Webmaster Tools are both verified; their codes sit in `GOOGLE_VERIFY` and `BING_VERIFY` at the top of `tools/build/gen.py`.
 
 **Editing and rebuilding:** page text lives in `tools/build/content_guides.py` (guides, English and Arabic side by side) and `tools/build/content_extra.py` (glossary and country pages). Rebuild everything with `tools/build/build.sh` (needs `pip install beautifulsoup4 matplotlib playwright` and `playwright install chromium`).
 

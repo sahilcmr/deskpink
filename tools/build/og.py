@@ -69,6 +69,13 @@ for r in REG:
         jobs.append((f"abroad-{c['code']}", "en", f"For founders in {c['name']}", "Your Saudi Ejar address,", f"sorted from {c['name']}.", "From USD 900 a month", c["flag"]))
     elif r["kind"] == "abroad":
         jobs.append(("abroad", "en", "For founders abroad", "Your Saudi address,", "sorted from anywhere.", "From USD 900 a month", None))
+    elif r["kind"] == "answers":
+        from content_answers import CLUSTERS, HUB
+        jobs.append(("answers", "en", "Answers", E(HUB["h1a"]), E(HUB["h1b"]), PILL["en"], None))
+        jobs.append(("answers-ar", "ar", "إجابات", HUB["h1a"][1], HUB["h1b"][1], PILL["ar"], None))
+        for k, lab, intro in CLUSTERS:
+            jobs.append((f"answers-{k}", "en", "Answers", E(lab) + ",", "answered.", PILL["en"], None))
+            jobs.append((f"answers-{k}-ar", "ar", "إجابات", lab[1] + "،", "بإجابات واضحة.", PILL["ar"], None))
     elif r["kind"] == "index":
         jobs.append(("guides", "en", "Guides", "Ejar, CR and Balady,", "made clear.", PILL["en"], None))
         jobs.append(("guides-ar", "ar", "الأدلة", "إيجار والسجل وبلدي،", "بوضوح.", PILL["ar"], None))

@@ -150,7 +150,7 @@ def contacts(region):
 WA_FLOAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 9.2c.3 2.6 2.2 4.8 5 5.6"/></svg>'
 
 FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "guides/90-day-activity-licence-rule/"), ("National address", "guides/national-address/"), ("CR annual confirmation", "guides/cr-annual-confirmation/"),
-               ("Balady licence", "guides/balady-licence/"), ("Virtual office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/")]
+               ("Balady licence", "guides/balady-licence/"), ("Virtual office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
 
 def footer(region, base):
     def reg_li(k):
@@ -339,7 +339,7 @@ sa += f'''
         <p>What the 90-day rule means and the fastest way to meet it.</p></div>
       <span class="btn pink">Read the 90-day rule {ARROW}</span>
     </a>
-    <nav class="guide-chips rv" aria-label="Guides">{"".join(f'<a href="{h}">{t}</a>' for t, h in [FOOT_GUIDES[0]] + FOOT_GUIDES[2:6] + [FOOT_GUIDES[7]])}</nav>
+    <nav class="guide-chips rv" aria-label="Guides">{"".join(f'<a href="{h}">{t}</a>' for t, h in [FOOT_GUIDES[0]] + FOOT_GUIDES[2:6] + [FOOT_GUIDES[7], FOOT_GUIDES[8]])}</nav>
   </div>
 </section>
 

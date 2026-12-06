@@ -1,0 +1,31 @@
+# Can I use a virtual office for my CR and national address in Saudi Arabia?
+
+https://www.deskpink.com/answers/can-a-virtual-office-be-used-for-cr-and-national-address/
+Updated 2026-12-07
+
+**Short answer:** Yes, when the virtual office comes with a commercial lease registered on Ejar in your company's name. Desk Pink provides that contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR. A virtual office without an Ejar contract will not meet the requirement.
+
+## Key facts
+
+- Key condition: A commercial Ejar contract in your company's name
+- Desk Pink provides: The contract and premises documents
+- Your licensing provider files: Balady and the national address
+
+Keep the contract current. The yearly CR confirmation and licence renewals go more smoothly when the address on file is backed by a valid Ejar lease.
+
+## Desk Pink price
+
+Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, riyadh@deskpink.com.
+
+## Related questions
+
+- [What is an Ejar virtual office?](https://www.deskpink.com/answers/what-is-an-ejar-virtual-office/)
+- [How does a company get a national address in Saudi Arabia?](https://www.deskpink.com/answers/how-to-get-a-national-address-for-a-company/)
+- [Does Desk Pink file the Balady licence?](https://www.deskpink.com/answers/who-files-the-balady-licence/)
+- [Does a Saudi CR still expire?](https://www.deskpink.com/answers/does-a-saudi-cr-expire/)
+
+## Sources
+
+- [Ejar, the Saudi rental contracts platform](https://www.ejar.sa/)
+- [Saudi Post (SPL): national address](https://splonline.com.sa/en/national-address-1/)
+- [Balady, the municipal services platform](https://balady.gov.sa/)

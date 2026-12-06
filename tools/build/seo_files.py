@@ -6,7 +6,13 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content_guides import GUIDES, S, MODIFIED
-from content_extra import GLOSSARY, ABROAD, COUNTRIES
+from content_extra import GLOSSARY, ABROAD, COUNTRIES, GUIDES_INDEX
+from content_answers import ANSWERS, CLUSTERS, HUB
+
+def first(a):
+    t = a['a'][0]; parts = t.split('. '); out = parts[0] + '.'
+    if len(out) < 40 and len(parts) > 1: out += ' ' + parts[1] + '.'
+    return out.replace('..', '.')
 
 OUT = ROOT
 SITE = "https://www.deskpink.com/"
@@ -36,7 +42,7 @@ json.dump(ALL_URLS, open(os.path.join(HERE, "all_urls.json"), "w"), indent=0)
 
 # ---------------- robots ----------------
 bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
-        "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "Googlebot", "CCBot", "meta-externalagent", "DuckAssistBot", "MistralAI-User", "YandexBot"]
+        "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "Googlebot", "CCBot", "meta-externalagent", "meta-externalfetcher", "DuckAssistBot", "MistralAI-User", "YandexBot", "anthropic-ai", "Amazonbot", "cohere-ai", "YouBot", "Bytespider", "GoogleOther", "Google-CloudVertexBot", "OAI-AdsBot"]
 robots = "# Desk Pink: everyone, including AI search and assistants, is welcome to read this site.\nUser-agent: *\nAllow: /\n\n"
 robots += "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
 robots += f"Sitemap: {SITE}sitemap.xml\n"
@@ -68,8 +74,13 @@ llms += f"\n## Service and prices\n- [Ejar virtual office in Riyadh]({SITE}): pl
 llms += f"\n## For founders abroad\n- [From abroad]({SITE}abroad/): {ABROAD['desc']}\n"
 for c in COUNTRIES:
     llms += f"- [{c['short_name']}]({SITE}abroad/{c['code']}/): {c['desc']}\n"
-llms += f"\n## Arabic\n- [الصفحة الرئيسية]({SITE}ar/)\n- [قاعدة الـ90 يوماً]({SITE}ar/guides/90-day-activity-licence-rule/)\n- [متطلب عقد إيجار]({SITE}ar/ejar-requirement/)\n"
-llms += f"\n## Optional\n- [Full text of the guides]({SITE}llms-full.txt)\n- [Sitemap]({SITE}sitemap.xml)\n"
+llms += f"\n## Answers (one question per page, English and Arabic)\n- [All answers]({SITE}answers/): {E(HUB['desc'])}\n"
+for k, lab, intro in CLUSTERS:
+    llms += f"\n### {E(lab)}\n"
+    for a in ANSWERS:
+        if a["c"] == k: llms += f"- [{E(a['q'])}]({SITE}answers/{a['slug']}/): {first(a)}\n"
+llms += f"\n## Arabic\n- [الصفحة الرئيسية]({SITE}ar/)\n- [قاعدة الـ90 يوماً]({SITE}ar/guides/90-day-activity-licence-rule/)\n- [متطلب عقد إيجار]({SITE}ar/ejar-requirement/)\n- [إجابات]({SITE}ar/answers/)\n"
+llms += f"\n## Optional\n- [Full text of the guides and answers]({SITE}llms-full.txt)\n- Every guide and answer also has a Markdown copy: add .md to the page address without the final slash, for example {SITE}answers/what-is-ejar.md\n- [Sitemap]({SITE}sitemap.xml)\n"
 open(f"{OUT}/llms.txt", "w").write(llms)
 
 # ---------------- llms-full.txt ----------------
@@ -99,5 +110,91 @@ for r in REG:
     full += f"\n\n---\n\n# Saudi Ejar address for companies run from {c['name']}\n\nURL: {SITE}{r['path']}\n\n**Short answer:** {r['short']}\n\n"
     full += "\n".join(f"- {k}: {v}" for k, v in r["facts"]) + "\n"
     full += f"\n## Documents from {c['name']}\n\n{c['docs']}\n\n## Questions\n\n" + "\n\n".join(f"**{q}**\n{a}" for q, a in r["faq"]) + "\n"
+full += "\n\n---\n\n# Answers\n"
+for a in ANSWERS:
+    full += f"\n\n## {E(a['q'])}\n\nURL: {SITE}answers/{a['slug']}/\n\n{E(a['a'])}\n\n" + "\n".join(f"- {E(k)}: {E(v)}" for k, v in a["facts"]) + "\n"
+    if a.get("body"): full += "\n" + md_body(a["body"]) + "\n"
+    full += "\nSources: " + "; ".join(f"{S[k][0]} ({S[k][1]})" for k in a["src"]) + "\n"
 open(f"{OUT}/llms-full.txt", "w").write(full)
+
+# ---------------- Markdown copies (English and Arabic) ----------------
+LANG = {"en": 0, "ar": 1}
+T = {"Short answer": ("Short answer", "الإجابة المختصرة"), "Key facts": ("Key facts", "حقائق أساسية"), "Questions": ("Questions", "الأسئلة"),
+     "Sources": ("Sources", "المصادر"), "Updated": (f"Updated {MODIFIED}", f"آخر تحديث {MODIFIED}"), "Related": ("Related questions", "أسئلة ذات صلة"),
+     "Price": ("Desk Pink price", "سعر ديسك بينك"),
+     "Offer": ("Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, riyadh@deskpink.com.",
+               "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، riyadh@deskpink.com.")}
+def X(x, i): return x[i] if isinstance(x, tuple) else x
+def mdb(items, i):
+    out = []
+    for kind, val in items:
+        if kind in ("p", "note"): out.append(X(val, i))
+        elif kind == "ul": out.append("\n".join(f"- {X(x, i)}" for x in val))
+        elif kind == "ol": out.append("\n".join(f"{n + 1}. {X(x, i)}" for n, x in enumerate(val)))
+        elif kind == "table":
+            hd = [X(c, i) for c in val["head"]]
+            out.append("| " + " | ".join(hd) + " |\n|" + "---|" * len(hd) + "\n" + "\n".join("| " + " | ".join(X(c, i) for c in r) + " |" for r in val["rows"]))
+    return "\n\n".join(out)
+def write_md(rel, text):
+    p = os.path.join(OUT, rel.rstrip("/") + ".md"); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(text)
+by_ans = {a["slug"]: a for a in ANSWERS}
+md_count = 0
+for lang, i in LANG.items():
+    pre = "" if lang == "en" else "ar/"
+    for g in GUIDES:
+        t = f"# {X(g['h1a'], i)} {X(g['h1b'], i)}\n\n{SITE}{pre}{g['path']}\n{X(T['Updated'], i)}\n\n**{X(T['Short answer'], i)}:** {X(g['short'], i)}\n\n## {X(T['Key facts'], i)}\n\n"
+        t += "\n".join(f"- {X(k, i)}: {X(v, i)}" for k, v in g["facts"]) + "\n"
+        for sec in g["sections"]: t += f"\n## {X(sec['h2'], i)}\n\n{mdb(sec['body'], i)}\n"
+        t += f"\n## {X(T['Questions'], i)}\n\n" + "\n\n".join(f"**{X(q, i)}**\n{X(a, i)}" for q, a in g["faq"]) + "\n"
+        t += f"\n## {X(T['Sources'], i)}\n\n" + "\n".join(f"- [{S[k][0]}]({S[k][1]})" for k in g["sources"]) + "\n"
+        write_md(pre + g["path"], t); md_count += 1
+    for a in ANSWERS:
+        t = f"# {X(a['q'], i)}\n\n{SITE}{pre}answers/{a['slug']}/\n{X(T['Updated'], i)}\n\n**{X(T['Short answer'], i)}:** {X(a['a'], i)}\n\n## {X(T['Key facts'], i)}\n\n"
+        t += "\n".join(f"- {X(k, i)}: {X(v, i)}" for k, v in a["facts"]) + "\n"
+        if a.get("body"): t += "\n" + mdb(a["body"], i) + "\n"
+        t += f"\n## {X(T['Price'], i)}\n\n{X(T['Offer'], i)}\n"
+        t += f"\n## {X(T['Related'], i)}\n\n" + "\n".join(f"- [{X(by_ans[r]['q'], i)}]({SITE}{pre}answers/{r}/)" for r in a["rel"]) + "\n"
+        t += f"\n## {X(T['Sources'], i)}\n\n" + "\n".join(f"- [{S[k][0]}]({S[k][1]})" for k in a["src"]) + "\n"
+        write_md(pre + "answers/" + a["slug"] + "/", t); md_count += 1
+    t = f"# {X(HUB['h1a'], i)} {X(HUB['h1b'], i)}\n\n{SITE}{pre}answers/\n{X(T['Updated'], i)}\n\n{X(HUB['short'], i)}\n"
+    for k, lab, intro in CLUSTERS:
+        t += f"\n## {X(lab, i)}\n\n" + "\n\n".join(f"**[{X(a['q'], i)}]({SITE}{pre}answers/{a['slug']}/)**\n{X(a['a'], i)}" for a in ANSWERS if a["c"] == k) + "\n"
+    write_md(pre + "answers/", t); md_count += 1
+for lang, i in LANG.items():
+    pre = "" if lang == "en" else "ar/"
+    t = f"# {X(GLOSSARY['h1a'], i)} {X(GLOSSARY['h1b'], i)}\n\n{SITE}{pre}{GLOSSARY['path']}\n{X(T['Updated'], i)}\n\n" + "\n".join(f"- **{X(tm, i)}**: {X(d, i)}" for k, tm, d in GLOSSARY["terms"]) + "\n"
+    write_md(pre + GLOSSARY["path"], t); md_count += 1
+    t = f"# {X(GUIDES_INDEX['h1a'], i)} {X(GUIDES_INDEX['h1b'], i)}\n\n{SITE}{pre}guides/\n{X(T['Updated'], i)}\n\n{X(GUIDES_INDEX['short'], i)}\n\n" + "\n".join(f"- [{X(g['crumb'], i)}]({SITE}{pre}{g['path']}): {X(g['desc'], i)}" for g in GUIDES) + "\n"
+    write_md(pre + "guides/", t); md_count += 1
+for r in REG:
+    if r["kind"] == "abroad":
+        t = f"# {ABROAD['h1a']} {ABROAD['h1b']}\n\n{SITE}{r['path']}\nUpdated {MODIFIED}\n\n**Short answer:** {r['short']}\n"
+        for sec in r["sections"]:
+            if sec["id"] == "countries":
+                t += "\n## Countries\n\n" + "\n".join(f"- [{c['name']}]({SITE}abroad/{c['code']}/)" for c in COUNTRIES) + "\n"; continue
+            body = [(k, v) for k, v in sec["body"] if k != "html"]
+            t += f"\n## {sec['h2']}\n\n{mdb(body, 0)}\n"
+        t += "\n## Questions\n\n" + "\n\n".join(f"**{q}**\n{a}" for q, a in r["faq"]) + "\n"
+        write_md(r["path"], t); md_count += 1
+for r in REG:
+    if r["kind"] != "country": continue
+    c = r["data"]
+    t = f"# Saudi Ejar address for companies run from {c['name']}\n\n{SITE}{r['path']}\nUpdated {MODIFIED}\n\n**Short answer:** {r['short']}\n\n## At a glance\n\n"
+    t += "\n".join(f"- {k}: {v}" for k, v in r["facts"]) + "\n"
+    for sec in r["sections"]:
+        if sec["id"] == "countries": continue
+        body = [(k, v) for k, v in sec["body"] if k != "html"]
+        t += f"\n## {sec['h2']}\n\n{mdb(body, 0)}\n"
+    t += "\n## Questions\n\n" + "\n\n".join(f"**{q}**\n{a}" for q, a in r["faq"]) + "\n"
+    write_md(r["path"], t); md_count += 1
+
+# Arabic pages point to the Arabic Markdown copy
+for r in REG:
+    if not r["ar"]: continue
+    f = os.path.join(OUT, "ar", r["path"], "index.html")
+    if not os.path.exists(f): continue
+    h = open(f).read()
+    h2 = h.replace(f'href="{SITE}{r["path"].rstrip("/")}.md"', f'href="{SITE}ar/{r["path"].rstrip("/")}.md"')
+    if h2 != h: open(f, "w").write(h2)
+print("markdown copies:", md_count)
 print("sitemap urls:", len(ALL_URLS), "| llms.txt", len(llms), "chars | llms-full", len(full), "chars")

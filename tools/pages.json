@@ -9,7 +9,48 @@
   "guides/virtual-office-vs-office-lease/",
   "glossary/",
   "guides/",
-  "privacy/"
+  "privacy/",
+  "answers/",
+  "answers/what-is-the-90-day-rule/",
+  "answers/what-happens-after-90-days/",
+  "answers/does-the-90-day-rule-cancel-my-cr/",
+  "answers/can-the-90-day-deadline-be-extended/",
+  "answers/which-licence-for-an-office-activity/",
+  "answers/how-to-check-the-90-day-deadline/",
+  "answers/what-is-ejar/",
+  "answers/is-ejar-mandatory-for-commercial-leases/",
+  "answers/do-i-need-ejar-for-balady/",
+  "answers/is-ejar-the-same-as-ejari/",
+  "answers/can-i-use-a-residential-lease/",
+  "answers/can-a-virtual-office-give-an-ejar-contract/",
+  "answers/who-approves-the-ejar-contract/",
+  "answers/what-documents-for-an-ejar-virtual-office/",
+  "answers/what-if-my-company-owns-the-premises/",
+  "answers/how-much-does-an-ejar-virtual-office-cost/",
+  "answers/virtual-office-vs-serviced-office-vs-lease-cost/",
+  "answers/is-vat-charged-on-a-virtual-office/",
+  "answers/can-i-pay-quarterly/",
+  "answers/price-in-us-dollars-and-dirhams/",
+  "answers/what-is-not-included/",
+  "answers/can-i-cancel-an-ejar-virtual-office/",
+  "answers/what-is-an-ejar-virtual-office/",
+  "answers/can-a-virtual-office-be-used-for-cr-and-national-address/",
+  "answers/deliveries-and-signage-at-a-virtual-office/",
+  "answers/virtual-vs-dedicated-office/",
+  "answers/who-files-the-balady-licence/",
+  "answers/how-fast-can-i-get-an-ejar-address/",
+  "answers/what-is-a-balady-licence/",
+  "answers/how-to-get-a-national-address-for-a-company/",
+  "answers/is-a-national-address-mandatory/",
+  "answers/does-a-saudi-cr-expire/",
+  "answers/what-if-cr-confirmation-is-late/",
+  "answers/update-cr-after-an-address-change/",
+  "answers/do-i-need-to-be-in-saudi-arabia/",
+  "answers/can-a-foreign-owned-company-get-an-ejar-contract/",
+  "answers/what-is-a-misa-licence/",
+  "answers/do-gcc-companies-need-a-misa-licence/",
+  "answers/apostille-for-saudi-arabia/",
+  "answers/can-a-uae-company-use-ejari-in-saudi/"
  ],
  "pages": [
   {
@@ -146,6 +187,334 @@
    "desc": "Running a Saudi company from Egypt? Get an Ejar-registered business address in Riyadh without travelling. Arabic or English, USD 900 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/",
+   "title": "Ejar, CR and Balady Questions Answered (2026) | Desk Pink",
+   "desc": "Direct, dated answers to 40 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
+   "ar": true,
+   "kind": "answers",
+   "prio": "0.9"
+  },
+  {
+   "path": "answers/what-is-the-90-day-rule/",
+   "title": "What is the 90-day rule for CR activities in Saudi Arabia? | Desk Pink",
+   "desc": "Every activity on a Saudi Commercial Registration (CR) that needs a licence must be licensed within 90 days of being registered. If it isn't, the registrar…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-happens-after-90-days/",
+   "title": "What happens if I don't license a CR activity within 90 days? | Desk Pink",
+   "desc": "The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/does-the-90-day-rule-cancel-my-cr/",
+   "title": "Does the 90-day rule cancel my whole CR? | Desk Pink",
+   "desc": "No. Only the activity that was not licensed in time is removed. The CR and its other activities stay in place. A whole CR is suspended for a different…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-the-90-day-deadline-be-extended/",
+   "title": "Can the 90-day licensing deadline be extended? | Desk Pink",
+   "desc": "Yes, in principle. The implementing regulations let the registrar extend the period, either on its own or at the trader's request. An extension is not…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/which-licence-for-an-office-activity/",
+   "title": "Which licence does an office-type CR activity need? | Desk Pink",
+   "desc": "In most cases the Balady municipal licence for the premises where you work, issued through the Ministry of Municipalities and Housing's Balady platform.…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/how-to-check-the-90-day-deadline/",
+   "title": "How do I work out my 90-day licensing deadline? | Desk Pink",
+   "desc": "Take the date the activity was registered on your CR and add 90 days. That is the last day to hold the licence. Desk Pink's free 90-day calculator does the…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-is-ejar/",
+   "title": "What is Ejar in Saudi Arabia? | Desk Pink",
+   "desc": "Ejar (ejar.sa) is Saudi Arabia's government platform for registering rental contracts, overseen by the Real Estate General Authority (REGA). A lease…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/is-ejar-mandatory-for-commercial-leases/",
+   "title": "Is an Ejar contract mandatory for a commercial lease? | Desk Pink",
+   "desc": "Yes. Commercial leases in Saudi Arabia have had to be documented on Ejar since 23 February 2020, and Cabinet Resolution 405 requires licensed brokers to…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/do-i-need-ejar-for-balady/",
+   "title": "Do I need an Ejar contract for a Balady licence? | Desk Pink",
+   "desc": "Yes. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number for the premises. Without a commercial lease…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/is-ejar-the-same-as-ejari/",
+   "title": "Is Ejar the same as Ejari? | Desk Pink",
+   "desc": "No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy registration system in Dubai. An Ejari certificate has no standing in…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-i-use-a-residential-lease/",
+   "title": "Can I use a residential Ejar contract for my company? | Desk Pink",
+   "desc": "No. A company's business address must be backed by a commercial lease registered on Ejar, or a title deed. A residential lease, an unregistered paper…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-a-virtual-office-give-an-ejar-contract/",
+   "title": "Can a virtual office give me an Ejar contract? | Desk Pink",
+   "desc": "Yes, if it comes with a commercial lease registered on Ejar in your company's name. That is what Desk Pink's Ejar Virtual Office provides in Riyadh: a…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/who-approves-the-ejar-contract/",
+   "title": "Who approves the Ejar contract, and can it be done online? | Desk Pink",
+   "desc": "The contract is submitted on Ejar and the tenant approves it online. With Desk Pink, we submit the commercial lease, confirm who approves it for your…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-documents-for-an-ejar-virtual-office/",
+   "title": "What documents do I need for an Ejar virtual office? | Desk Pink",
+   "desc": "Five documents: the CR or MISA registration certificate, the articles or memorandum of association, IDs of the signatory and of shareholders owning 25% or…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-if-my-company-owns-the-premises/",
+   "title": "Do I need an Ejar contract if my company owns the premises? | Desk Pink",
+   "desc": "No. If your company owns the property, a title deed is used instead of a lease for Balady and the national address. Ejar is for rented premises. If you rent…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/how-much-does-an-ejar-virtual-office-cost/",
+   "title": "How much does an Ejar virtual office cost in Riyadh? | Desk Pink",
+   "desc": "At Desk Pink, the Ejar Virtual Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter. The Ejar Dedicated Office, with a…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/virtual-office-vs-serviced-office-vs-lease-cost/",
+   "title": "Virtual office, serviced office or lease: what does each cost in Riyadh? | Desk Pink",
+   "desc": "Public listings for offices in north Riyadh start at about SAR 15,000 a year, before fit-out, furniture and utilities. A serviced private office for 1 to 2…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/is-vat-charged-on-a-virtual-office/",
+   "title": "Is VAT charged on an Ejar virtual office? | Desk Pink",
+   "desc": "Yes. Desk Pink's prices exclude 15% VAT, which is added to the invoice. The Ejar Virtual Office is SAR 40,500 a year before VAT, or SAR 46,575 including VAT.…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-i-pay-quarterly/",
+   "title": "Can I pay for an Ejar virtual office quarterly? | Desk Pink",
+   "desc": "Yes. The Ejar Virtual Office is SAR 10,650 a quarter and the Ejar Dedicated Office SAR 19,200 a quarter, plus VAT. The first payment is due on signing, and…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/price-in-us-dollars-and-dirhams/",
+   "title": "How much is a Saudi Ejar virtual office in US dollars or UAE dirhams? | Desk Pink",
+   "desc": "Desk Pink's Ejar Virtual Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-is-not-included/",
+   "title": "What is not included in an Ejar virtual office? | Desk Pink",
+   "desc": "Desk Pink's fee covers the reserved office address, the Ejar contract in your company's name, the premises documents for Balady and the national address, and…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-i-cancel-an-ejar-virtual-office/",
+   "title": "Can I cancel an Ejar virtual office contract early? | Desk Pink",
+   "desc": "Yes, any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the virtual office or SAR 13,500 for the dedicated office…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-is-an-ejar-virtual-office/",
+   "title": "What is an Ejar virtual office? | Desk Pink",
+   "desc": "An Ejar virtual office is a registered business address with a commercial lease registered on Ejar in your company's name, without leasing and fitting out…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-a-virtual-office-be-used-for-cr-and-national-address/",
+   "title": "Can I use a virtual office for my CR and national address in Saudi Arabia? | Desk Pink",
+   "desc": "Yes, when the virtual office comes with a commercial lease registered on Ejar in your company's name. Desk Pink provides that contract and the premises…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/deliveries-and-signage-at-a-virtual-office/",
+   "title": "Can I receive deliveries or put up a sign at a virtual office address? | Desk Pink",
+   "desc": "Not at Desk Pink. The address is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/virtual-vs-dedicated-office/",
+   "title": "What is the difference between the Ejar Virtual Office and the Ejar Dedicated Office? | Desk Pink",
+   "desc": "Both give your company an Ejar-registered commercial lease and an office address in Riyadh. The Ejar Virtual Office, at SAR 40,500 a year, is the address and…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/who-files-the-balady-licence/",
+   "title": "Does Desk Pink file the Balady licence? | Desk Pink",
+   "desc": "No. Desk Pink registers the Ejar contract and provides the premises documents. Your licensing provider, such as your accountant or GRO, files the Balady…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/how-fast-can-i-get-an-ejar-address/",
+   "title": "How quickly can I get an Ejar address with Desk Pink? | Desk Pink",
+   "desc": "We reply within 24 hours. The Ejar contract is submitted once you have chosen a plan, sent the five documents, signed and paid the first instalment, and it…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-is-a-balady-licence/",
+   "title": "What is a Balady licence? | Desk Pink",
+   "desc": "Balady is the Ministry of Municipalities and Housing platform that issues and renews municipal licences for business premises. Since 4 October 2020…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/how-to-get-a-national-address-for-a-company/",
+   "title": "How does a company get a national address in Saudi Arabia? | Desk Pink",
+   "desc": "A company's national address is its official location in Saudi Post's (SPL) address system: building number, street, district, postal code and additional…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/is-a-national-address-mandatory/",
+   "title": "Is a national address mandatory for companies in Saudi Arabia? | Desk Pink",
+   "desc": "Yes. Council of Ministers Resolution 252 of 3 June 2013 made the national address mandatory for citizens, residents and businesses. For a company it appears…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/does-a-saudi-cr-expire/",
+   "title": "Does a Saudi CR still expire? | Desk Pink",
+   "desc": "No. Under the Commercial Register Law in force since 3 April 2025, a CR has no expiry date. Instead, the CR data must be confirmed every 12 months from the…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-if-cr-confirmation-is-late/",
+   "title": "What happens if I confirm my CR late? | Desk Pink",
+   "desc": "You have a 90-day grace period after the confirmation date. After that the CR is suspended, together with the licences issued under it. The Ministry of…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/update-cr-after-an-address-change/",
+   "title": "How soon must I update my CR after changing address? | Desk Pink",
+   "desc": "Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/do-i-need-to-be-in-saudi-arabia/",
+   "title": "Do I need to be in Saudi Arabia to get an Ejar business address? | Desk Pink",
+   "desc": "No. With Desk Pink everything is done remotely: documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-a-foreign-owned-company-get-an-ejar-contract/",
+   "title": "Can a foreign-owned company get an Ejar contract in Saudi Arabia? | Desk Pink",
+   "desc": "Yes. Foreign-owned companies normally get a MISA investment licence before the CR, then need a Saudi business address backed by a commercial lease registered…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-is-a-misa-licence/",
+   "title": "What is a MISA licence, and does it need an Ejar address? | Desk Pink",
+   "desc": "MISA, the Ministry of Investment, issues the investment licence that foreign-owned companies need before their CR. The licence does not replace a business…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/do-gcc-companies-need-a-misa-licence/",
+   "title": "Do GCC-owned companies need a MISA licence in Saudi Arabia? | Desk Pink",
+   "desc": "Usually not. Citizens of GCC countries can generally register a CR directly with the Ministry of Commerce without a MISA investment licence. The address…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/apostille-for-saudi-arabia/",
+   "title": "Do documents from the UK, US, India or Pakistan need an apostille for Saudi Arabia? | Desk Pink",
+   "desc": "They can be apostilled instead of going through embassy legalisation. Saudi Arabia has been a party to the Apostille Convention since 7 December 2022, and…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-a-uae-company-use-ejari-in-saudi/",
+   "title": "Can a UAE company use its Dubai office or Ejari for its Saudi CR? | Desk Pink",
+   "desc": "No. Saudi government systems accept a commercial lease registered on Ejar, Saudi Arabia's platform, or a Saudi title deed. A Dubai Ejari certificate or a UAE…",
+   "ar": true,
+   "kind": "answer",
    "prio": "0.7"
   }
  ]

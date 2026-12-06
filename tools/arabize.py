@@ -15,7 +15,7 @@ _reg = os.path.join(os.path.dirname(os.path.realpath(__file__)), "pages.json")
 if os.path.exists(_reg):
     for _p in json.load(open(_reg))["ar_paths"]: PAGES[_p + "index.html"] = _p
 AR_SET = {p.rstrip("/") for p in PAGES.values()}   # page paths that exist in Arabic
-SKIP_KEYS = {"@type", "@id", "url", "image", "logo", "email", "telephone", "priceCurrency", "price", "knowsAbout", "alternateName", "priceRange",
+SKIP_KEYS = {"@type", "@id", "url", "cssSelector", "citation", "image", "logo", "email", "telephone", "priceCurrency", "price", "knowsAbout", "alternateName", "priceRange",
              "contactType", "contactOption", "availableLanguage", "unitText", "addressRegion", "datePublished", "dateModified", "mainEntityOfPage",
              "item", "inDefinedTermSet", "valueAddedTaxIncluded", "inLanguage", "isAccessibleForFree", "areaServed", "serviceType"}
 ATTRS = ("alt", "aria-label", "placeholder", "title", "data-need", "data-v", "data-name", "data-empty")

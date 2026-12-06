@@ -105,9 +105,18 @@
   };
   window.dpTrack = track;
   /* Where the visitor came from (UTM tags), kept for this visit and added to the WhatsApp message */
+  /* Visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude and others) are tagged too */
+  const AI_REF = [["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/], ["perplexity", /(^|\.)perplexity\.ai$/], ["gemini", /(^|\.)(gemini\.google\.com|bard\.google\.com)$/],
+    ["copilot", /(^|\.)(copilot\.microsoft\.com|copilot\.cloud\.microsoft)$/], ["claude", /(^|\.)claude\.ai$/], ["deepseek", /(^|\.)deepseek\.com$/], ["grok", /(^|\.)grok\.com$/],
+    ["meta_ai", /(^|\.)meta\.ai$/], ["you", /(^|\.)you\.com$/], ["mistral", /(^|\.)chat\.mistral\.ai$/], ["phind", /(^|\.)phind\.com$/], ["duckduckgo_ai", /(^|\.)duck\.ai$/]];
   try {
     const q = new URLSearchParams(location.search);
+    let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    const us = (q.get("utm_source") || "").toLowerCase();
+    const ai = AI_REF.find(([n, re]) => (ref && re.test(ref)) || (us && re.test(us.replace(/^https?:\/\//, "").split("/")[0])));
     if (q.get("utm_source")) sessionStorage.setItem("dp-src", [q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")].filter(Boolean).join(" / "));
+    else if (ai) sessionStorage.setItem("dp-src", "AI: " + ai[0]);
+    if (ai && !sessionStorage.getItem("dp-ai")) { sessionStorage.setItem("dp-ai", ai[0]); track("ai_referral", { ai_engine: ai[0], referrer_host: ref || us }); }
   } catch (e) {}
   const srcTag = () => { try { return sessionStorage.getItem("dp-src") || ""; } catch (e) { return ""; } };
   const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); return L; };

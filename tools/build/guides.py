@@ -11,6 +11,7 @@ import gen
 from gen import head, header, footer, lead_form, final, H, ARROW, SITE, ORG, PHONE, EMAIL
 from content_guides import GUIDES, S, UPDATED, PUBLISHED, MODIFIED, L
 from content_extra import GLOSSARY, GUIDES_INDEX, ABROAD, COUNTRIES
+from content_answers import ANSWERS, BY_SLUG as ANS, CLUSTERS, CLUSTER, HUB, GUIDE_ANSWERS
 
 OUT = gen.OUT
 PAIRS = {}
@@ -44,6 +45,11 @@ UI = {
     "License every CR activity within 90 days, or it is removed. Balady needs an Ejar contract.": "رخّص كل نشاط في السجل خلال 90 يوماً وإلا شُطب، وبلدي تتطلب عقد إيجار.",
     "What the 90-day rule means and the fastest way to meet it.": "ماذا تعني قاعدة الـ90 يوماً وأسرع طريقة لاستيفائها.",
     "Read the 90-day rule": "اقرأ قاعدة الـ90 يوماً",
+    "Answers": "إجابات", "In more detail": "بالتفصيل", "Related questions": "أسئلة ذات صلة", "Quick answers": "إجابات سريعة",
+    "All answers": "كل الإجابات", "Get your Ejar address with Desk Pink": "احصل على عنوانك الموثق على إيجار مع ديسك بينك",
+    "Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. You get an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.":
+        "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. تحصل على عقد إيجار باسم شركتك ومستندات المقر لبلدي والعنوان الوطني، ونرد خلال 24 ساعة عبر واتساب.",
+    "Questions people ask": "أسئلة يطرحها الناس", "See all 40 answers": "اطّلع على الإجابات الأربعين",
 }
 PAIRS.update(UI)
 SRC_AR = {
@@ -66,7 +72,7 @@ def base_of(path): return "../" * path.count("/")
 
 def nav(base):
     return [("Ejar guide", H(base, "ejar-requirement/")), ("90-day rule", H(base, "guides/90-day-activity-licence-rule/")),
-            ("Prices", H(base) + "#prices"), ("All guides", H(base, "guides/")), ("From abroad", H(base, "abroad/"))]
+            ("Prices", H(base) + "#prices"), ("Answers", H(base, "answers/")), ("All guides", H(base, "guides/")), ("From abroad", H(base, "abroad/"))]
 
 def crumbs_html(base, crumbs):
     out = []
@@ -161,10 +167,33 @@ def write(path, html):
     os.makedirs(f"{OUT}/{path}", exist_ok=True)
     open(f"{OUT}/{path}index.html", "w").write(html)
 
-def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90.")):
+def md_url(path):
+    """Markdown copy of a page, for AI readers: /answers/what-is-ejar/ -> /answers/what-is-ejar.md"""
+    return SITE + path.rstrip("/") + ".md"
+
+def qlist_html(base, slugs, blurb=False):
+    items = []
+    for s in slugs:
+        a = ANS[s]
+        small = f"<small>{first_sentence(a)}</small>" if blurb else ""
+        items.append(f'<li><a href="{H(base, "answers/" + s + "/")}"><span>{P(a["q"])}{small}</span>{ARROW}</a></li>')
+    return f'<ul class="qlist">{"".join(items)}</ul>'
+
+def first_sentence(a):
+    """Opening of an answer for lists: the first sentence, or the first two when the first is just 'Yes.' or 'No.'."""
+    def cut(t):
+        parts = t.split(". ")
+        out = parts[0] + "."
+        if len(out) < 40 and len(parts) > 1: out += " " + parts[1] + "."
+        return out.replace("..", ".")
+    en, ar = a["a"]
+    return P((cut(en), cut(ar)))
+
+def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90."), md=True):
     pairs = [("en", path), ("ar", "ar/" + path), ("x-default", path)] if has_ar else []
     ld = {"@context": "https://schema.org", "@graph": graph}
     meta = f'\n<meta property="article:published_time" content="{PUBLISHED}">\n<meta property="article:modified_time" content="{MODIFIED}">'
+    if md: meta += f'\n<link rel="alternate" type="text/markdown" href="{md_url(path)}">'
     html = head("sa", base, title, desc, path, ld, pairs=pairs, og=f"assets/og/{og}.jpg", ogtype="article", extra_meta=meta)
     html += header("sa", base, nav(base), path if has_ar else "")
     html += content
@@ -180,11 +209,15 @@ def build_guide(g):
     crumbs = [("Home", "")] + ([("Guides", "guides/")] if path.startswith("guides/") else []) + [(P(g["crumb"]), None)]
     secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{P(s["h2"])}</h2>{body_items(s["body"])}</section>' for s in g["sections"])
     tool = NINETY_TOOL if g.get("tool") else ""
+    quick = ""
+    if g["slug"] in GUIDE_ANSWERS:
+        quick = (f'<section class="sec" id="quick"><h2>Quick answers</h2>{qlist_html(base, GUIDE_ANSWERS[g["slug"]])}'
+                 f'<div class="cta-row"><a class="btn ghost" href="{H(base, "answers/")}">See all 40 answers</a></div></section>')
     content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
 <section class="doc"><div class="wrap doc-grid">
 <article class="prose">{facts_html(g["facts"])}{tool}{toc_html(g["sections"])}{secs}
 <section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(g["faq"])}</div></section>
-{sources_html(g["sources"])}</article>
+{quick}{sources_html(g["sources"])}</article>
 {aside(base)}
 </div></section>
 {related_html(base, g["related"])}'''
@@ -228,6 +261,86 @@ def build_guides_index():
     REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "index", "prio": "0.7"})
 
 # ------------------------------------------------------------------------------------------
+# Answers: one page per question, plus the hub
+OFFER_H = "Get your Ejar address with Desk Pink"
+OFFER_P = ("Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. "
+           "You get an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.")
+
+def trim(t, n=158):
+    if len(t) <= n: return t
+    cut = t[:n].rsplit(" ", 1)[0].rstrip(",;:،")
+    return cut + "…"
+
+def build_answer(a):
+    path = f"answers/{a['slug']}/"; base = base_of(path)
+    q = P(a["q"]); ans = P(a["a"])
+    lab, _ = CLUSTER[a["c"]]
+    crumbs = [("Home", ""), ("Answers", "answers/"), (q, None)]
+    title = P((a["q"][0] + " | Desk Pink", a["q"][1] + " | ديسك بينك"))
+    desc = P((trim(a["a"][0]), trim(a["a"][1])))
+    body = ""
+    if a.get("body"):
+        body = f'<section class="sec" id="detail"><h2>In more detail</h2>{body_items(a["body"])}</section>'
+    btns = ""
+    if a.get("cta"):
+        btns += f'<a class="btn" href="{H(base, a["cta"][1])}">{P(a["cta"][0])} {ARROW}</a>'
+    btns += f'<a class="btn{" ghost" if a.get("cta") else ""}" href="{H(base)}#prices">See prices</a>'
+    content = f'''
+<section class="doc-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">{crumbs_html(base, crumbs)}</nav>
+<span class="eyebrow">{P(lab)}</span>
+<h1 class="q">{q}</h1>
+<div class="answer"><span class="answer-k">Short answer</span><p>{ans}</p></div>
+<p class="meta"><span>{P(UPDATED)}</span><span aria-hidden="true">·</span><span>Desk Pink</span></p>
+</div></section>
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose">{facts_html(a["facts"])}{body}
+<section class="sec offer" id="next"><h2>{OFFER_H}</h2><p>{OFFER_P}</p><div class="cta-row">{btns}</div></section>
+<section class="sec" id="related"><h2>Related questions</h2>{qlist_html(base, a["rel"])}
+<div class="cta-row"><a class="btn ghost" href="{H(base, "answers/")}">All answers</a></div></section>
+{sources_html(a["src"])}</article>
+{aside(base)}
+</div></section>'''
+    url = SITE + path
+    graph = [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "en",
+         "datePublished": PUBLISHED, "dateModified": MODIFIED, "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
+         "about": {"@id": SITE + "#ejar-virtual-office"}, "publisher": {"@id": SITE + "#org"},
+         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".doc-hero h1", ".answer p"]}},
+        {"@type": "Article", "@id": url + "#article", "headline": q, "description": desc, "datePublished": PUBLISHED, "dateModified": MODIFIED,
+         "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}, "mainEntityOfPage": url, "inLanguage": "en",
+         "image": SITE + f"assets/og/answers-{a['c']}.jpg", "isAccessibleForFree": True, "articleSection": P(lab),
+         "citation": [S[k][1] for k in a["src"]]},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "dateCreated": PUBLISHED,
+            "acceptedAnswer": {"@type": "Answer", "text": ans, "dateCreated": PUBLISHED, "url": url, "author": {"@id": SITE + "#org"}}}]},
+        ORG, crumbs_ld(crumbs, path)]
+    page_shell(path, title, desc, f"answers-{a['c']}", graph, True, content, base)
+    REGISTRY.append({"path": path, "title": title, "desc": desc, "ar": True, "kind": "answer", "data": a, "prio": "0.7"})
+
+def build_answers_hub():
+    g = HUB; path, base = g["path"], base_of(g["path"])
+    crumbs = [("Home", ""), (P(g["crumb"]), None)]
+    secs = ""
+    for k, lab, intro in CLUSTERS:
+        slugs = [a["slug"] for a in ANSWERS if a["c"] == k]
+        secs += f'<section class="sec qhub-sec" id="{k}"><h2>{P(lab)}</h2><p>{P(intro)}</p>{qlist_html(base, slugs, blurb=True)}</section>'
+    toc = "".join(f'<li><a href="#{k}">{P(lab)}</a></li>' for k, lab, _ in CLUSTERS)
+    content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose"><nav class="toc" aria-label="On this page"><b>On this page</b><ul>{toc}</ul></nav>{secs}</article>
+{aside(base)}
+</div></section>
+{related_html(base, ["ejar-requirement/", "guides/90-day-activity-licence-rule/", "abroad/"])}'''
+    url = SITE + path
+    graph = [{"@type": "CollectionPage", "@id": url + "#page", "name": P(g["title"]), "description": P(g["desc"]), "url": url, "inLanguage": "en",
+              "dateModified": MODIFIED, "isPartOf": {"@id": SITE + "#website"},
+              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ANSWERS), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + "answers/" + a["slug"] + "/", "name": P(a["q"])} for i, a in enumerate(ANSWERS)]}},
+             {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": P(a["q"]), "acceptedAnswer": {"@type": "Answer", "text": P(a["a"]), "url": SITE + "answers/" + a["slug"] + "/"}} for a in ANSWERS]},
+             ORG, crumbs_ld(crumbs, path)]
+    page_shell(path, P(g["title"]), P(g["desc"]), g["og"], graph, True, content, base)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "answers", "prio": "0.9"})
+
+# ------------------------------------------------------------------------------------------
 PRIVACY = {
     "title": L("Privacy | Desk Pink", "الخصوصية | ديسك بينك"),
     "desc": L("How Desk Pink handles the details you send us and the analytics we use on deskpink.com.", "كيف تتعامل ديسك بينك مع البيانات التي ترسلها والتحليلات المستخدمة في deskpink.com."),
@@ -259,7 +372,7 @@ def build_privacy():
     content = hero_html(base, crumbs, "Privacy", P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
 <section class="doc"><div class="wrap doc-grid"><article class="prose">{secs}</article>{aside(base)}</div></section>'''
     graph = [{"@type": "WebPage", "@id": SITE + path + "#page", "name": P(g["title"]), "url": SITE + path}, ORG]
-    page_shell(path, P(g["title"]), P(g["desc"]), "ejar", graph, True, content, base)
+    page_shell(path, P(g["title"]), P(g["desc"]), "ejar", graph, True, content, base, md=False)
     REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "privacy", "prio": "0.2"})
 
 # ------------------------------------------------------------------------------------------
@@ -351,6 +464,10 @@ if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
     build_glossary(); build_guides_index(); build_privacy(); build_abroad()
     for c in COUNTRIES: build_country(c)
+    build_answers_hub()
+    for a in ANSWERS: build_answer(a)
+    for k, lab, intro in CLUSTERS: P(lab); P(intro)
+    P(HUB["title"]); P(HUB["desc"])
     # FAQ/section strings shared with the home page and nav
     for t, h in gen.FOOT_GUIDES: P((t, UI.get(t, t)))
     json.dump(PAIRS, open(os.path.join(ROOT, "tools", "i18n_ar_pages.json"), "w"), ensure_ascii=False, indent=0, sort_keys=True)
