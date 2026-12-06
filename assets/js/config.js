@@ -14,5 +14,5 @@ window.DESK_PINK = {
   // Analytics. Paste an ID to switch a tool on; leave empty to keep it off.
   ga4: "",                 // Google Analytics 4 measurement ID, like "G-XXXXXXXXXX"
   clarity: "",             // Microsoft Clarity project ID, like "abcd1234ef"
-  vercelAnalytics: false   // true once Web Analytics is enabled for this project in Vercel
+  vercelAnalytics: true    // true once Web Analytics is enabled for this project in Vercel
 };
