@@ -26,7 +26,7 @@ MENU = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="curr
 REG = {"sa": ("Saudi Arabia", ""), "uae": ("UAE", "uae/"), "global": ("Global", "global/")}
 
 GOOGLE_VERIFY = "z7qiL0P7BH8MsWRKwTYWcCtQg2Z6_srW4k8jAXAoiDw"   # paste the Search Console HTML-tag code here
-BING_VERIFY = ""     # paste the Bing Webmaster Tools msvalidate.01 code here
+BING_VERIFY = "D6A958EB53F0B1054D33C30C3AB48A54"     # paste the Bing Webmaster Tools msvalidate.01 code here
 
 def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/img/og-deskpink.jpg", ogtype="website", extra_meta=""):
     url = SITE + path
