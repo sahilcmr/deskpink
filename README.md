@@ -10,6 +10,25 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 | Global | `global/index.html` | Region chooser that sends people to Saudi Arabia first |
 | Business solutions | `solutions/index.html` | Bespoke branding and marketing, with a three-step project brief (services, project, contact) |
 
+## Guides, AI search and tracking (December 2026)
+
+**Guides (English and Arabic):** `/ejar-requirement/`, `/guides/90-day-activity-licence-rule/`, `/guides/national-address/`, `/guides/cr-annual-confirmation/`, `/guides/balady-licence/`, `/guides/misa-licence-address/`, `/guides/virtual-office-vs-office-lease/`, `/glossary/`, `/privacy/`. Arabic twins live under `/ar/`.
+
+**Founders abroad (English):** `/abroad/` plus `/abroad/uk/`, `/abroad/uae/`, `/abroad/usa/`, `/abroad/india/`, `/abroad/pakistan/`, `/abroad/egypt/`.
+
+**AI search and search engines:** `llms.txt` and `llms-full.txt` (plain-text summaries for AI assistants), `robots.txt` (all crawlers, including AI search bots, allowed), `sitemap.xml` (every page with its Arabic twin), structured data on every page (organisation, service and prices, articles, FAQs, how-to steps, breadcrumbs), share images in `assets/og/`, and an IndexNow key file at the root.
+
+**Tracking:** set the IDs in `assets/js/config.js`:
+- `ga4`: Google Analytics 4 measurement ID (`G-...`)
+- `clarity`: Microsoft Clarity project ID
+- `vercelAnalytics`: `true` once Web Analytics is switched on in Vercel
+
+Events sent: `generate_lead` (Start now form and project brief), `whatsapp_click`, `email_click`, `select_plan`, `use_calculator`, `language_switch`. Visitors in Europe see a short consent bar first. Links tagged with `utm_source`, `utm_medium` and `utm_campaign` add a "Source" line to the WhatsApp message, and every message ends with the page it came from.
+
+Search Console and Bing verification codes go in `GOOGLE_VERIFY` and `BING_VERIFY` at the top of `tools/build/gen.py`.
+
+**Editing and rebuilding:** page text lives in `tools/build/content_guides.py` (guides, English and Arabic side by side) and `tools/build/content_extra.py` (glossary and country pages). Rebuild everything with `tools/build/build.sh` (needs `pip install beautifulsoup4 matplotlib playwright` and `playwright install chromium`).
+
 ## Arabic and English
 
 Every page has an Arabic twin under `/ar/` (`/ar/`, `/ar/solutions/`, `/ar/uae/`, `/ar/global/`). The **العربية / English** button in the header switches between them and keeps you on the same page. Arabic pages are right-to-left, use IBM Plex Sans Arabic and Noto Kufi Arabic, and send the WhatsApp message and the project brief in Arabic. The activity list is searchable in Arabic as well as English.

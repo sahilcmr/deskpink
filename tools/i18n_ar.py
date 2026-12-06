@@ -45,7 +45,7 @@ AR = {
 "UAE": "الإمارات",
 "enquiries": "استفسارات",
 "Contact": "تواصل معنا",
-"WhatsApp +966 57 067 2946": "واتساب +966 57 067 2946",
+"WhatsApp +971 50 296 4567": "واتساب +971 50 296 4567",
 "© 2026 Desk Pink · deskpink.com": "© 2026 ديسك بينك · deskpink.com",
 "Virtual office Riyadh · Ejar virtual office · CR business address": "مكتب افتراضي الرياض · مكتب افتراضي بعقد إيجار · عنوان للسجل التجاري",
 "WhatsApp us": "راسلنا على واتساب",
@@ -379,5 +379,16 @@ AR = {
 "Dedicated office for daily use plus everything in the Ejar Virtual Office, per year, excluding VAT.": "مكتب مخصّص للاستخدام اليومي مع كل ما في مكتب إيجار الافتراضي، سنوياً، دون ضريبة القيمة المضافة.",
 "html": "html",
 "e.g. 7012345678": "مثال: 7012345678",
+"LLM summary": "ملخص للذكاء الاصطناعي",
+"Ejar Virtual Office in Riyadh": "مكتب إيجار الافتراضي في الرياض",
+"Breadcrumb": "مسار التنقل",
+"Run your Saudi company from the UK, UAE, US, India, Pakistan or Egypt? Get an Ejar-registered business address in Riyadh without flying in. From USD 900 a month.": "تدير شركتك السعودية من المملكة المتحدة أو الإمارات أو الولايات المتحدة أو الهند أو باكستان أو مصر؟ احصل على عنوان عمل في الرياض موثق على إيجار دون سفر، ابتداءً من 900 دولار شهرياً.",
 "e.g. 1234567": "مثال: 1234567",
 }
+
+# Guide, glossary and privacy pages: pairs written by the page builder (English key, Arabic value).
+import json as _json, os as _os
+_p = _os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "i18n_ar_pages.json")
+if _os.path.exists(_p):
+    for _k, _v in _json.load(open(_p, encoding="utf-8")).items():
+        AR.setdefault(_k, _v)

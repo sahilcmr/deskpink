@@ -10,8 +10,16 @@ from i18n_ar import AR
 OUT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 SITE = "https://www.deskpink.com/"
 PAGES = {"index.html": "", "uae/index.html": "uae/", "global/index.html": "global/", "solutions/index.html": "solutions/"}
+# Guide pages with an Arabic twin are listed in tools/pages.json (written by the page builder).
+_reg = os.path.join(os.path.dirname(os.path.realpath(__file__)), "pages.json")
+if os.path.exists(_reg):
+    for _p in json.load(open(_reg))["ar_paths"]: PAGES[_p + "index.html"] = _p
+AR_SET = {p.rstrip("/") for p in PAGES.values()}   # page paths that exist in Arabic
+SKIP_KEYS = {"@type", "@id", "url", "image", "logo", "email", "telephone", "priceCurrency", "price", "knowsAbout", "alternateName", "priceRange",
+             "contactType", "contactOption", "availableLanguage", "unitText", "addressRegion", "datePublished", "dateModified", "mainEntityOfPage",
+             "item", "inDefinedTermSet", "valueAddedTaxIncluded", "inLanguage", "isAccessibleForFree", "areaServed", "serviceType"}
 ATTRS = ("alt", "aria-label", "placeholder", "title", "data-need", "data-v", "data-name", "data-empty")
-PHONE = "+966 57 067 2946"
+PHONE = "+971 50 296 4567"
 missing = {}
 
 def norm(t): return re.sub(r"\s+", " ", t).strip()
@@ -38,6 +46,9 @@ def fix_url(u, en_dir, ar_dir):
     if page:
         if target.endswith("index.html"): target = target[: -len("index.html")]
         target = target.rstrip("/")
+        if target not in AR_SET:   # English-only page: link to the English version
+            rel = posixpath.relpath(target or ".", ar_dir.rstrip("/") or ".")
+            return (rel.rstrip("/") + "/" if rel != "." else "./") + frag
         target = "ar" + ("/" + target if target else "")
         rel = posixpath.relpath(target, ar_dir.rstrip("/") or ".")
         rel = (rel if rel != "." else "./").rstrip("/") + ("/" if rel != "." else "")
@@ -55,7 +66,7 @@ def tr_json(o, where):
         return o
     if isinstance(o, list): return [tr_json(x, where) for x in o]
     if isinstance(o, dict):
-        return {k: (v if k in ("@type", "@id", "url", "image", "logo", "email", "telephone", "priceCurrency", "price") else tr_json(v, where)) for k, v in o.items()}
+        return {k: (v if k in SKIP_KEYS else tr_json(v, where)) for k, v in o.items()}
     return o
 
 def build(src, page):
@@ -94,7 +105,13 @@ def build(src, page):
     can = s.find("link", rel="canonical"); can["href"] = url
     ogu = s.find("meta", property="og:url"); ogu["content"] = url
     s.find("meta", property="og:site_name")["content"] = "ديسك بينك"
-    loc = s.new_tag("meta", property="og:locale"); loc["content"] = "ar_SA"; ogu.insert_after(loc)
+    loc = s.find("meta", property="og:locale")
+    if loc: loc["content"] = "ar_SA"
+    else: loc = s.new_tag("meta", property="og:locale"); loc["content"] = "ar_SA"; ogu.insert_after(loc)
+    # Arabic share image when one exists
+    for m in s.find_all("meta", attrs={"content": re.compile(r"assets/og/[\w-]+\.jpg$")}):
+        arimg = re.sub(r"\.jpg$", "-ar.jpg", m["content"])
+        if os.path.exists(os.path.join(OUT, arimg.replace(SITE, ""))): m["content"] = arimg
     # Arabic fonts: preload
     last_pre = s.find_all("link", rel="preload")[-1]
     for f in ("ibm-plex-sans-arabic-400.woff2", "noto-kufi-arabic-wght.woff2"):
@@ -111,7 +128,23 @@ def build(src, page):
     for sc in s.find_all("script", type="application/ld+json"):
         d = json.loads(sc.string)
         d = tr_json(d, where)
-        for node in d.get("@graph", []): node["inLanguage"] = "ar"
+        def arurl(u):
+            if not isinstance(u, str) or not u.startswith(SITE): return u
+            p, _, f = u[len(SITE):].partition("#")
+            if p.rstrip("/") in AR_SET or p == "": return SITE + "ar/" + p + (("#" + f) if f else "")
+            return u
+        for node in d.get("@graph", []):
+            if node.get("@type") in ("ProfessionalService", "Service", "WebSite"): continue
+            node["inLanguage"] = "ar"
+            for k in ("mainEntityOfPage", "url"):
+                if k in node: node[k] = arurl(node[k])
+            if isinstance(node.get("@id"), str) and not node["@id"].endswith(("#org", "#website", "#ejar-virtual-office")): node["@id"] = arurl(node["@id"])
+            for it in node.get("itemListElement", []):
+                if "item" in it: it["item"] = arurl(it["item"])
+                if "url" in it: it["url"] = arurl(it["url"])
+            if isinstance(node.get("mainEntity"), dict):
+                for it in node["mainEntity"].get("itemListElement", []):
+                    if "url" in it: it["url"] = arurl(it["url"])
         sc.string = json.dumps(d, ensure_ascii=False)
 
     # keep phone numbers left-to-right inside Arabic text
@@ -139,19 +172,6 @@ def build(src, page):
 
 for src, page in PAGES.items():
     print("wrote", build(src, page))
-
-# sitemap: every page in English and Arabic, with alternates
-def alts(p):
-    if p == "solutions/":
-        return [("en-SA", "solutions/"), ("ar-SA", "ar/solutions/")]
-    return [("en-SA", ""), ("ar-SA", "ar/"), ("en-AE", "uae/"), ("ar-AE", "ar/uae/"), ("en", "global/"), ("ar", "ar/global/")]
-prio = {"": "1.0", "solutions/": "0.7", "uae/": "0.6", "global/": "0.6"}
-rows = []
-for p in ("", "solutions/", "uae/", "global/"):
-    for loc in (p, "ar/" + p):
-        al = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{q}"/>' for h, q in alts(p))
-        rows.append(f'  <url><loc>{SITE}{loc}</loc><changefreq>monthly</changefreq><priority>{prio[p] if not loc.startswith("ar/") else str(round(float(prio[p]) - 0.1, 1))}</priority>\n    {al}</url>')
-open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 if missing:
     print("\nUNTRANSLATED:")

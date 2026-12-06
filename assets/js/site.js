@@ -23,7 +23,12 @@
     future: "هذا التاريخ في المستقبل. أضف تاريخ تسجيل سجلك التجاري.", dueToday: "مستحق اليوم",
     days: n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? `${fmtN(n)} أيام` : `${fmtN(n)} يوماً`,
     dayWord: n => n === 1 ? "يوم" : n === 2 ? "يومان" : n <= 10 ? "أيام" : "يوماً", capSuffix: "حتى تأكيد سجلك التجاري",
-    lastDue: (p, q) => `كان آخر موعد استحقاق لك ${p}. إن لم تؤكد سجلك بعد، فافعل ذلك قبل ${q}.`
+    lastDue: (p, q) => `كان آخر موعد استحقاق لك ${p}. إن لم تؤكد سجلك بعد، فافعل ذلك قبل ${q}.`,
+    lPage: "الصفحة", lSource: "المصدر", waQ: r => `السلام عليكم ديسك بينك (${r})، لدي سؤال.`, waQSol: "السلام عليكم ديسك بينك، لدي سؤال عن العلامة التجارية والتسويق.",
+    addDate: "أضف تاريخاً", nPassed: "انتهت المهلة",
+    nLate: "انقضت الـ90 يوماً. اسأل المسجل عن التمديد، أو أعد قيد النشاط ورخّصه.",
+    nSoon: "بقي أقل من أسبوعين. أمّن عنوانك الموثق على إيجار الآن ليُقدَّم طلب بلدي في الوقت.",
+    pvText: "نستخدم ملفات تعريف الارتباط التحليلية لمعرفة الصفحات المفيدة للزوار.", pvYes: "موافق", pvNo: "رفض", pvLink: "الخصوصية"
   } : {
     region: { sa: "Saudi Arabia", uae: "UAE", global: "Global" },
     helloSol: "Hello Desk Pink, I'd like to talk about branding and marketing.", hello: "Hello Desk Pink, I'd like to start.",
@@ -39,12 +44,81 @@
     bDoneH: "Brief received. Thank you.", bDoneP: c => `We’ll contact you by ${c.toLowerCase()} within 24 hours.`, bChat: "Chat on WhatsApp now",
     future: "That date is in the future. Add the date your CR was registered.", dueToday: "Due today",
     days: n => `${fmtN(n)} days`, dayWord: n => n === 1 ? "day" : "days", capSuffix: "until your CR confirmation",
-    lastDue: (p, q) => `Your last due date was ${p}. If you haven't confirmed it yet, do it before ${q}.`
+    lastDue: (p, q) => `Your last due date was ${p}. If you haven't confirmed it yet, do it before ${q}.`,
+    lPage: "Page", lSource: "Source", waQ: r => `Hello Desk Pink (${r}), I have a question.`, waQSol: "Hello Desk Pink, I have a question about branding and marketing.",
+    addDate: "Add a date", nPassed: "Passed",
+    nLate: "The 90 days have passed. Ask the registrar about an extension, or register the activity again and license it.",
+    nSoon: "Less than two weeks left. Secure your Ejar address now so Balady can be filed in time.",
+    pvText: "We use analytics cookies to see which pages help people.", pvYes: "Accept", pvNo: "Decline", pvLink: "Privacy"
   };
   const REGION_NAME = T.region[REGION];
   const TOPIC = body.dataset.topic || "";
   const state = { cr: "", activity: "", code: "", pkg: "", plan: "yearly", docs: [], need: [] };
   const fmtN = n => Math.round(n).toLocaleString("en-US");
+
+  /* 0. Analytics: Google Analytics 4, Microsoft Clarity, Vercel Web Analytics.
+     IDs live in config.js. Visitors in Europe (by time zone) are asked first; everyone else can decline any time. */
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+  const EU = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)/.test(tz);
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let consent = store.get("dp-consent");
+  const allowed = () => consent === "yes" || (!EU && consent !== "no");
+  const addScript = (src, defer) => { const s = document.createElement("script"); s.async = !defer; s.defer = !!defer; s.src = src; document.head.appendChild(s); };
+  window.dataLayer = window.dataLayer || [];
+  const gtag = window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  let clarityOn = false;
+  const startClarity = () => {
+    if (clarityOn || !C.clarity) return; clarityOn = true;
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", C.clarity);
+    window.clarity("consent");
+    window.clarity("set", "language", AR ? "ar" : "en");
+  };
+  if (C.ga4) {
+    const g = allowed() ? "granted" : "denied";
+    gtag("consent", "default", { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g, wait_for_update: 500 });
+    gtag("js", new Date());
+    gtag("config", C.ga4, { page_language: AR ? "ar" : "en", site_region: REGION });
+    addScript("https://www.googletagmanager.com/gtag/js?id=" + C.ga4);
+  }
+  if (C.vercelAnalytics) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; addScript("/_vercel/insights/script.js", true); }
+  if (allowed()) startClarity();
+  const grant = yes => {
+    consent = yes ? "yes" : "no"; store.set("dp-consent", consent);
+    const g = yes ? "granted" : "denied";
+    if (C.ga4) gtag("consent", "update", { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    if (yes) startClarity();
+  };
+  if (EU && !consent && (C.ga4 || C.clarity)) {
+    const logo = document.querySelector(".logo");
+    const home = logo ? logo.getAttribute("href") : "./";
+    const bar = document.createElement("div");
+    bar.className = "privacy-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", T.pvLink);
+    bar.innerHTML = `<p>${T.pvText} <a href="${home === "./" ? "" : home}privacy/">${T.pvLink}</a></p><div class="row"><button class="btn sm" type="button" data-pv="1">${T.pvYes}</button><button class="btn ghost sm" type="button" data-pv="0">${T.pvNo}</button></div>`;
+    bar.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (!b) return; grant(b.dataset.pv === "1"); bar.remove(); });
+    document.body.appendChild(bar);
+  }
+  const track = (name, params = {}) => {
+    const p = Object.assign({ page_path: location.pathname, language: AR ? "ar" : "en", site_region: REGION }, params);
+    if (C.ga4) gtag("event", name, p);
+    if (clarityOn && window.clarity) window.clarity("event", name);
+    if (window.va) window.va("event", { name: name });
+  };
+  window.dpTrack = track;
+  /* Where the visitor came from (UTM tags), kept for this visit and added to the WhatsApp message */
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("utm_source")) sessionStorage.setItem("dp-src", [q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")].filter(Boolean).join(" / "));
+  } catch (e) {}
+  const srcTag = () => { try { return sessionStorage.getItem("dp-src") || ""; } catch (e) { return ""; } };
+  const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); return L; };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    const h = a.getAttribute("href") || "";
+    if (a.hasAttribute("data-wa-direct")) track("whatsapp_click", { link_location: a.closest(".wa-float") ? "float" : a.closest(".mbar") ? "mobile_bar" : a.closest("footer") ? "footer" : "page" });
+    else if (h.startsWith("mailto:")) track("email_click");
+    else if (a.hasAttribute("data-lang-toggle")) track("language_switch", { to_language: AR ? "en" : "ar" });
+    else if (a.matches("[data-wa]")) track("whatsapp_click", { link_location: "after_form" });
+  });
   const fmtD = d => d.toLocaleDateString(document.documentElement.lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   /* 1. Header: hide the region bar on scroll, thin reading progress line */
@@ -157,7 +231,7 @@
     if (state.pkg) L.push(`${T.lPackage}: ${state.pkg}`);
     if (state.docs.length) L.push(`${T.lDocs}: ${T.docsOf(state.docs.length, 5)}`);
     if (state.need.length) L.push(`${T.lLooking}: ${state.need.join(AR ? "، " : ", ")}`);
-    return L.join("\n");
+    return L.concat(trailer()).join("\n");
   };
   const waUrl = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
   const mailUrl = text => `mailto:${C.email}?subject=${encodeURIComponent(T.mailSubject(REGION_NAME))}&body=${encodeURIComponent(text)}`;
@@ -210,6 +284,7 @@
       const text = message(form);
       const wa = waUrl(text);
       window.open(wa, "_blank", "noopener");
+      track("generate_lead", { form_id: form.id, method: "whatsapp", activity_code: state.code || "other", package_name: state.pkg || "" });
       if (C.formEndpoint) {
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ language: AR ? "ar" : "en", region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
@@ -240,6 +315,7 @@
   $$("[data-pick]").forEach(b => b.addEventListener("click", () => {
     const plan = b.closest("[data-name]");
     setPkg(`${plan.dataset.name} · ${state.plan === "yearly" ? T.paidY : T.paidQ}`);
+    track("select_plan", { plan_name: plan.dataset.name, billing: state.plan });
     goStart();
   }));
   $$("[data-go]").forEach(b => b.addEventListener("click", e => {
@@ -338,7 +414,8 @@
                   name: val("name"), email: val("email"), phone: `${val("cc")} ${val("phone")}`.trim(), contact: seg("contact") || T.bWa };
       const text = [T.bHello, "", `${T.bServices}: ${d.services}`, `${T.bCompany}: ${d.company}`, `${T.bStart}: ${d.timeline}`, `${T.bBudget}: ${d.budget}`]
         .concat(d.notes ? [`${T.bNotes}: ${d.notes}`] : [])
-        .concat(["", `${T.bName}: ${d.name}`, `${T.bEmail}: ${d.email}`, `${T.bPhone}: ${d.phone}`, `${T.bReach}: ${d.contact}`]).join("\n");
+        .concat(["", `${T.bName}: ${d.name}`, `${T.bEmail}: ${d.email}`, `${T.bPhone}: ${d.phone}`, `${T.bReach}: ${d.contact}`]).concat(trailer()).join("\n");
+      track("generate_lead", { form_id: "brief", method: C.formEndpoint ? "form" : "whatsapp", services: d.services, timeline: d.timeline, budget: d.budget });
       const wa = waUrl(text);
       $$("[data-wa]", brief).forEach(a => a.href = wa);
       $$("[data-mail]", brief).forEach(a => { a.href = mailUrl(text); a.hidden = false; });
@@ -403,6 +480,7 @@
       }
     };
     inp.addEventListener("change", run); inp.addEventListener("input", run);
+    inp.addEventListener("change", () => track("use_calculator", { tool: "cr_confirmation" }), { once: true });
   }
 
   /* 11. Setup rail fills as you scroll through the steps */
@@ -430,7 +508,26 @@
     $$("[data-form], .hero").forEach(el => mo.observe(el));
     addEventListener("scroll", () => { mbar.classList.toggle("show", seen.size === 0 && scrollY > 400); body.classList.toggle("mbar-on", mbar.classList.contains("show")); }, { passive: true });
   }
-  $$("[data-wa-direct]").forEach(a => a.href = waUrl(TOPIC === "solutions" ? "Hello Desk Pink, I have a question about branding and marketing." : `Hello Desk Pink (${REGION_NAME}), I have a question.`));
+  $$("[data-wa-direct]").forEach(a => a.href = waUrl([TOPIC === "solutions" ? T.waQSol : T.waQ(REGION_NAME)].concat(trailer()).join("\n")));
+
+  /* 15. 90-day activity licence calculator (guide page) */
+  $$("[data-ninety]").forEach(box => {
+    const inp = $("input", box), due = $("[data-n-due]", box), left = $("[data-n-left]", box), warn = $("[data-n-warn]", box);
+    if (!inp) return;
+    inp.max = new Date().toISOString().slice(0, 10);
+    let used = false;
+    inp.addEventListener("input", () => {
+      if (!inp.value) { due.textContent = left.textContent = T.addDate; warn.hidden = true; left.classList.remove("late"); return; }
+      const d = new Date(inp.value + "T00:00:00"); const dd = new Date(d); dd.setDate(dd.getDate() + 90);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const n = Math.round((dd - today) / 864e5);
+      due.textContent = fmtD(dd);
+      left.textContent = n > 0 ? T.days(n) : n === 0 ? T.dueToday : T.nPassed;
+      left.classList.toggle("late", n < 0);
+      warn.hidden = n > 14; warn.textContent = n < 0 ? T.nLate : T.nSoon;
+      if (!used) { used = true; track("use_calculator", { tool: "90_day_rule" }); }
+    });
+  });
 
   /* 14. Nav highlights the section in view */
   const links = $$(".nav ul a[href^='#']");

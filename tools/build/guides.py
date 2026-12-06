@@ -1,0 +1,360 @@
+# -*- coding: utf-8 -*-
+"""Builds the guide, glossary, privacy and founders-abroad pages (English).
+Arabic versions of the bilingual pages are made afterwards by tools/arabize.py,
+using the English/Arabic pairs this script writes to tools/i18n_ar_pages.json."""
+import json, os, sys
+import os, sys
+HERE = os.path.dirname(os.path.realpath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen
+from gen import head, header, footer, lead_form, final, H, ARROW, SITE, ORG, PHONE, EMAIL
+from content_guides import GUIDES, S, UPDATED, PUBLISHED, MODIFIED, L
+from content_extra import GLOSSARY, GUIDES_INDEX, ABROAD, COUNTRIES
+
+OUT = gen.OUT
+PAIRS = {}
+AR_PATHS = []          # pages that get an Arabic twin
+REGISTRY = []          # every page built here, for the sitemap and llms files
+
+def P(x):
+    """English text of a (en, ar) pair, remembering the pair for the Arabic build."""
+    if isinstance(x, tuple):
+        PAIRS[x[0]] = x[1]
+        return x[0]
+    return x
+
+UI = {
+    "Short answer": "الإجابة المختصرة", "Key facts": "حقائق أساسية", "On this page": "في هذه الصفحة", "Sources": "المصادر",
+    "Related guides": "أدلة ذات صلة", "Home": "الرئيسية", "Read the guide": "اقرأ الدليل", "All guides": "كل الأدلة",
+    "From abroad": "من خارج السعودية", "90-day rule": "قاعدة الـ90 يوماً", "Ejar guide": "دليل إيجار",
+    "Check your 90-day deadline": "احسب مهلة الـ90 يوماً", "Date the activity was registered": "تاريخ قيد النشاط",
+    "Licence needed by": "الترخيص مطلوب قبل", "Days left": "الأيام المتبقية",
+    "Get your Ejar address": "احصل على عنوانك الموثق", "before day 90.": "قبل اليوم التسعين.",
+    "Ejar Virtual Office": "مكتب إيجار الافتراضي", "a month, paid yearly": "شهرياً، تُدفع سنوياً", "See prices": "عرض الأسعار",
+    "Desk Pink": "ديسك بينك", "Questions": "الأسئلة", "Guides": "الأدلة", "Glossary": "المصطلحات",
+    "Privacy": "الخصوصية", "The 90-day rule": "قاعدة الـ90 يوماً", "Ejar requirement": "متطلب عقد إيجار",
+    "National address": "العنوان الوطني", "CR annual confirmation": "التأكيد السنوي للسجل", "Balady licence": "رخصة بلدي",
+    "Virtual office vs lease": "مكتب افتراضي أم استئجار", "MISA licence address": "عنوان ترخيص ميسا",
+    "United Kingdom": "المملكة المتحدة", "United Arab Emirates": "الإمارات العربية المتحدة", "United States": "الولايات المتحدة",
+    "India": "الهند", "Pakistan": "باكستان", "Egypt": "مصر", "All countries": "كل الدول", "For founders abroad": "لرواد الأعمال خارج السعودية",
+    "Running your Saudi company": "تدير شركتك السعودية", "from abroad?": "من الخارج؟",
+    "Get your Ejar address without flying in. Guides for founders in:": "احصل على عنوانك الموثق على إيجار دون سفر. أدلة لرواد الأعمال في:",
+    "Ministry of Commerce, 2 November 2026": "وزارة التجارة، 2 نوفمبر 2026",
+    "License every CR activity within 90 days, or it is removed. Balady needs an Ejar contract.": "رخّص كل نشاط في السجل خلال 90 يوماً وإلا شُطب، وبلدي تتطلب عقد إيجار.",
+    "What the 90-day rule means and the fastest way to meet it.": "ماذا تعني قاعدة الـ90 يوماً وأسرع طريقة لاستيفائها.",
+    "Read the 90-day rule": "اقرأ قاعدة الـ90 يوماً",
+}
+PAIRS.update(UI)
+SRC_AR = {
+    "ejar": "إيجار، منصة عقود الإيجار السعودية", "ejar_faq": "إيجار: الأسئلة الشائعة (قرار مجلس الوزراء 405)",
+    "rega": "الهيئة العامة للعقار", "balady": "بلدي، منصة الخدمات البلدية", "sbc": "المركز السعودي للأعمال",
+    "mc_law": "وزارة التجارة: نفاذ نظام السجل التجاري اعتباراً من 3 أبريل 2025", "mc_unsuspend": "وزارة التجارة: رفع تعليق السجل التجاري لشركة",
+    "aleqt_ejar": "الاقتصادية، 23 فبراير 2020: إلزام القطاع التجاري بتوثيق العقود عبر إيجار",
+    "aleqt_balady": "الاقتصادية، 11 سبتمبر 2020: رخص بلدي تتطلب رقم عقد إيجار اعتباراً من 4 أكتوبر",
+    "spl": "البريد السعودي (سبل): العنوان الوطني", "misa": "وزارة الاستثمار", "hcch": "مؤتمر لاهاي: نفاذ اتفاقية أبوستيل في السعودية من 7 ديسمبر 2022",
+    "workin": "workin.space: أسعار المكاتب في الرياض", "sama_gcc": "دليل قواعد ساما: الشركات الخليجية ذات السجل التجاري دون ترخيص استثماري",
+    "aqar": "عقار: إعلانات المكاتب التجارية في شمال الرياض",
+    "gazette_90": "سعودي جازيت، 2 نوفمبر 2026: وزارة التجارة تحذر من شطب النشاط بعد 90 يوماً",
+    "okaz_90": "عكاظ: تحذير وزارة التجارة من عدم ترخيص الأنشطة خلال 90 يوماً",
+    "okaz_reg": "عكاظ: اعتماد اللائحة التنفيذية لنظام السجل التجاري", "mc_confirm": "وزارة التجارة: تأكيد بيانات السجل خلال 90 يوماً لتفادي التعليق",
+}
+for k, (lab, url) in S.items():
+    if k in SRC_AR: PAIRS[lab] = SRC_AR[k]
+
+def base_of(path): return "../" * path.count("/")
+
+def nav(base):
+    return [("Ejar guide", H(base, "ejar-requirement/")), ("90-day rule", H(base, "guides/90-day-activity-licence-rule/")),
+            ("Prices", H(base) + "#prices"), ("All guides", H(base, "guides/")), ("From abroad", H(base, "abroad/"))]
+
+def crumbs_html(base, crumbs):
+    out = []
+    for i, (name, href) in enumerate(crumbs):
+        if href is None: out.append(f'<span aria-current="page">{name}</span>')
+        else: out.append(f'<a href="{H(base, href)}">{name}</a>')
+    return '<span aria-hidden="true">/</span>'.join(out)
+
+def crumbs_ld(crumbs, path):
+    items = []
+    for i, (name, href) in enumerate(crumbs):
+        items.append({"@type": "ListItem", "position": i + 1, "name": name, "item": SITE + (href if href is not None else path)})
+    return {"@type": "BreadcrumbList", "@id": SITE + path + "#breadcrumb", "itemListElement": items}
+
+def faq_ld(faq, path):
+    return {"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [{"@type": "Question", "name": P(q), "acceptedAnswer": {"@type": "Answer", "text": P(a)}} for q, a in faq]}
+
+def article_ld(pg, path, about=None):
+    d = {"@type": "Article", "@id": SITE + path + "#article", "headline": P(pg["title"]), "description": P(pg["desc"]),
+         "datePublished": PUBLISHED, "dateModified": MODIFIED, "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
+         "mainEntityOfPage": SITE + path, "inLanguage": "en", "image": SITE + f"assets/og/{pg['og']}.jpg", "isAccessibleForFree": True}
+    return d
+
+def body_items(items):
+    h = []
+    for kind, val in items:
+        if kind == "p": h.append(f"<p>{P(val)}</p>")
+        elif kind == "note": h.append(f'<p class="note">{P(val)}</p>')
+        elif kind in ("ul", "ol"): h.append(f"<{kind}>" + "".join(f"<li>{P(x)}</li>" for x in val) + f"</{kind}>")
+        elif kind == "table":
+            th = "".join(f'<th scope="col">{P(c)}</th>' for c in val["head"])
+            rows = "".join("<tr>" + "".join(f"<td>{P(c)}</td>" for c in r) + "</tr>" for r in val["rows"])
+            h.append(f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>')
+        elif kind == "html": h.append(val)
+    return "".join(h)
+
+def facts_html(facts, label="Key facts"):
+    rows = "".join(f'<tr><th scope="row">{P(k)}</th><td>{P(v)}</td></tr>' for k, v in facts)
+    return f'<div class="kf-box"><p class="kf-k">{label}</p><table class="kf"><tbody>{rows}</tbody></table></div>'
+
+def toc_html(sections, faq=True, sources=True):
+    li = "".join(f'<li><a href="#{s["id"]}">{P(s["h2"])}</a></li>' for s in sections)
+    if faq: li += '<li><a href="#faq">Questions</a></li>'
+    if sources: li += '<li><a href="#sources">Sources</a></li>'
+    return f'<nav class="toc" aria-label="On this page"><b>On this page</b><ul>{li}</ul></nav>'
+
+def faq_html(faq):
+    return "".join(f'<details{" open" if i == 0 else ""}><summary>{P(q)}<i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>{P(a)}</p></div></details>'
+                   for i, (q, a) in enumerate(faq))
+
+def sources_html(keys):
+    return '<section class="sec sources" id="sources"><h2>Sources</h2><ol>' + "".join(
+        f'<li><a href="{S[k][1]}" target="_blank" rel="noopener">{S[k][0]}</a></li>' for k in keys) + "</ol></section>"
+
+NINETY_TOOL = '''<div class="ninety" data-ninety><h3>Check your 90-day deadline</h3>
+<label for="n-date">Date the activity was registered</label><input type="date" id="n-date">
+<div class="ninety-out"><div><span>Licence needed by</span><b data-n-due>Add a date</b></div><div><span>Days left</span><b data-n-left>Add a date</b></div></div>
+<p class="ninety-warn" data-n-warn hidden></p></div>'''
+
+def aside(base):
+    return f'''<aside class="doc-side">{lead_form("start", "stack", "CR or MISA number", "e.g. 7012345678")}
+<div class="side-price"><div><b>SAR 3,375</b>a month, paid yearly</div><a href="{H(base)}#prices">See prices</a></div></aside>'''
+
+def hero_html(base, crumbs, eyebrow, h1a, h1b, short, extra_top=""):
+    return f'''
+<section class="doc-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">{crumbs_html(base, crumbs)}</nav>
+{extra_top}<span class="eyebrow">{eyebrow}</span>
+<h1>{h1a}<br><span class="soft">{h1b}</span></h1>
+<div class="answer"><span class="answer-k">Short answer</span><p>{short}</p></div>
+<p class="meta"><span>{P(UPDATED)}</span><span aria-hidden="true">·</span><span>Desk Pink</span></p>
+</div></section>'''
+
+def card(base, href, title, blurb, flag=None):
+    fl = f'<img src="{base}assets/img/flag-{flag}.svg" alt="" width="32" height="32">' if flag else ""
+    return f'''<a class="rel-card{" flag" if flag else ""}" href="{H(base, href)}"><div><h3>{fl}{title}</h3><p>{blurb}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
+
+BY_PATH = {g["path"]: g for g in GUIDES}
+BY_PATH[GLOSSARY["path"]] = GLOSSARY
+
+def related_html(base, paths, title="Related guides"):
+    cards = []
+    for p in paths:
+        if p == "abroad/":
+            cards.append(card(base, p, "From abroad", ABROAD["desc"]))
+            continue
+        g = BY_PATH[p]
+        cards.append(card(base, p, P(g["crumb"]), P(g["desc"])))
+    return f'<section class="related"><div class="wrap"><span class="eyebrow">{title}</span><div class="rel-grid">{"".join(cards)}</div></div></section>'
+
+def write(path, html):
+    os.makedirs(f"{OUT}/{path}", exist_ok=True)
+    open(f"{OUT}/{path}index.html", "w").write(html)
+
+def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90.")):
+    pairs = [("en", path), ("ar", "ar/" + path), ("x-default", path)] if has_ar else []
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    meta = f'\n<meta property="article:published_time" content="{PUBLISHED}">\n<meta property="article:modified_time" content="{MODIFIED}">'
+    html = head("sa", base, title, desc, path, ld, pairs=pairs, og=f"assets/og/{og}.jpg", ogtype="article", extra_meta=meta)
+    html += header("sa", base, nav(base), path if has_ar else "")
+    html += content
+    html += final("start-2", "CR or MISA number", "e.g. 7012345678", base, final_title[0], final_title[1], num="")
+    html += footer("sa", base)
+    write(path, html)
+    if has_ar: AR_PATHS.append(path)
+    return html
+
+# ------------------------------------------------------------------------------------------
+def build_guide(g):
+    path, base = g["path"], base_of(g["path"])
+    crumbs = [("Home", "")] + ([("Guides", "guides/")] if path.startswith("guides/") else []) + [(P(g["crumb"]), None)]
+    secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{P(s["h2"])}</h2>{body_items(s["body"])}</section>' for s in g["sections"])
+    tool = NINETY_TOOL if g.get("tool") else ""
+    content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose">{facts_html(g["facts"])}{tool}{toc_html(g["sections"])}{secs}
+<section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(g["faq"])}</div></section>
+{sources_html(g["sources"])}</article>
+{aside(base)}
+</div></section>
+{related_html(base, g["related"])}'''
+    graph = [article_ld(g, path), ORG, crumbs_ld(crumbs, path), faq_ld(g["faq"], path)]
+    howto = next((s for s in g["sections"] if s["id"] in ("how", "do")), None)
+    if howto:
+        steps = next(v for k, v in howto["body"] if k == "ol")
+        graph.append({"@type": "HowTo", "@id": SITE + path + "#howto", "name": P(howto["h2"]),
+                      "step": [{"@type": "HowToStep", "position": i + 1, "text": P(t)} for i, t in enumerate(steps)]})
+    page_shell(path, P(g["title"]), P(g["desc"]), g["og"], graph, True, content, base)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "guide", "data": g, "prio": "0.9" if g["slug"] in ("ejar-requirement", "90-day-activity-licence-rule") else "0.8"})
+
+def build_glossary():
+    g = GLOSSARY; path, base = g["path"], base_of(g["path"])
+    crumbs = [("Home", ""), ("Guides", "guides/"), (P(g["crumb"]), None)]
+    terms = "".join(f'<div id="{k}"><dt>{P(t)}</dt><dd>{P(d)}</dd></div>' for k, t, d in g["terms"])
+    content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose"><dl class="terms">{terms}</dl>{sources_html(g["sources"])}</article>
+{aside(base)}
+</div></section>
+{related_html(base, ["ejar-requirement/", "guides/90-day-activity-licence-rule/", "guides/national-address/"])}'''
+    url = SITE + path
+    graph = [{"@type": "DefinedTermSet", "@id": url + "#terms", "name": P(g["title"]), "description": P(g["desc"]), "inLanguage": "en",
+              "hasDefinedTerm": [{"@type": "DefinedTerm", "@id": url + "#" + k, "name": P(t), "description": P(d), "inDefinedTermSet": url + "#terms"} for k, t, d in g["terms"]]},
+             ORG, crumbs_ld(crumbs, path)]
+    page_shell(path, P(g["title"]), P(g["desc"]), g["og"], graph, True, content, base)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "glossary", "data": g, "prio": "0.6"})
+
+def build_guides_index():
+    g = GUIDES_INDEX; path, base = g["path"], base_of(g["path"])
+    crumbs = [("Home", ""), (P(g["crumb"]), None)]
+    cards = "".join(card(base, x["path"], P(x["crumb"]), P(x["desc"])) for x in GUIDES) + card(base, GLOSSARY["path"], P(GLOSSARY["crumb"]), P(GLOSSARY["desc"])) + card(base, "abroad/", "From abroad", ABROAD["desc"])
+    content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
+<section class="related" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="rel-grid">{cards}</div></div></section>'''
+    url = SITE + path
+    graph = [{"@type": "CollectionPage", "@id": url + "#page", "name": P(g["title"]), "description": P(g["desc"]), "url": url, "inLanguage": "en",
+              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + x["path"], "name": P(x["crumb"])} for i, x in enumerate(GUIDES)]}},
+             ORG, crumbs_ld(crumbs, path)]
+    page_shell(path, P(g["title"]), P(g["desc"]), g["og"], graph, True, content, base)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "index", "prio": "0.7"})
+
+# ------------------------------------------------------------------------------------------
+PRIVACY = {
+    "title": L("Privacy | Desk Pink", "الخصوصية | ديسك بينك"),
+    "desc": L("How Desk Pink handles the details you send us and the analytics we use on deskpink.com.", "كيف تتعامل ديسك بينك مع البيانات التي ترسلها والتحليلات المستخدمة في deskpink.com."),
+    "h1a": L("Privacy,", "الخصوصية،"), "h1b": L("in plain words.", "بكلمات واضحة."),
+    "short": L("We only use the details you choose to send us to reply to you, and we measure visits to improve the site. You can decline analytics at any time.",
+               "نستخدم البيانات التي تختار إرسالها فقط للرد عليك، ونقيس الزيارات لتحسين الموقع، ويمكنك رفض التحليلات في أي وقت."),
+    "sections": [
+        {"id": "send", "h2": L("What you send us", "ما ترسله إلينا"), "body": [
+            ("p", L("The forms on this site prepare a WhatsApp message or an email with your details. Nothing is sent until you press send in WhatsApp or your email app. We use those details only to reply and to prepare your contract.",
+                    "تجهّز النماذج في هذا الموقع رسالة واتساب أو بريداً إلكترونياً ببياناتك، ولا يُرسل شيء حتى تضغط إرسال في واتساب أو تطبيق البريد. ونستخدم هذه البيانات فقط للرد عليك وتجهيز عقدك.")),
+        ]},
+        {"id": "analytics", "h2": L("Analytics", "التحليلات"), "body": [
+            ("p", L("We use Google Analytics, Microsoft Clarity and Vercel Web Analytics to count visits, see which pages help, and find what is hard to use. Clarity can record anonymised clicks and scrolling. These tools may set cookies.",
+                    "نستخدم Google Analytics وMicrosoft Clarity وVercel Web Analytics لعدّ الزيارات ومعرفة الصفحات المفيدة واكتشاف ما يصعب استخدامه، وقد يسجّل Clarity النقرات والتمرير دون هوية. وقد تضع هذه الأدوات ملفات تعريف ارتباط.")),
+            ("p", L("Visitors in Europe are asked first. Anyone can clear cookies in their browser to reset the choice.",
+                    "نسأل الزوار في أوروبا أولاً، ويمكن لأي شخص مسح ملفات تعريف الارتباط من متصفحه لإعادة الاختيار.")),
+        ]},
+        {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
+            ("p", L("Questions about your data: riyadh@deskpink.com", "للاستفسار عن بياناتك: riyadh@deskpink.com")),
+        ]},
+    ],
+}
+
+def build_privacy():
+    path, base = "privacy/", "../"
+    g = PRIVACY
+    crumbs = [("Home", ""), ("Privacy", None)]
+    secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{P(s["h2"])}</h2>{body_items(s["body"])}</section>' for s in g["sections"])
+    content = hero_html(base, crumbs, "Privacy", P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
+<section class="doc"><div class="wrap doc-grid"><article class="prose">{secs}</article>{aside(base)}</div></section>'''
+    graph = [{"@type": "WebPage", "@id": SITE + path + "#page", "name": P(g["title"]), "url": SITE + path}, ORG]
+    page_shell(path, P(g["title"]), P(g["desc"]), "ejar", graph, True, content, base)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "privacy", "prio": "0.2"})
+
+# ------------------------------------------------------------------------------------------
+# Founders abroad (English only)
+STEPS_ABROAD = [
+    "Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.",
+    "Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.",
+    "Send the five documents by email or WhatsApp: CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description.",
+    "Sign the agreement and pay the first instalment online.",
+    "We submit the Ejar contract and confirm who approves it for your company. Once approved, it is registered.",
+    "Your licensing provider uses our premises documents for Balady and your national address.",
+]
+WHY_ABROAD = [
+    "The Ministry of Commerce reminded businesses on 2 November 2026 that every licensable activity on a CR must be licensed within 90 days of being registered, or it is removed.",
+    "For office-type activities that licence is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. The same contract backs your company's national address.",
+]
+COUNTRY_FLAGS = {"uk": "gb", "uae": "ae", "usa": "us", "india": "in", "pakistan": "pk", "egypt": "eg"}
+COUNTRY_TITLE = {"uk": "United Kingdom", "uae": "United Arab Emirates", "usa": "United States", "india": "India", "pakistan": "Pakistan", "egypt": "Egypt"}
+
+def abroad_nav_cards(base, skip=None):
+    return "".join(f'''<a class="rel-card flag" href="{H(base, "abroad/" + c["code"] + "/")}"><div><h3><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="32" height="32">{COUNTRY_TITLE[c["code"]]}</h3><p>{c["time"][0]}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
+                   for c in COUNTRIES if c["code"] != skip)
+
+def build_country(c):
+    path = f"abroad/{c['code']}/"; base = base_of(path)
+    crumbs = [("Home", ""), ("From abroad", "abroad/"), (COUNTRY_TITLE[c["code"]], None)]
+    short = (f"You can get your Saudi company's Ejar-registered business address in Riyadh without leaving {c['name']}. Documents go by WhatsApp or email, "
+             f"the agreement is signed and paid online, and the Ejar contract is approved online. {c['price']}")
+    facts = [("Time difference", c["time"][0]), ("Working week", c["time"][1]), ("Price", c["price"]),
+             ("Ownership route", c["route"]), ("Reply time", "Within 24 hours, in English or Arabic"), ("WhatsApp", PHONE)]
+    sections = [
+        {"id": "why", "h2": "Why your Saudi company needs an Ejar address now", "body": [("p", WHY_ABROAD[0]), ("p", WHY_ABROAD[1]),
+            ("html", f'<div class="cta-row"><a class="btn" href="{H(base, "guides/90-day-activity-licence-rule/")}">The 90-day rule {ARROW}</a><a class="btn ghost" href="{H(base, "ejar-requirement/")}">The Ejar requirement</a></div>')]},
+        {"id": "how", "h2": f"How it works from {c['name']}", "body": [("ol", STEPS_ABROAD)]},
+        {"id": "documents", "h2": f"Documents from {c['name']}", "body": [("p", c["docs"]), ("p", c["route"])]},
+        {"id": "hours", "h2": "Time zones and working days", "body": [("p", c["time"][0]), ("p", c["time"][1])]},
+    ]
+    if c.get("extra"):
+        sections.append({"id": "ejari", "h2": c["extra"][0], "body": [("p", c["extra"][1])]})
+    faq = c["faq"] + [("What does it cost?", "The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.")]
+    srcs = ["gazette_90", "ejar", "balady", "misa", "hcch"] + (["sama_gcc"] if c["code"] == "uae" else [])
+    flags = f'<div class="cflags"><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="44" height="44">{ARROW}<img src="{base}assets/img/flag-sa.svg" alt="" width="44" height="44"></div>'
+    secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{s["h2"]}</h2>{body_items(s["body"])}</section>' for s in sections)
+    content = hero_html(base, crumbs, f"For founders in {c['name']}", "Running your Saudi company", f"from {c['name']}?", short, flags) + f'''
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose">{facts_html(facts, "At a glance")}{toc_html(sections)}{secs}
+<section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(faq)}</div></section>
+{sources_html(srcs)}</article>
+{aside(base)}
+</div></section>
+<section class="related"><div class="wrap"><span class="eyebrow">Other countries</span><div class="rel-grid">{abroad_nav_cards(base, c["code"])}</div></div></section>'''
+    pg = {"title": c["title"], "desc": c["desc"], "og": f"abroad-{c['code']}"}
+    graph = [article_ld(pg, path), ORG, crumbs_ld(crumbs, path), faq_ld(faq, path),
+             {"@type": "HowTo", "@id": SITE + path + "#howto", "name": f"How to get a Saudi Ejar address from {c['name']}", "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(STEPS_ABROAD)]}]
+    page_shell(path, c["title"], c["desc"], pg["og"], graph, False, content, base, ("Start your Saudi address", f"from {c['name']}."))
+    REGISTRY.append({"path": path, "title": c["title"], "desc": c["desc"], "ar": False, "kind": "country", "data": c, "short": short, "facts": facts, "sections": sections, "faq": faq, "prio": "0.7"})
+
+def build_abroad():
+    g = ABROAD; path, base = g["path"], base_of(g["path"])
+    crumbs = [("Home", ""), ("From abroad", None)]
+    price_tbl = {"head": ["Plan", "Saudi riyals", "US dollars", "UAE dirhams"], "rows": [
+        ["Ejar Virtual Office, yearly", "SAR 40,500", "USD 10,800", "AED 39,663"],
+        ["Ejar Virtual Office, quarterly", "SAR 10,650", "USD 2,840", "AED 10,430"],
+        ["Ejar Dedicated Office, yearly", "SAR 72,900", "USD 19,440", "AED 71,393"],
+        ["Ejar Dedicated Office, quarterly", "SAR 19,200", "USD 5,120", "AED 18,803"]]}
+    sections = [
+        {"id": "countries", "h2": "Pick your country", "body": [("html", f'<div class="rel-grid">{abroad_nav_cards(base)}</div>')]},
+        {"id": "why", "h2": "Why your Saudi company needs an Ejar address now", "body": [("p", WHY_ABROAD[0]), ("p", WHY_ABROAD[1])]},
+        {"id": "how", "h2": "How it works, wherever you are", "body": [("ol", STEPS_ABROAD)]},
+        {"id": "prices", "h2": "Prices in your currency", "body": [("table", price_tbl), ("note", "Prices exclude 15% VAT. We invoice in Saudi riyals. Dollar and dirham amounts follow the fixed pegs of 3.75 riyals and 3.6725 dirhams to the US dollar.")]},
+    ]
+    faq = [("Do I need to travel to Saudi Arabia?", "No. Documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online."),
+           ("Which documents need an apostille?", "Saudi Arabia joined the Apostille Convention from 7 December 2022. Documents from other member countries, such as the UK, the US, India and Pakistan, can be apostilled. Documents from non-members, such as the UAE and Egypt, go through consular legalisation."),
+           ("Is Ejar the same as Ejari in Dubai?", "No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate system in Dubai and does not count in Saudi Arabia.")]
+    secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{s["h2"]}</h2>{body_items(s["body"])}</section>' for s in sections)
+    content = hero_html(base, crumbs, g["eyebrow"], g["h1a"], g["h1b"], g["short"]) + f'''
+<section class="doc"><div class="wrap doc-grid">
+<article class="prose">{toc_html(sections)}{secs}
+<section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(faq)}</div></section>
+{sources_html(["gazette_90", "ejar", "balady", "hcch", "misa"])}</article>
+{aside(base)}
+</div></section>'''
+    pg = {"title": g["title"], "desc": g["desc"], "og": "abroad"}
+    graph = [article_ld(pg, path), ORG, crumbs_ld(crumbs, path), faq_ld(faq, path)]
+    page_shell(path, g["title"], g["desc"], "abroad", graph, False, content, base, ("Get your Saudi address", "from anywhere."))
+    REGISTRY.append({"path": path, "title": g["title"], "desc": g["desc"], "ar": False, "kind": "abroad", "short": g["short"], "sections": sections, "faq": faq, "prio": "0.8"})
+
+if __name__ == "__main__":
+    for g in GUIDES: build_guide(g)
+    build_glossary(); build_guides_index(); build_privacy(); build_abroad()
+    for c in COUNTRIES: build_country(c)
+    # FAQ/section strings shared with the home page and nav
+    for t, h in gen.FOOT_GUIDES: P((t, UI.get(t, t)))
+    json.dump(PAIRS, open(os.path.join(ROOT, "tools", "i18n_ar_pages.json"), "w"), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump({"ar_paths": AR_PATHS, "pages": [{k: v for k, v in r.items() if k in ("path", "title", "desc", "ar", "kind", "prio")} for r in REGISTRY]},
+              open(os.path.join(HERE, "registry.json"), "w"), ensure_ascii=False, indent=1)
+    import pickle; pickle.dump(REGISTRY, open(os.path.join(HERE, "registry.pkl"), "wb"))
+    print(len(REGISTRY), "pages,", len(AR_PATHS), "with Arabic,", len(PAIRS), "pairs")

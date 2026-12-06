@@ -1,0 +1,671 @@
+"""Generates the Desk Pink website pages (plain HTML) into /home/claude/deskpink-site.
+Scratch tool only: the repo itself has no build step."""
+import json, sys
+import os, sys
+HERE = os.path.dirname(os.path.realpath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from icons import icon
+from dots import ksa, logo_dots, PINK
+
+OUT = ROOT
+GR = "#38363D"
+SITE = "https://www.deskpink.com/"
+WA = "971502964567"
+PHONE = "+971 50 296 4567"
+EMAIL = "riyadh@deskpink.com"
+NAME = "Anastasia Minakova"
+
+def ic(n, s=22, c=GR, accent=PINK): return icon(n, s, c, 1.4, accent=accent)
+ARROW = icon("arrow", 18, "currentColor", 1.6, cls="arr")
+CHAT = icon("chat", 18, "currentColor", 1.5)
+TICK = '<svg class="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg>'
+CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 7.5l3 3 6-7"/></svg>'
+MENU = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 14h14"/></svg>'
+
+REG = {"sa": ("Saudi Arabia", ""), "uae": ("UAE", "uae/"), "global": ("Global", "global/")}
+
+GOOGLE_VERIFY = ""   # paste the Search Console HTML-tag code here
+BING_VERIFY = ""     # paste the Bing Webmaster Tools msvalidate.01 code here
+
+def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/img/og-deskpink.jpg", ogtype="website", extra_meta=""):
+    url = SITE + path
+    if pairs is not None:
+        pass
+    elif path == "solutions/":
+        pairs = [("en-SA", "solutions/"), ("ar-SA", "ar/solutions/"), ("x-default", "solutions/")]
+    else:
+        pairs = [("en-SA", ""), ("ar-SA", "ar/"), ("en-AE", "uae/"), ("ar-AE", "ar/uae/"), ("en", "global/"), ("ar", "ar/global/"), ("x-default", "")]
+    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">' for h, p in pairs)
+    ld = f'<script type="application/ld+json">{json.dumps(extra_ld, ensure_ascii=False)}</script>' if extra_ld else ""
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="{url}">
+{alt}
+<meta name="theme-color" content="#F6F2EC">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:site_name" content="Desk Pink">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}{og}">
+{('<meta name="google-site-verification" content="' + GOOGLE_VERIFY + '">') if GOOGLE_VERIFY else ""}
+{('<meta name="msvalidate.01" content="' + BING_VERIFY + '">') if BING_VERIFY else ""}
+<link rel="alternate" type="text/plain" title="LLM summary" href="{SITE}llms.txt">{extra_meta}
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{base}assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{base}assets/css/site.css">
+{ld}
+</head>
+<body data-region="{region}">
+<div class="progress" aria-hidden="true"></div>'''
+
+CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>'
+CHECKMARK = '<svg class="ok" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#E8236F" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>'
+REGION_INFO = {"sa": ("Saudi Arabia", "Ejar virtual office in Riyadh", "flag-sa.svg"),
+               "uae": ("United Arab Emirates", "Enquiries open", "flag-ae.svg"),
+               "global": ("Global", "All regions", None)}
+
+def H(base, path=""):
+    """Clean link: no index.html in addresses."""
+    return (base + path) or "./"
+
+def flag(base, k, cls="flag"):
+    f = REGION_INFO[k][2]
+    if f: return f'<img class="{cls}" src="{base}assets/img/{f}" alt="" width="24" height="24">'
+    return f'<span class="{cls} globe">{icon("globe", 15, GR, 1.4)}</span>'
+
+def header(region, base, links, page=""):
+    items = "".join(
+        f'<a role="menuitem" href="{H(base, REG[k][1])}" class="{"on" if k == region else ""}"{" aria-current=page" if k == region else ""}>'
+        f'{flag(base, k)}<span><b>{REGION_INFO[k][0]}</b><small>{REGION_INFO[k][1]}</small></span>{CHECKMARK if k == region else ""}</a>'
+        for k in ("sa", "uae", "global"))
+    nav = "".join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
+    return f'''
+<header class="site-head">
+  <div class="nav">
+    <div class="wrap">
+      <div class="brand">
+        <a class="logo" href="{H(base)}" aria-label="Desk Pink home"><img src="{base}assets/img/dp-line-ink.svg" alt="Desk Pink" width="120" height="25"></a>
+        <div class="region" data-region>
+          <button class="region-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Region: {REGION_INFO[region][0]}. Change region">{flag(base, region)}<span class="rname">{REG[region][0]}</span>{CHEV}</button>
+          <div class="region-menu" role="menu"><p class="rm-h">Choose your region</p>{items}</div>
+        </div>
+      </div>
+      <ul>{nav}</ul>
+      <div class="nav-cta">
+        <a class="lang-btn" href="{H(base, "ar/" + page)}" hreflang="ar" lang="ar" data-lang-toggle>العربية</a>
+        <a class="btn sm" href="#start" data-go="#start">Start now {ARROW}</a>
+        <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false">{MENU}</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>'''
+
+def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your company details.", sub="We’ll respond within 24 hours."):
+    return f'''
+<form class="lead-form {layout}" id="{fid}" data-form novalidate>
+  <div class="fh"><div><h3>{title}</h3><p>{sub}</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
+  <div class="field"><label for="{fid}-cr">{id_label}</label><input id="{fid}-cr" name="cr" autocomplete="off" placeholder="{id_ph}" required><div class="err">Add your {id_label[0].lower() + id_label[1:]}.</div></div>
+  <div class="field combo" data-combo>
+    <label for="{fid}-act">Your activity</label>
+    <div class="combo-box"><input id="{fid}-act" name="activity" role="combobox" aria-expanded="false" aria-controls="{fid}-list" aria-autocomplete="list" autocomplete="off" placeholder="Search or choose an activity" required>{CHEV}</div>
+    <div class="combo-list" id="{fid}-list" role="listbox" aria-label="Business activities"></div>
+    <div class="err">Choose or type your company’s activity.</div>
+  </div>
+  <div class="picked" aria-live="polite"><span data-picked></span><button type="button" data-unpick aria-label="Remove">&times;</button></div>
+  <button class="btn pink submit" type="submit">Start now {ARROW}</button>
+  <p class="fine">{CHAT}<span>Opens WhatsApp with your details ready. Nothing to pay yet.</span></p>
+  <div class="done" aria-live="polite">
+    {TICK}
+    <div class="dtext"><h3>Your details are ready on WhatsApp.</h3>
+    <p>Press send there. We’ll respond within 24 hours.</p></div>
+    <div class="row"><a class="btn ghost sm" data-wa target="_blank" rel="noopener">Open WhatsApp again</a><a class="btn ghost sm" data-mail>Email instead</a></div>
+    <button type="button" class="edit">Edit details</button>
+  </div>
+</form>'''
+
+def contacts(region):
+    return f'''<div class="contacts">
+  <a href="#" data-wa-direct target="_blank" rel="noopener">{ic("chat", 20, "#fff")}<span>WhatsApp</span><b>{PHONE}</b></a>
+  <a href="mailto:{EMAIL}">{ic("mail", 20, "#fff")}<span>Email</span><b>{EMAIL}</b></a>
+  <div>{ic("pin", 20, "#fff")}<span>Office</span><b>Riyadh, Saudi Arabia</b></div>
+</div>'''
+
+WA_FLOAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 9.2c.3 2.6 2.2 4.8 5 5.6"/></svg>'
+
+FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "guides/90-day-activity-licence-rule/"), ("National address", "guides/national-address/"), ("CR annual confirmation", "guides/cr-annual-confirmation/"),
+               ("Balady licence", "guides/balady-licence/"), ("Virtual office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/")]
+
+def footer(region, base):
+    def reg_li(k):
+        n, p = REG[k]
+        soon = "" if k == "sa" else '<span class="soon">enquiries</span>'
+        return f'<li><a href="{H(base, p)}" class="{"on" if k == region else ""}">{REGION_INFO[k][0] if k != "uae" else "UAE"}</a>{soon}</li>'
+    sa_links = "".join(f'<li><a href="{(base or "") + h if h.startswith("solutions") else H(base) + h if base else h}">{t}</a></li>' for t, h in [("Ejar virtual office", "#virtual-office"), ("Commercial Register Law", "#cr-law"), ("Prices", "#prices"), ("Setup process", "#setup"), ("Business solutions", "solutions/"), ("Questions", "#faq")])
+    guide_links = "".join(f'<li><a href="{H(base, h)}">{t}</a></li>' for t, h in FOOT_GUIDES)
+    return f'''
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="{base}assets/img/dp-line-ink.svg" alt="Desk Pink" width="115" height="24">
+        <img class="ar" src="{base}assets/img/dp-arabic-ink.svg" alt="ديسك‌بينك">
+        <p>Ejar-registered business addresses, starting in Riyadh.</p>
+      </div>
+      <div><h4>Desk Pink Saudi Arabia</h4><ul>{sa_links}</ul></div>
+      <div><h4>Guides</h4><ul>{guide_links}</ul></div>
+      <div><h4>Regions</h4><ul>{reg_li("sa")}{reg_li("uae")}{reg_li("global")}</ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Riyadh, Saudi Arabia</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Virtual office Riyadh · Ejar virtual office · CR business address</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>
+<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>
+<script src="{base}assets/js/config.js"></script>
+<script src="{base}assets/js/activities.js"></script>
+<script src="{base}assets/js/site.js" defer></script>
+</body>
+</html>'''
+
+def live_card(id_lab="Tenant CR", prem="Office, Riyadh", id_empty="Your CR number"):
+    return f'''<div class="live-card" data-depth="-14">
+  <div class="top"><span class="lab">Ejar contract</span><span class="tag" data-live="status">Draft</span></div>
+  <div class="kv"><span>{id_lab}</span><b data-live="cr" class="empty" data-empty="{id_empty}">{id_empty}</b></div>
+  <div class="kv"><span>Activity</span><b data-live="activity" class="empty">Your activity</b></div>
+  <div class="kv"><span>Premises</span><b data-live="pkg" class="empty" data-empty="{prem}">{prem}</b></div>
+  <div class="kv"><span>Term</span><b>12 months</b></div>
+  <div class="foot"><img src="assets/img/dp-mark-ink.svg" alt="">Fills in as you type</div>
+</div>'''
+
+
+def hero(eyebrow, h1a, h1b, lead, extra, form, img, alt, pos, chip, proof="", sub=""):
+    return f'''<section class="hero">
+  <div class="wrap hero-top">
+    <div class="hero-text rv">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{h1a}<br><span class="soft">{h1b}</span></h1>
+      {('<p class="subt">' + sub + '</p>') if sub else ''}
+      <p class="lead">{lead}</p>
+      {extra}
+    </div>
+    {form}
+  </div>
+  <div class="hero-band rv">
+    <img src="{img}" alt="{alt}" width="1600" height="900" fetchpriority="high" style="object-position:{pos}">
+    <span class="media-chip"><i class="pulse"></i>{chip}</span>
+  </div>
+  {proof}
+</section>'''
+
+def proof(items):
+    return '<div class="wrap"><div class="proof rv">' + "".join(f'<div>{ic(i, 24)}<span>{t}</span></div>' for i, t in items) + '</div></div>'
+
+CHIPS = ["Consulting", "IT and software", "Marketing", "Trading", "E-commerce", "Other"]
+
+# ======================================================================================
+# Saudi Arabia
+# ======================================================================================
+FAQ = [
+    ("What is an Ejar virtual office?", "A registered business address in Riyadh, with an Ejar lease contract in your company’s name."),
+    ("Can I use it for my CR and national address?", "Yes. We provide the premises documents your licensing provider uses for Balady and your national address."),
+    ("What changed with the 2025 Commercial Register Law?", "One national CR, no expiry date, and CR data confirmed every 12 months. Late confirmation beyond 90 days suspends the CR."),
+    ("What is not included?", "Government fees, Balady filing, accounting and GRO work are arranged separately."),
+    ("What do you need from me?", "Your CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description."),
+    ("Can I cancel?", "Any time, in writing. You pay the fee to date plus a fixed cancellation fee."),
+    ("Is Ejar the same as Ejari?", "No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy registration system in Dubai. A Dubai Ejari certificate does not count in Saudi Arabia."),
+    ("Do I need to be in Saudi Arabia to get it done?", "No. Documents travel by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online. We confirm who approves it for your company before you pay."),
+]
+ABROAD_LIST = [("uk", "gb", "United Kingdom"), ("uae", "ae", "United Arab Emirates"), ("usa", "us", "United States"), ("india", "in", "India"), ("pakistan", "pk", "Pakistan"), ("egypt", "eg", "Egypt")]
+ABROAD_LINKS = "".join(f'<a href="abroad/{c}/"><img src="assets/img/flag-{f}.svg" alt="" width="28" height="28"><span>{n}</span>{ARROW}</a>' for c, f, n in ABROAD_LIST) + f'<a href="abroad/" class="all"><span>All countries</span>{ARROW}</a>'
+ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Desk Pink", "alternateName": ["Desk Pink Saudi Arabia", "DeskPink", "ديسك بينك"], "url": SITE,
+       "email": EMAIL, "telephone": "+" + WA, "image": SITE + "assets/img/og-deskpink.jpg", "logo": SITE + "assets/img/dp-mark-ink.svg",
+       "priceRange": "SAR 40,500 to SAR 72,900 a year",
+       "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressRegion": "Riyadh Province", "addressCountry": "SA"},
+       "areaServed": [{"@type": "Country", "name": "Saudi Arabia"}, {"@type": "Place", "name": "Worldwide"}],
+       "knowsAbout": ["Ejar commercial lease registration", "Ejar virtual office", "Commercial Registration (CR) in Saudi Arabia", "CR annual confirmation",
+                      "Saudi national address for companies", "Balady municipal licence", "MISA investment licence", "Registered business address in Riyadh"],
+       "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + WA, "email": EMAIL, "availableLanguage": ["English", "Arabic"],
+                         "areaServed": "Worldwide", "contactOption": "WhatsApp"}],
+       "description": "Ejar virtual office in Riyadh: a registered business address with an Ejar contract in your company’s name."}
+SERVICE = {"@type": "Service", "@id": SITE + "#ejar-virtual-office", "name": "Ejar Virtual Office in Riyadh", "serviceType": "Registered business address with an Ejar commercial lease",
+           "provider": {"@id": SITE + "#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"},
+           "offers": [
+               {"@type": "Offer", "name": "Ejar Virtual Office", "price": "40500", "priceCurrency": "SAR", "description": "Registered business address in Riyadh with an Ejar contract, per year, excluding VAT.",
+                "priceSpecification": {"@type": "UnitPriceSpecification", "price": "40500", "priceCurrency": "SAR", "unitText": "year", "valueAddedTaxIncluded": False}},
+               {"@type": "Offer", "name": "Ejar Dedicated Office", "price": "72900", "priceCurrency": "SAR", "description": "Dedicated office for daily use plus everything in the Ejar Virtual Office, per year, excluding VAT.",
+                "priceSpecification": {"@type": "UnitPriceSpecification", "price": "72900", "priceCurrency": "SAR", "unitText": "year", "valueAddedTaxIncluded": False}}]}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Desk Pink", "inLanguage": ["en", "ar"], "publisher": {"@id": SITE + "#org"}}
+ld_sa = {"@context": "https://schema.org", "@graph": [ORG, WEBSITE, SERVICE,
+    {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
+
+ksa_ic, _ = ksa(46, pitch=3.6, r=1.15, color=GR, op=.75, hcolor=PINK, halo=False)
+facts = [(ksa_ic, 1, "CR", "One national registration now covers every region."),
+         (ic("calendar", 28), 12, "months", "CR data is confirmed every year. It no longer expires."),
+         (ic("clock", 28), 90, "days", "Late confirmation beyond 90 days suspends the CR."),
+         (ic("stamp", 28), 90, "days", "To license the activities on a new CR.")]
+facts_html = "".join(f'<div class="fact rv" style="--d:{i * .08}s"><div class="icirc">{v}</div><div class="num"><span class="big" data-count="{n}">0</span><span>{u}</span></div><p>{t}</p></div>' for i, (v, n, u, t) in enumerate(facts))
+
+inc = [("pin", "Office address in Riyadh, reserved for the year"), ("contract", "Ejar contract in your company’s name"),
+       ("document", "Documents for your Balady licence and national address"), ("renew", "Renewal tracked every year")]
+rows = "".join(f'<div>{ic(i, 24)}<span>{t}</span></div>' for i, t in inc)
+sep = "".join(f'<span class="tag white">{t}</span>' for t in ["Government fees", "Balady filing", "Accounting", "GRO work"])
+
+def plan(name, desc, y, q, ym, qm, dark):
+    return f'''<article class="plan{" dark" if dark else ""} rv" style="--d:{.1 if dark else 0}s" data-name="{name}" data-yearly="{y}" data-quarterly="{q}" data-ym="{ym}" data-qm="{qm}">
+  <h3>{name}</h3><p class="desc">{desc}</p>
+  <div class="amt"><div class="cur">SAR</div><div class="big" data-amt data-v="{y}">{y:,}</div><div class="per" data-per>a year, paid on signing</div><div class="per2" data-per2>SAR {ym:,} a month</div></div>
+  <button class="btn {"light" if dark else ""}{"" if dark else "ghost"}" data-pick>Choose this plan {ARROW}</button>
+</article>'''
+notes = [("calendar", "Pay yearly or quarterly. The first payment is due on signing."), ("shield", "Later quarters are secured by Nafith e-promissory notes."),
+         ("receipt", "Prices exclude 15% VAT. Government fees are separate."), ("exit", "Early exit: fee to date plus SAR 7,500 or SAR 13,500, plus VAT."),
+         ("chat", "Flexible payment plans on request.")]
+notes_html = "".join(f'<div>{ic(i, 22)}<span>{t}</span></div>' for i, t in notes)
+
+steps = [("Choose", "Pick a package and a payment plan.", "Client", ""), ("Send documents", "The five documents listed below.", "Client", ""),
+         ("Sign and pay", "Sign the agreement and pay the first instalment.", "Client", ""), ("Ejar contract", "We submit it, you approve it, it’s registered.", "Desk Pink", "dp"),
+         ("Licence", "Your licensing provider files Balady and the national address.", "Licensing provider", "")]
+steps_html = "".join(f'<div class="step {c} rv" style="--d:{i * .07}s"><div class="n">0{i + 1}</div><h3>{t}</h3><p>{d}</p><span class="tag {"pink" if c else "white"}">{o}</span></div>' for i, (t, d, o, c) in enumerate(steps))
+docs = ["CR or MISA registration certificate", "Articles or Memorandum of Association", "IDs of the signatory and of shareholders owning 25% or more",
+        "Authorisation letter or power of attorney", "A short description of your company’s activity"]
+checks = "".join(f'<label class="check"><input type="checkbox" value="{d}"><span class="bx">{CHECK}</span><span>{d}</span></label>' for d in docs)
+
+terms = [("Term", "Twelve months from the day your Ejar contract is registered."), ("Renewal", "Renews each year. Either side can opt out with 60 days’ written notice."),
+         ("Fee changes", "Any change is confirmed at least 90 days before renewal."), ("Cancelling", "Any time, in writing. Fee to date plus the fixed cancellation fee."),
+         ("Late payment", "Reminder at 7 days. Support may pause at 14 and the agreement may end at 30."), ("Using the address", "Your registered activity only. No deliveries, signage or other companies.")]
+terms_html = "".join(f'<div class="rv" style="--d:{(i % 3) * .06}s"><h3>{k}</h3><p>{v}</p></div>' for i, (k, v) in enumerate(terms))
+faq_html = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}<i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>{a}</p></div></details>' for i, (q, a) in enumerate(FAQ))
+dots_bg = logo_dots(360, 360, size=300, pitch=12, r=2.0, color="#5A5761", faint="#5A5761", faint_op=.0, faint_on=False)
+
+sa = head("sa", "", "Virtual Office in Riyadh with Ejar Contract | Desk Pink Saudi Arabia",
+          "Ejar virtual office in Riyadh: a registered business address for your company’s CR and national address. From SAR 3,375 a month. We respond within 24 hours.",
+          "", ld_sa)
+sa += header("sa", "", [("Virtual office", "#virtual-office"), ("Ejar guide", "ejar-requirement/"), ("Prices", "#prices"), ("Business solutions", "solutions/"), ("Questions", "#faq")], "")
+sa_hero = hero("Ejar virtual office in Riyadh", "Virtual office", "in Riyadh.",
+    "An Ejar-registered business address for your company’s Commercial Registration.",
+    '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>',
+    lead_form("start", "stack hero-form", "CR or MISA number", "e.g. 7012345678"),
+    "assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
+    proof([("contract", "Ejar contract in your company’s name"), ("pin", "An address for your CR and national address"), ("clock", "We respond within 24 hours")]))
+sa += f'''
+{sa_hero}
+
+<section class="section" id="cr-law">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>01</b>New Commercial Register Law</div><h2>One CR.<br><span class="soft">Confirmed every year.</span></h2></div>
+      <p>The law took effect on 3 April 2025. It changes how companies keep a CR active.</p></div>
+    <div class="facts">{facts_html}</div>
+    <div class="calc rv">
+      <div>
+        <h3>When is your CR confirmation due?</h3>
+        <p class="sub">Add your CR registration date to see your dates.</p>
+        <div class="calc-in"><div class="field"><label for="cr-date">CR registration date</label><input type="date" id="cr-date"></div></div>
+        <div class="res">
+          <div><span>Next confirmation due</span><b data-r="next">Add a date</b></div>
+          <div><span>Suspension risk after</span><b data-r="suspend">Add a date</b></div>
+          <div><span>Time left</span><b data-r="left">Add a date</b></div>
+          <div><span>Registered on</span><b data-r="reg">Add a date</b></div>
+        </div>
+        <p class="warn" id="cr-warn" role="status"></p>
+        <p class="src">An estimate based on Articles 11 and 15 of the Commercial Register Law. Check your exact date with the Ministry of Commerce.</p>
+      </div>
+      <div class="dial" id="cr-dial"><svg viewBox="0 0 340 340" aria-hidden="true"></svg><div class="mid"><span class="big" id="cr-days">12</span><span id="cr-cap">months between confirmations</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section ejar-strip-sec" style="padding-top:0;padding-bottom:clamp(50px,6vw,90px)">
+  <div class="wrap">
+    <a class="ejar-strip rv" href="guides/90-day-activity-licence-rule/">
+      <div><span class="eyebrow">Ministry of Commerce, 2 November 2026</span>
+        <h3>License every CR activity within 90 days, or it is removed. Balady needs an Ejar contract.</h3>
+        <p>What the 90-day rule means and the fastest way to meet it.</p></div>
+      <span class="btn pink">Read the 90-day rule {ARROW}</span>
+    </a>
+    <nav class="guide-chips rv" aria-label="Guides">{"".join(f'<a href="{h}">{t}</a>' for t, h in [FOOT_GUIDES[0]] + FOOT_GUIDES[2:6] + [FOOT_GUIDES[7]])}</nav>
+  </div>
+</section>
+
+<section class="section white-bg" id="virtual-office">
+  <div class="wrap vo">
+    <div class="rv">
+      <div class="kicker"><b>02</b>Ejar virtual office</div>
+      <h2>Your business address,<br><span class="soft">on paper.</span></h2>
+      <p class="lead" style="margin-top:18px">We reserve the office, register the Ejar contract and pay the rent.</p>
+      <div class="rows">{rows}</div>
+      <div class="sep"><div class="t"><b>Arranged separately</b><span>Outside the Desk Pink fee</span></div><div class="g">{sep}</div></div>
+    </div>
+    <div class="illus rv" aria-hidden="true">
+      <div class="card" data-depth="10" style="right:6%;top:6%;width:220px;text-align:center"><div class="lab" style="text-align:left">Renewal</div><div class="big" style="font-size:64px;margin-top:22px">12</div><div class="lab" style="margin-top:6px">months, then renewed</div><p style="font-size:15px;color:var(--graphite);margin-top:14px">We track the date for you.</p></div>
+      <div class="card" data-depth="18" style="left:6%;top:21%;width:270px"><div class="icirc" style="width:48px;height:48px">{ic("document", 22)}</div><h4 style="margin-top:16px">Premises documents</h4><div class="lab" style="margin-top:4px">For Balady and your national address</div><div class="bars" style="margin-top:14px"><i style="width:90%"></i><i style="width:72%"></i><i style="width:84%"></i><i style="width:60%"></i></div></div>
+      <div class="card" data-depth="28" style="left:20%;top:52%;width:360px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">Lease contract</span><span class="tag pink">Registered</span></div><h4 style="margin:10px 0 6px;font-size:24px">Ejar contract</h4><div class="kv"><span>Tenant</span><b>Your company</b></div><div class="kv"><span>Premises</span><b>Office, Riyadh</b></div><div class="kv"><span>Term</span><b>12 months</b></div><div class="kv"><span>Contract no.</span><b>••• ••• •••</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prices">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>03</b>Prices</div><h2>Virtual office prices,<br><span class="soft">by the year.</span></h2></div>
+      <div class="toggle" aria-label="Payment plan"><span class="pill" aria-hidden="true"></span><button class="on" data-plan="yearly" aria-pressed="true">Pay yearly</button><button data-plan="quarterly" aria-pressed="false">Pay quarterly</button></div></div>
+    <div class="plans">
+      {plan("Ejar Virtual Office", "A registered business address in Riyadh, with an Ejar contract in your company’s name.", 40500, 10650, 3375, 3550, False)}
+      {plan("Ejar Dedicated Office", "A dedicated office for daily use, plus everything in the Ejar Virtual Office.", 72900, 19200, 6075, 6400, True)}
+      <div class="notes rv" style="--d:.2s">{notes_html}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section tinted" id="setup">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>04</b>Setup process</div><h2>From enquiry to Ejar,<br><span class="soft">in five steps.</span></h2></div>
+      <p>You do three steps. We register the Ejar contract. Your provider files the licence.</p></div>
+    <div class="steps"><div class="rail" aria-hidden="true"><i></i></div>{steps_html}</div>
+    <div class="docs-card rv">
+      <div>
+        <div class="icirc" style="background:var(--sky);box-shadow:none">{ic("send", 24)}</div>
+        <h3 style="margin-top:18px;font-size:clamp(26px,2.4vw,32px)">Five documents</h3>
+        <p class="sub">Send them with your package choice. Tick what you have ready.</p>
+        <div class="meter"><div class="bar"><i></i></div><div class="cap"><span>Ready</span><b data-ready>0 of 5</b></div></div>
+        <a class="btn sm" href="#start" data-go="#start" style="margin-top:24px">Start with what I have {ARROW}</a>
+      </div>
+      <div class="checks">{checks}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section white-bg" id="terms">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>05</b>Contract terms</div><h2>Contract terms,<br><span class="soft">in short.</span></h2></div>
+      <p>Twelve months at a time, with clear notice periods.</p></div>
+    <div class="terms">{terms_html}</div>
+    <div class="sixty rv"><span style="display:flex;align-items:baseline;flex:none"><span class="big" data-count="60">0</span><span class="u">days</span></span><p>before your year ends is the last day to tell us in writing that you’re not renewing.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="band rv">
+      <img src="assets/img/office-lounge-riyadh.webp" alt="Office lounge in Riyadh with a view of the Kingdom Centre" loading="lazy" width="1600" height="900">
+      <div class="over"><span class="tag">Ejar Dedicated Office</span><h3>Need a desk too?</h3><p>A dedicated office for daily use, plus everything in the virtual office.</p><a class="btn sm" href="#prices" data-go="#prices">See prices {ARROW}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="solutions-teaser" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="biz rv">
+      <div>
+        <div class="kicker"><b>06</b>Business solutions</div>
+        <h2>Branding and marketing,<br><span class="soft">from the same team.</span></h2>
+        <p class="lead" style="margin-top:16px">Brand, film, digital and launches for your Saudi company, through one contact.</p>
+        <a class="btn" href="solutions/" style="margin-top:26px">See business solutions {ARROW}</a>
+      </div>
+      <div class="biz-tiles">
+        <div>{ic("pen", 24)}<b>Brand</b><span>Identity, guidelines, profiles and print</span></div>
+        <div>{ic("layers", 24)}<b>Film, photo and 3D</b><span>Launch films, photography and visualisation</span></div>
+        <div>{ic("plan", 24)}<b>Digital</b><span>Websites, social, campaigns and software</span></div>
+        <div>{ic("building", 24)}<b>Launches and spaces</b><span>Events, activations and branded spaces</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abroad" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="abroad-band rv">
+      <div><span class="eyebrow">For founders abroad</span>
+        <h2 style="margin-top:18px">Running your Saudi company<br><span class="soft">from abroad?</span></h2>
+        <p class="lead" style="margin-top:16px">Get your Ejar address without flying in. Guides for founders in:</p></div>
+      <div class="flag-links">{ABROAD_LINKS}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div class="rv"><div class="kicker"><b>07</b>Questions</div><h2>Questions,<br><span class="soft">answered.</span></h2>
+      <p class="lead" style="margin-top:18px">Still unsure? Message us on WhatsApp.</p>
+      <a class="link" href="#" data-wa-direct target="_blank" rel="noopener" style="margin-top:20px">{CHAT} Ask a question</a></div>
+    <div class="qa rv" style="--d:.08s">{faq_html}</div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <div class="dots-bg" aria-hidden="true">{dots_bg}</div>
+      <div style="position:relative">
+        <div class="kicker"><b>08</b>Get started</div>
+        <h2>Get your Riyadh<br><span class="soft">business address.</span></h2>
+        <p class="lead">Send your details now. We’ll respond within 24 hours.</p>
+        {contacts("sa")}
+      </div>
+      {lead_form("start-2", "stack", "CR or MISA number", "e.g. 7012345678")}
+    </div>
+  </div>
+</section>
+'''
+sa += footer("sa", "")
+open(f"{OUT}/index.html", "w").write(sa)
+
+# ======================================================================================
+# UAE (enquiries, lighter)
+# ======================================================================================
+def needs(items):
+    return "".join(f'<button type="button" class="need rv" style="--d:{i * .07}s;text-align:left" data-need="{t}" aria-pressed="false"><div class="icirc">{ic(icn, 26)}</div><h3>{t}</h3><p>{d}</p></button>' for i, (icn, t, d) in enumerate(items))
+
+def ksa_band(base):
+    return f'''<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="ksa-band rv">
+      <img src="{base}assets/img/kafd-riyadh-sand.webp" alt="KAFD architecture in Riyadh" loading="lazy">
+      <div><span class="eyebrow">Desk Pink Saudi Arabia</span><h2 style="margin-top:18px">Setting up in<br><span class="soft">Saudi Arabia?</span></h2>
+        <p>Ejar virtual office in Riyadh, from SAR 3,375 a month.</p>
+        <a class="btn" href="{H(base)}">Visit Desk Pink Saudi Arabia {ARROW}</a></div>
+    </div>
+  </div>
+</section>'''
+
+def final(fid, id_label, id_ph, base, title_a, title_b, num="02"):
+    return f'''<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <div class="dots-bg" aria-hidden="true">{dots_bg}</div>
+      <div style="position:relative"><div class="kicker"><b>{num}</b>Get started</div><h2>{title_a}<br><span class="soft">{title_b}</span></h2>
+        <p class="lead">Send your details now. We’ll respond within 24 hours.</p>{contacts("x")}</div>
+      {lead_form(fid, "stack", id_label, id_ph)}
+    </div>
+  </div>
+</section>'''
+
+uae_live = live_card("Licence no.", "UAE", "Your licence number").replace('src="assets/', 'src="../assets/')
+uae = head("uae", "../", "Business Address in the UAE | Desk Pink UAE",
+           "Tell Desk Pink what your company needs in the UAE: a registered business address, a desk or setup support. We respond within 24 hours.", "uae/")
+uae += header("uae", "../", [("What you need", "#needs"), ("Saudi Arabia", "../"), ("Contact", "#contact")], "uae/")
+uae_hero = hero("Desk Pink UAE", "Business address", "in the UAE.",
+    "Tell us what your company needs in the UAE. We’ll respond within 24 hours.", "",
+    lead_form("start", "stack hero-form", "Trade licence number", "e.g. 1234567"),
+    "../assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge", "50% 32%", "United Arab Emirates")
+uae += f'''
+{uae_hero}
+<section class="section" id="needs" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>01</b>What you need</div><h2>Tell us what<br><span class="soft">you’re looking for.</span></h2></div><p>Tap what fits. It goes into your message with the form above.</p></div>
+    <div class="needs">{needs([("pin", "Registered business address", "An address for your trade licence."), ("desk", "A desk or office", "Space to work from, when you need it."), ("briefcase", "Setup support", "Help with the steps to get licensed.")])}</div>
+  </div>
+</section>
+{ksa_band("../")}
+{final("start-2", "Trade licence number", "e.g. 1234567", "../", "Start with", "Desk Pink UAE.")}
+'''
+uae += footer("uae", "../")
+open(f"{OUT}/uae/index.html", "w").write(uae)
+
+# ======================================================================================
+# Global
+# ======================================================================================
+glob_live = live_card("Registration", "Riyadh first", "Your number").replace('src="assets/', 'src="../assets/')
+gl = head("global", "../", "Business Addresses for Growing Companies, Starting in Riyadh | Desk Pink Global",
+          "Desk Pink starts in Riyadh with an Ejar virtual office, with the UAE next. Tell us where your company is heading. We respond within 24 hours.", "global/")
+gl += header("global", "../", [("Regions", "#regions"), ("Saudi Arabia", "../"), ("Contact", "#contact")], "global/")
+gl_hero = hero("Desk Pink Global", "Start in Riyadh.", "Grow from there.",
+    "Business addresses for growing companies. Tell us where you’re heading next.", "",
+    lead_form("start", "stack hero-form", "Company registration number", "e.g. 7012345678"),
+    "../assets/img/kafd-riyadh-sand.webp", "KAFD architecture in Riyadh", "50% 45%", "Starting in Riyadh")
+gl += f'''
+{gl_hero}
+<section class="section" id="regions" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>01</b>Regions</div><h2>Where do you need<br><span class="soft">an address?</span></h2></div><p>Saudi Arabia is live. The UAE takes enquiries. Anywhere else, just ask.</p></div>
+    <div class="region-cards">
+      <a class="rcard main rv" href="../"><span class="tag pink">Live</span><h3>Saudi Arabia</h3><p>Ejar virtual office in Riyadh, from SAR 3,375 a month.</p><span class="go">Visit {ARROW}</span></a>
+      <a class="rcard rv" style="--d:.08s" href="../uae/"><span class="tag">Enquiries open</span><h3>UAE</h3><p>Tell us what your company needs in the UAE.</p><span class="go">Visit {ARROW}</span></a>
+      <button type="button" class="rcard rv" style="--d:.16s;text-align:left" data-need="Another country" data-only="1"><span class="tag white">Ask us</span><h3>Somewhere else</h3><p>Tell us the country in your message.</p><span class="go">Start now {ARROW}</span></button>
+    </div>
+  </div>
+</section>
+{final("start-2", "Company registration number", "e.g. 7012345678", "../", "Start with", "Desk Pink.")}
+'''
+gl += footer("global", "../")
+open(f"{OUT}/global/index.html", "w").write(gl)
+print("pages written")
+
+# ======================================================================================
+# Business solutions (Saudi Arabia)
+# ======================================================================================
+SVC = [
+    ("pen", "Brand", "Identity and guidelines, then everything that carries your brand.",
+     ["Brand identity", "Brand guidelines", "Brand expansion", "Company profiles and decks", "Brochures and print"]),
+    ("layers", "Film, photo and 3D", "Content made to launch, sell and explain what you do.",
+     ["Launch films", "Video content", "Photography", "3D and architectural visualisation"]),
+    ("plan", "Digital", "Sites, social and campaigns that bring enquiries, plus custom tools.",
+     ["Websites", "Social media", "Digital campaigns", "AI tools and custom software"]),
+    ("building", "Launches and spaces", "Events, activations and branded spaces, from idea to rollout.",
+     ["Events and activations", "Showroom and space branding", "Interactive experiences", "Audio-visual systems"]),
+]
+serv_html = "".join(
+    f'<div class="svc-card rv" style="--d:{(i % 2) * .07}s"><div class="icirc">{ic(icn, 26)}</div><h3>{t}</h3><p>{d}</p>'
+    f'<div class="svc-chips">{"".join(f'<button type="button" class="svc-chip" data-need="{c}" aria-pressed="false">{c}</button>' for c in chips)}</div></div>'
+    for i, (icn, t, d, chips) in enumerate(SVC))
+serv_html += '<div class="svc-more rv"><span>Need something else for your business?</span><button type="button" class="svc-chip" data-need="Other business solutions" aria-pressed="false">Other business solutions</button></div>'
+how = [("Brief", "Tell us about your company, your market and your goals."),
+       ("Scope and quote", "We send a clear scope and quote before work starts."),
+       ("Make and launch", "Our specialists design, produce and launch it with you.")]
+how_html = "".join(f'<div class="rv" style="--d:{i * .07}s"><div class="n">0{i + 1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(how))
+
+
+def brief_form():
+    chips = "".join(f'<button type="button" class="svc-chip" data-need="{c}" aria-pressed="false">{c}</button>' for _, _, _, cs in SVC for c in cs)
+    chips += '<button type="button" class="svc-chip" data-need="Other business solutions" aria-pressed="false">Something else</button>'
+    seg = lambda name, opts, on=None: f'<div class="seg" data-seg="{name}" role="radiogroup">' + "".join(f'<button type="button" role="radio" aria-checked="{"true" if o == on else "false"}" class="{"on" if o == on else ""}" data-v="{o}">{o}</button>' for o in opts) + '</div>'
+    codes = [("+966", "Saudi Arabia"), ("+971", "UAE"), ("+973", "Bahrain"), ("+965", "Kuwait"), ("+968", "Oman"), ("+974", "Qatar"), ("+20", "Egypt"), ("+44", "UK"), ("+1", "US and Canada"), ("+91", "India"), ("+", "Other")]
+    code_opts = "".join(f'<option value="{c}">{c} {n}</option>' for c, n in codes)
+    return f'''
+<form class="brief hero-form" id="start" data-brief novalidate>
+  <div class="bh"><div><h3>Start your project brief.</h3><p>Three quick steps. We reply within 24 hours.</p></div>
+    <div class="bprog" aria-live="polite"><span data-stepn>1 of 3</span><span class="bar"><i></i></span></div></div>
+  <div class="bstep on" data-step="1">
+    <p class="bq">What do you need? Choose all that apply.</p>
+    <div class="bchips">{chips}</div>
+    <p class="berr" data-err="1">Choose at least one service.</p>
+  </div>
+  <div class="bstep" data-step="2">
+    <div class="two"><div class="field"><label for="b-company">Company name</label><input id="b-company" name="company" autocomplete="organization" placeholder="Your company"></div>
+    <div class="field"><label for="b-budget">Budget <span class="opt-l">optional</span></label>
+      <select id="b-budget" name="budget"><option>Not sure yet</option><option>Under SAR 25,000</option><option>SAR 25,000 to 75,000</option><option>SAR 75,000 to 200,000</option><option>Over SAR 200,000</option></select></div></div>
+    <div class="field"><label>When do you want to start?</label>{seg("timeline", ["As soon as possible", "Within 3 months", "Just exploring"])}</div>
+    <div class="field"><label for="b-notes">Anything we should know? <span class="opt-l">optional</span></label><textarea id="b-notes" name="notes" rows="1" placeholder="Goals, launch date, links"></textarea></div>
+    <p class="berr" data-err="2">Add your company name and when you want to start.</p>
+  </div>
+  <div class="bstep" data-step="3">
+    <div class="two"><div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" placeholder="Full name"></div>
+    <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></div></div>
+    <div class="field"><label for="b-phone">Phone</label><div class="phone"><select name="cc" aria-label="Country code" autocomplete="tel-country-code">{code_opts}</select><input id="b-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="5X XXX XXXX"></div></div>
+    <div class="field"><label>Best way to reach you</label>{seg("contact", ["WhatsApp", "Email", "Phone call"], "WhatsApp")}</div>
+    <p class="berr" data-err="3">Add your name, a valid email and a phone number.</p>
+  </div>
+  <div class="bnav">
+    <button type="button" class="btn ghost" data-prev hidden>Back</button>
+    <button type="button" class="btn pink" data-next>Next {ARROW}</button>
+    <button type="submit" class="btn pink" data-send hidden>Send my brief {ARROW}</button>
+  </div>
+  <p class="fine">{CHAT}<span data-fine>No commitment. You’ll see a scope and quote first.</span></p>
+  <div class="done" aria-live="polite">
+    {TICK}
+    <div class="dtext"><h3 data-done-h>Your brief is ready on WhatsApp.</h3>
+    <p data-done-p>Press send there. We’ll respond within 24 hours.</p></div>
+    <div class="row"><a class="btn ghost sm" data-wa target="_blank" rel="noopener">Open WhatsApp</a><a class="btn ghost sm" data-mail>Email instead</a></div>
+    <button type="button" class="edit">Edit brief</button>
+  </div>
+</form>'''
+
+sol = head("sa", "../", "Branding and Marketing Agency Services in Saudi Arabia | Desk Pink Business Solutions",
+           "Bespoke branding and marketing in Saudi Arabia: brand identity, films, photography, 3D, websites, social media, campaigns, events and branded spaces, through one Desk Pink contact.",
+           "solutions/")
+sol = sol.replace('<body data-region="sa">', '<body data-region="sa" data-topic="solutions">')
+sol += header("sa", "../", [("Virtual office", "../#virtual-office"), ("Prices", "../#prices"), ("Business solutions", "#services"), ("Contact", "#contact")], "solutions/")
+sol += hero("Desk Pink business solutions", "Registered.", "Now make it loved.",
+            "Film, digital and launches for companies in Saudi Arabia, all through one contact.", "",
+            brief_form(),
+            "../assets/img/office-lounge-riyadh.webp", "Office lounge in Riyadh with a view of the Kingdom Centre", "50% 40%", "Riyadh, Saudi Arabia", "", "Bespoke brand identity, branding and marketing.")
+sol += f'''
+<section class="section" id="services" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>01</b>What we do</div><h2>Everything your brand needs,<br><span class="soft">in Saudi Arabia.</span></h2></div>
+      <p>Tap the services you need. They’re added to your project brief.</p></div>
+    <div class="svc">{serv_html}</div>
+  </div>
+</section>
+<section class="section white-bg" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="kicker"><b>02</b>How it works</div><h2>From brief<br><span class="soft">to launch.</span></h2></div>
+      <p>Every project is bespoke. One contact coordinates every specialist for you.</p></div>
+    <div class="how">{how_html}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="ksa-band rv">
+      <img src="../assets/img/kafd-riyadh-sand.webp" alt="KAFD architecture in Riyadh" loading="lazy">
+      <div><span class="eyebrow">Ejar virtual office</span><h2 style="margin-top:18px">Need a Riyadh<br><span class="soft">address too?</span></h2>
+        <p>Set up your business address and your brand with one team.</p>
+        <a class="btn" href="../#prices">See virtual office prices {ARROW}</a></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <div class="dots-bg" aria-hidden="true">{dots_bg}</div>
+      <div style="position:relative"><div class="kicker"><b>03</b>Get started</div><h2>Let’s build<br><span class="soft">your brand.</span></h2>
+        <p class="lead">Send a three-step brief, or message us now. We’ll respond within 24 hours.</p>{contacts("sa")}</div>
+      <div class="final-cta">
+        <a class="btn pink submit" href="#start" data-go="#start">Start your project brief {ARROW}</a>
+        <a class="btn light" href="#" data-wa-direct target="_blank" rel="noopener">{CHAT} Message us on WhatsApp</a>
+        <p class="small" style="color:rgba(255,255,255,.65);margin-top:6px">No commitment. You’ll see a scope and quote first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+sol += footer("sa", "../")
+import os
+os.makedirs(f"{OUT}/solutions", exist_ok=True)
+open(f"{OUT}/solutions/index.html", "w").write(sol)
+print("solutions page written")

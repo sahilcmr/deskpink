@@ -1,0 +1,152 @@
+{
+ "ar_paths": [
+  "ejar-requirement/",
+  "guides/90-day-activity-licence-rule/",
+  "guides/national-address/",
+  "guides/cr-annual-confirmation/",
+  "guides/balady-licence/",
+  "guides/misa-licence-address/",
+  "guides/virtual-office-vs-office-lease/",
+  "glossary/",
+  "guides/",
+  "privacy/"
+ ],
+ "pages": [
+  {
+   "path": "ejar-requirement/",
+   "title": "Ejar Requirement for Saudi Companies (2026): CR, Balady and National Address | Desk Pink",
+   "desc": "What the Ejar requirement means for your Saudi company, who needs an Ejar-registered commercial lease, and the fastest way to meet it without leasing an office. Plain-language 2026 guide.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.9"
+  },
+  {
+   "path": "guides/90-day-activity-licence-rule/",
+   "title": "Saudi CR 90-Day Rule: License Each Activity or Lose It (2026) | Desk Pink",
+   "desc": "The Ministry of Commerce warned on 2 November 2026: license every CR activity within 90 days of registering it, or it is removed. Who it affects, how to check your dates, and how an Ejar address unlocks the Balady licence.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.9"
+  },
+  {
+   "path": "guides/national-address/",
+   "title": "National Address for Companies in Saudi Arabia: How It Links to Ejar | Desk Pink",
+   "desc": "How a Saudi company gets its national address, why it needs an Ejar-registered lease, and how to keep the address on your CR up to date. Clear 2026 guide.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "guides/cr-annual-confirmation/",
+   "title": "CR Annual Confirmation in Saudi Arabia: New Commercial Register Law Explained | Desk Pink",
+   "desc": "Since 3 April 2025 a Saudi CR has no expiry date. Learn how the yearly confirmation works, the 90-day suspension rule, and where your Ejar address fits in.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "guides/balady-licence/",
+   "title": "Balady Municipal Licence and Ejar: What You Need in 2026 | Desk Pink",
+   "desc": "Why Balady needs an Ejar-registered commercial lease to issue or renew a municipal licence, what to prepare, and the mistakes that get applications rejected.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "guides/misa-licence-address/",
+   "title": "Office Address for MISA Licence Holders: Ejar, CR and National Address | Desk Pink",
+   "desc": "Foreign-owned companies with a MISA investment licence need a Saudi business address backed by Ejar. The order of steps, documents from abroad, and how to keep both licences in good standing.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "guides/virtual-office-vs-office-lease/",
+   "title": "Ejar Virtual Office vs Leasing an Office in Riyadh: Real Costs Compared | Desk Pink",
+   "desc": "The real cost of meeting the Ejar requirement in Riyadh: leasing your own office, a serviced office, or an Ejar virtual office. Prices, hidden costs and who each option suits.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "glossary/",
+   "title": "Saudi Business Setup Glossary: Ejar, CR, Balady, National Address, MISA | Desk Pink",
+   "desc": "Plain-language definitions of the Saudi terms you meet when setting up an Ejar business address: Ejar, CR, Balady, national address, MISA, Nafath, ZATCA and more.",
+   "ar": true,
+   "kind": "glossary",
+   "prio": "0.6"
+  },
+  {
+   "path": "guides/",
+   "title": "Ejar and Saudi Business Address Guides | Desk Pink",
+   "desc": "Plain-language guides to the Ejar requirement, the national address, CR annual confirmation, Balady licences and office costs in Riyadh.",
+   "ar": true,
+   "kind": "index",
+   "prio": "0.7"
+  },
+  {
+   "path": "privacy/",
+   "title": "Privacy | Desk Pink",
+   "desc": "How Desk Pink handles the details you send us and the analytics we use on deskpink.com.",
+   "ar": true,
+   "kind": "privacy",
+   "prio": "0.2"
+  },
+  {
+   "path": "abroad/",
+   "title": "Saudi Ejar Business Address for Companies Run from Abroad | Desk Pink",
+   "desc": "Run your Saudi company from the UK, UAE, US, India, Pakistan or Egypt? Get an Ejar-registered business address in Riyadh without flying in. From USD 900 a month.",
+   "ar": false,
+   "kind": "abroad",
+   "prio": "0.8"
+  },
+  {
+   "path": "abroad/uk/",
+   "title": "Saudi Ejar Address for UK Companies: Riyadh Virtual Office | Desk Pink",
+   "desc": "Running a Saudi company from the UK? Get an Ejar-registered business address in Riyadh without flying in. Apostilled UK documents, USD 900 a month, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "abroad/uae/",
+   "title": "Saudi Ejar Address for UAE Companies and Founders: Riyadh Virtual Office | Desk Pink",
+   "desc": "Expanding from Dubai or Abu Dhabi into Saudi Arabia? Get an Ejar-registered Riyadh business address without leasing an office. AED 3,305 a month, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "abroad/usa/",
+   "title": "Saudi Ejar Address for US Companies: Riyadh Virtual Office | Desk Pink",
+   "desc": "Running a Saudi company from the United States? Get an Ejar-registered business address in Riyadh without travelling. USD 900 a month, apostilled US documents, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "abroad/india/",
+   "title": "Saudi Ejar Address for Indian Companies: Riyadh Virtual Office | Desk Pink",
+   "desc": "Running a Saudi company from India? Get an Ejar-registered business address in Riyadh without flying in. Apostilled Indian documents, USD 900 a month, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "abroad/pakistan/",
+   "title": "Saudi Ejar Address for Pakistani Companies: Riyadh Virtual Office | Desk Pink",
+   "desc": "Running a Saudi company from Pakistan? Get an Ejar-registered business address in Riyadh without travelling. Apostilled documents, USD 900 a month, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  },
+  {
+   "path": "abroad/egypt/",
+   "title": "Saudi Ejar Address for Egyptian Companies: Riyadh Virtual Office | Desk Pink",
+   "desc": "Running a Saudi company from Egypt? Get an Ejar-registered business address in Riyadh without travelling. Arabic or English, USD 900 a month, reply within 24 hours.",
+   "ar": false,
+   "kind": "country",
+   "prio": "0.7"
+  }
+ ]
+}

@@ -2,12 +2,17 @@
    Change a value, save the file, and the site uses it. There is no build step. */
 window.DESK_PINK = {
   // WhatsApp number that receives "Start now" enquiries. Digits only, with the country code.
-  whatsapp: "966570672946",
+  whatsapp: "971502964567",
 
   // Email used by the "Email instead" button.
   email: "riyadh@deskpink.com",
 
   // Optional. Paste a form service URL (for example from formspree.io) to also save
   // a copy of every enquiry. Leave empty to use WhatsApp only.
-  formEndpoint: ""
+  formEndpoint: "",
+
+  // Analytics. Paste an ID to switch a tool on; leave empty to keep it off.
+  ga4: "",                 // Google Analytics 4 measurement ID, like "G-XXXXXXXXXX"
+  clarity: "",             // Microsoft Clarity project ID, like "abcd1234ef"
+  vercelAnalytics: false   // true once Web Analytics is enabled for this project in Vercel
 };
