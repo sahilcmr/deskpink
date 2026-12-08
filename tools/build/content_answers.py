@@ -22,14 +22,14 @@ CLUSTER = {k: (lab, intro) for k, lab, intro in CLUSTERS}
 HUB = {
     "path": "answers/", "og": "answers",
     "title": L("Ejar, CR and Balady Questions Answered (2026) | Desk Pink", "إجابات أسئلة إيجار والسجل التجاري وبلدي (2026) | ديسك بينك"),
-    "desc": L("Direct, dated answers to 40 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
-              "إجابات مباشرة ومؤرخة عن 40 سؤالاً حول قاعدة الـ90 يوماً لترخيص أنشطة السجل التجاري، وعقود إيجار، وبلدي، والعنوان الوطني، والأسعار، والتأسيس من الخارج."),
+    "desc": L("Direct, dated answers to 41 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
+              "إجابات مباشرة ومؤرخة عن 41 سؤالاً حول قاعدة الـ90 يوماً لترخيص أنشطة السجل التجاري، وعقود إيجار، وبلدي، والعنوان الوطني، والأسعار، والتأسيس من الخارج."),
     "crumb": L("Answers", "إجابات"),
     "eyebrow": L("Answers", "إجابات"),
     "h1a": L("Straight answers", "إجابات مباشرة"),
     "h1b": L("on Ejar, CR and Balady.", "عن إيجار والسجل وبلدي."),
-    "short": L("40 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.",
-               "40 سؤالاً يطرحها رواد الأعمال حول قاعدة الـ90 يوماً وعقود إيجار وبلدي والعنوان الوطني وإدارة شركة سعودية من الخارج. كل إجابة مختصرة ومؤرخة ومدعومة بمصادر رسمية."),
+    "short": L("41 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.",
+               "41 سؤالاً يطرحها رواد الأعمال حول قاعدة الـ90 يوماً وعقود إيجار وبلدي والعنوان الوطني وإدارة شركة سعودية من الخارج. كل إجابة مختصرة ومؤرخة ومدعومة بمصادر رسمية."),
 }
 
 # Which answers to show on each guide page, under "Quick answers"
@@ -38,7 +38,8 @@ GUIDE_ANSWERS = {
     "90-day-activity-licence-rule": ["what-happens-after-90-days", "does-the-90-day-rule-cancel-my-cr", "can-the-90-day-deadline-be-extended", "which-licence-for-an-office-activity", "how-to-check-the-90-day-deadline", "how-fast-can-i-get-an-ejar-address"],
     "national-address": ["how-to-get-a-national-address-for-a-company", "is-a-national-address-mandatory", "update-cr-after-an-address-change", "can-a-virtual-office-be-used-for-cr-and-national-address"],
     "cr-annual-confirmation": ["does-a-saudi-cr-expire", "what-if-cr-confirmation-is-late", "does-the-90-day-rule-cancel-my-cr", "update-cr-after-an-address-change"],
-    "balady-licence": ["what-is-a-balady-licence", "do-i-need-ejar-for-balady", "which-licence-for-an-office-activity", "who-files-the-balady-licence"],
+    "balady-office-requirements": ["minimum-office-size-for-balady", "do-i-need-ejar-for-balady", "which-licence-for-an-office-activity", "can-a-virtual-office-be-used-for-cr-and-national-address", "who-files-the-balady-licence"],
+    "balady-licence": ["minimum-office-size-for-balady", "what-is-a-balady-licence", "do-i-need-ejar-for-balady", "which-licence-for-an-office-activity", "who-files-the-balady-licence"],
     "misa-licence-address": ["what-is-a-misa-licence", "can-a-foreign-owned-company-get-an-ejar-contract", "do-gcc-companies-need-a-misa-licence", "apostille-for-saudi-arabia", "do-i-need-to-be-in-saudi-arabia"],
     "virtual-office-vs-office-lease": ["virtual-office-vs-serviced-office-vs-lease-cost", "how-much-does-an-ejar-virtual-office-cost", "virtual-vs-dedicated-office", "what-is-not-included", "can-i-pay-quarterly"],
 }

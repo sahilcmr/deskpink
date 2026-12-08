@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 
 **Guides (English and Arabic):** `/ejar-requirement/`, `/guides/90-day-activity-licence-rule/`, `/guides/national-address/`, `/guides/cr-annual-confirmation/`, `/guides/balady-licence/`, `/guides/misa-licence-address/`, `/guides/virtual-office-vs-office-lease/`, `/glossary/`, `/privacy/`. Arabic twins live under `/ar/`.
 
-**Answers hub (English and Arabic):** `/answers/` plus 40 question pages at `/answers/<question>/`, grouped into six topics. Each opens with a short, dated answer, key facts, the price, related questions and official sources. Text lives in `tools/build/answers_1.py`, `answers_2.py` and `answers_3.py`; topics and the "Quick answers" shown on each guide are in `tools/build/content_answers.py`.
+**Answers hub (English and Arabic):** `/answers/` plus 41 question pages at `/answers/<question>/`, grouped into six topics. Each opens with a short, dated answer, key facts, the price, related questions and official sources. Text lives in `tools/build/answers_1.py`, `answers_2.py` and `answers_3.py`; topics and the "Quick answers" shown on each guide are in `tools/build/content_answers.py`.
 
 **Founders abroad (English):** `/abroad/` plus `/abroad/uk/`, `/abroad/uae/`, `/abroad/usa/`, `/abroad/india/`, `/abroad/pakistan/`, `/abroad/egypt/`.
 

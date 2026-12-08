@@ -28,6 +28,12 @@
     addDate: "أضف تاريخاً", nPassed: "انتهت المهلة",
     nLate: "انقضت الـ90 يوماً. اسأل المسجل عن التمديد، أو أعد قيد النشاط ورخّصه.",
     nSoon: "بقي أقل من أسبوعين. أمّن عنوانك الموثق على إيجار الآن ليُقدَّم طلب بلدي في الوقت.",
+    ocPick: "اختر نوع المكتب وأدخل المساحة", ocArea: "أدخل المساحة بالمتر المربع",
+    ocPass: (a, m) => `${a} م² تستوفي الحد الأدنى البالغ ${m} م² لهذا النوع.`, ocFail: (a, m) => `${a} م² أقل من الحد الأدنى البالغ ${m} م² لهذا النوع.`,
+    ocSide: "والضلع الأقصر يجب ألا يقل عن 4 م.", ocSideFail: s => `الضلع الأقصر ${s} م أقل من 4 م المطلوبة للمكاتب المجزأة.`,
+    ocNotes: { external: "يكون في دور أرضي، أو أرضي مع ميزانين، في موقع تجاري أو متعدد الاستخدام.", partitioned: "يحتاج مدخلاً مستقلاً ولوحة إرشادية داخلية ومصدر تهوية، ورخصة مستقلة لكل مكتب.", incubator: "يجب أن تكون الحاضنة مرخّصة من منشآت، ويحتاج المكتب المغلق رخصة مستقلة.", addon: "الجدول يذكر 4 م²، لكن قواعد الأنشطة الإضافية في الوثيقة نفسها تشترط 6 م² لكل نشاط إضافي، فخطّط لـ6 م².", standalone: "لا يوجد حد أدنى ثابت؛ تطبق اشتراطات البناء المعتمدة في المنطقة.", shared: "المكتب المشترك أو العنوان وحده ليس من أنواع المكاتب في الاشتراطات. اسأل إن كانت المساحة حاضنة أعمال مرخّصة من منشآت توفر مكاتب مغلقة (7 م²)." },
+    ocNoMin: "لا يوجد حد أدنى ثابت لهذا النوع.", ocNoType: "ليس نوع مكتب قابلاً للترخيص بذاته.",
+    ocAlso: "مطلوب أيضاً: سجل تجاري ساري يتضمن النشاط، وعقد إيجار موثق (أو صك ملكية)، وموافقة الدفاع المدني.",
     pvText: "نستخدم ملفات تعريف الارتباط التحليلية لمعرفة الصفحات المفيدة للزوار.", pvYes: "موافق", pvNo: "رفض", pvLink: "الخصوصية"
   } : {
     region: { sa: "Saudi Arabia", uae: "UAE", global: "Global" },
@@ -49,6 +55,12 @@
     addDate: "Add a date", nPassed: "Passed",
     nLate: "The 90 days have passed. Ask the registrar about an extension, or register the activity again and license it.",
     nSoon: "Less than two weeks left. Secure your Ejar address now so Balady can be filed in time.",
+    ocPick: "Choose a type and enter the area", ocArea: "Enter the area in m²",
+    ocPass: (a, m) => `${a} m² meets the ${m} m² minimum for this type.`, ocFail: (a, m) => `${a} m² is below the ${m} m² minimum for this type.`,
+    ocSide: "The shorter side must also be at least 4 m.", ocSideFail: s => `The shorter side of ${s} m is under the 4 m needed for partitioned offices.`,
+    ocNotes: { external: "It must be on a ground floor, or ground floor plus mezzanine, in a commercial or mixed-use location.", partitioned: "It needs its own entrance, an internal direction sign and a ventilation source, and each office needs its own licence.", incubator: "The incubator must be licensed by Monsha'at, and the closed office needs its own licence.", addon: "The area table says 4 m², but the same document's add-on rules set 6 m² for each additional activity, so plan for 6 m².", standalone: "No fixed minimum: the approved building regulations for the area apply.", shared: "A shared desk or an address on its own is not one of the office types in the requirements. Ask whether the space is a Monsha'at-licensed business incubator with closed offices (7 m²)." },
+    ocNoMin: "No fixed minimum for this type.", ocNoType: "Not a licensable office type on its own.",
+    ocAlso: "Also needed: a valid CR listing the activity, an Ejar contract (or title deed) and Civil Defence approval.",
     pvText: "We use analytics cookies to see which pages help people.", pvYes: "Accept", pvNo: "Decline", pvLink: "Privacy"
   };
   const REGION_NAME = T.region[REGION];
@@ -536,6 +548,33 @@
       warn.hidden = n > 14; warn.textContent = n < 0 ? T.nLate : T.nSoon;
       if (!used) { used = true; track("use_calculator", { tool: "90_day_rule" }); }
     });
+  });
+
+
+  /* 16. Balady office checker (office requirements guide) */
+  $$("[data-officecheck]").forEach(box => {
+    const MIN = { external: 18, partitioned: 18, incubator: 7, addon: 6, standalone: null, shared: null };
+    const type = $("#oc-type", box), area = $("#oc-area", box), side = $("#oc-side", box), sideWrap = $("[data-oc-side-wrap]", box);
+    const verdict = $("[data-oc-verdict]", box), note = $("[data-oc-note]", box), out = $("[data-oc-out]", box);
+    let used = false;
+    const fmtA = n => String(Math.round(n * 10) / 10);
+    const run = () => {
+      const t = type.value; sideWrap.hidden = t !== "partitioned";
+      out.classList.remove("ok", "bad");
+      if (!t) { verdict.textContent = T.ocPick; note.textContent = ""; return; }
+      const m = MIN[t], a = parseFloat(area.value), s = parseFloat(side.value);
+      let v, ok = null;
+      if (t === "shared") { v = T.ocNoType; ok = false; }
+      else if (m === null) { v = T.ocNoMin; }
+      else if (!(a > 0)) { v = T.ocArea; }
+      else { ok = a >= m; v = ok ? T.ocPass(fmtA(a), fmtA(m)) : T.ocFail(fmtA(a), fmtA(m));
+        if (t === "partitioned") { if (s > 0 && s < 4) { ok = false; v += " " + T.ocSideFail(fmtA(s)); } else if (!(s > 0)) v += " " + T.ocSide; } }
+      if (ok !== null) out.classList.add(ok ? "ok" : "bad");
+      verdict.textContent = v; note.textContent = T.ocNotes[t] + " " + T.ocAlso;
+      if (!used && (a > 0 || t === "shared" || m === null)) { used = true; track("use_calculator", { tool: "balady_office_check", office_type: t }); }
+    };
+    [type, area, side].forEach(el => el && el.addEventListener("input", run));
+    run();
   });
 
   /* 14. Nav highlights the section in view */

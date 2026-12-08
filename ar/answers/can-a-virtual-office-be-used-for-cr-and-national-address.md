@@ -11,6 +11,8 @@ https://www.deskpink.com/ar/answers/can-a-virtual-office-be-used-for-cr-and-nati
 - توفر ديسك بينك: العقد ومستندات المقر
 - يقدّم مزوّد الترخيص: بلدي والعنوان الوطني
 
+ولرخصة بلدي، يجب أن يستوفي المكتب الوارد في العقد كذلك اشتراطات المكاتب لنوعه ومساحته، مثل 18 م² في مبنى تجاري أو 7 م² للمكتب المغلق داخل حاضنة أعمال، فتحقق من ذلك قبل التوقيع.
+
 حافظ على سريان العقد، فالتأكيد السنوي للسجل وتجديد الرخص يسيران بسلاسة أكبر حين يستند العنوان المسجّل إلى عقد إيجار ساري.
 
 ## سعر ديسك بينك
@@ -19,10 +21,10 @@ https://www.deskpink.com/ar/answers/can-a-virtual-office-be-used-for-cr-and-nati
 
 ## أسئلة ذات صلة
 
+- [ما الحد الأدنى لمساحة المكتب لرخصة بلدي؟](https://www.deskpink.com/ar/answers/minimum-office-size-for-balady/)
 - [ما المكتب الافتراضي بعقد إيجار؟](https://www.deskpink.com/ar/answers/what-is-an-ejar-virtual-office/)
 - [كيف تحصل الشركة على عنوان وطني في السعودية؟](https://www.deskpink.com/ar/answers/how-to-get-a-national-address-for-a-company/)
 - [هل تقدّم ديسك بينك طلب رخصة بلدي؟](https://www.deskpink.com/ar/answers/who-files-the-balady-licence/)
-- [هل ما زال السجل التجاري السعودي ينتهي؟](https://www.deskpink.com/ar/answers/does-a-saudi-cr-expire/)
 
 ## المصادر
 

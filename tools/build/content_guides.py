@@ -8,6 +8,9 @@ PUBLISHED = "2026-12-07"
 MODIFIED = "2026-12-07"
 
 S = {  # sources used across pages
+    "office_rules": ("Ministry of Municipalities and Housing: Office Requirements, 1446 AH / 2024 (Arabic PDF)", "https://momah.gov.sa/sites/default/files/2024-12/office_rules.pdf"),
+    "monshaat_ep": ("Monsha'at: business incubator, accelerator and shared workspace licences", "https://monshaat.gov.sa/en/ep"),
+    "fees_reg": ("Ministry of Municipalities and Housing: Municipal Services Fees Regulation (Arabic PDF)", "https://momah.gov.sa/sites/default/files/2025-11/layht%20rswm%20alkhdmat%20albldyt.pdf"),
     "ejar": ("Ejar, the Saudi rental contracts platform", "https://www.ejar.sa/"),
     "ejar_faq": ("Ejar: frequently asked questions (Cabinet Resolution 405)", "https://www.ejar.sa/ar/faqs"),
     "rega": ("Real Estate General Authority (REGA)", "https://rega.gov.sa/en/"),
@@ -329,7 +332,7 @@ BALADY = {
          L("No. The licence holder renews it on Balady, and renewal needs a current Ejar lease and a valid CR.", "لا. يجددها صاحب الرخصة عبر بلدي، ويتطلب التجديد عقد إيجار سارياً وسجلاً تجارياً صالحاً.")),
     ],
     "sources": ["aleqt_balady", "balady", "ejar", "sbc"],
-    "related": ["ejar-requirement/", "guides/national-address/", "guides/virtual-office-vs-office-lease/"],
+    "related": ["guides/balady-office-requirements/", "ejar-requirement/", "guides/national-address/"],
 }
 
 # ------------------------------------------------------------------------------------------
@@ -494,4 +497,118 @@ NINETY = {
     "related": ["ejar-requirement/", "guides/balady-licence/", "guides/cr-annual-confirmation/", "guides/virtual-office-vs-office-lease/"],
 }
 
-GUIDES = [EJAR, NINETY, NATIONAL, CONFIRM, BALADY, MISA, VS]
+# ------------------------------------------------------------------------------------------
+OFFICE = {
+    "path": "guides/balady-office-requirements/", "slug": "balady-office-requirements", "og": "balady-office", "tool": "office",
+    "title": L("Balady Office Requirements 2026: Minimum Area by Office Type | Desk Pink",
+               "اشتراطات المكاتب في بلدي 2026: الحد الأدنى للمساحة حسب نوع المكتب | ديسك بينك"),
+    "desc": L("The official minimum office areas for a Balady licence (18 m², 7 m², 4 m²), the partition, floor, sign and add-on rules, and a free checker. Taken from the Ministry's Office Requirements, 1446/2024.",
+              "الحد الأدنى الرسمي لمساحة المكتب لرخصة بلدي (18 م² و7 م² و4 م²)، وقواعد التجزئة والأدوار واللوحات والأنشطة الإضافية، مع أداة تحقق مجانية. مأخوذة من اشتراطات المكاتب الصادرة عن الوزارة 1446/2024."),
+    "crumb": L("Office requirements", "اشتراطات المكاتب"),
+    "eyebrow": L("Guide", "دليل"),
+    "h1a": L("Balady office requirements.", "اشتراطات المكاتب في بلدي."),
+    "h1b": L("Which office passes, and why.", "أي مكتب يُقبل، ولماذا."),
+    "short": L("Balady licenses an office only if the premises fit the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024). The main minimums: 18 m² for an office in a commercial building, with a shorter side of at least 4 m when it is partitioned from an open floor; 7 m² for a closed office inside a business incubator; 4 m² for an office run as an add-on or kiosk. You also need a valid CR listing the activity, Civil Defence approval and, for rented premises, an Ejar contract.",
+               "لا تُصدر بلدي رخصة لمكتب إلا إذا استوفى المقر اشتراطات المكاتب الصادرة عن وزارة البلديات والإسكان (1446هـ / 2024م). وأهم الحدود الدنيا: 18 م² للمكتب في مبنى تجاري، مع ضلع أقصر لا يقل عن 4 م إذا كان مجزأً من دور مفتوح؛ و7 م² للمكتب المغلق داخل حاضنة أعمال؛ و4 م² للمكتب كنشاط إضافي أو كشك. وتحتاج كذلك سجلاً تجارياً سارياً يتضمن النشاط، وموافقة الدفاع المدني، وعقد إيجار موثقاً إذا كان المقر مستأجراً."),
+    "facts": [
+        (L("Rulebook", "المرجع"), L("Office Requirements, Ministry of Municipalities and Housing, 1446 AH / 2024", "اشتراطات المكاتب، وزارة البلديات والإسكان، 1446هـ / 2024م")),
+        (L("Office in an existing commercial building", "مكتب ضمن مبنى تجاري قائم"), L("18 m²", "18 م²")),
+        (L("Partitioned office on an open floor", "مكتب مجزأ في دور مفتوح"), L("18 m², shorter side at least 4 m", "18 م²، والضلع الأقصر 4 م على الأقل")),
+        (L("Closed office in a business incubator", "مكتب مغلق داخل حاضنة أعمال"), L("7 m²", "7 م²")),
+        (L("Office as an add-on activity or kiosk", "مكتب كنشاط إضافي أو كشك"), L("4 m²", "4 م²")),
+        (L("Business incubator", "حاضنة الأعمال"), L("250 m² in an existing building, 450 m² standalone", "250 م² ضمن مبنى قائم، و450 م² في مبنى مستقل")),
+        (L("Rented premises", "المقر المستأجر"), L("Ejar contract needed since 4 October 2020", "عقد إيجار موثق مطلوب منذ 4 أكتوبر 2020")),
+    ],
+    "sections": [
+        {"id": "areas", "h2": L("Minimum area by office type", "الحد الأدنى للمساحة حسب نوع المكتب"), "body": [
+            ("table", {"head": [L("Office type", "نوع المكتب"), L("Where it can be", "أين يكون"), L("Minimum area", "الحد الأدنى للمساحة")],
+                       "rows": [
+                [L("Office on a commercial street, part of an existing building", "مكتب خارجي كجزء من مبنى قائم"), L("Commercial or mixed-use areas, commercial complexes", "المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية"), L("18 m²", "18 م²")],
+                [L("Office in its own standalone building", "مكتب داخلي في مبنى مستقل"), L("Commercial or mixed-use areas, commercial complexes", "المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية"), L("Set by the area's approved building regulations", "وفق نظام البناء المعتمد في المنطقة")],
+                [L("Closed office inside a business incubator", "مكتب مغلق ضمن حاضنة أعمال"), L("Commercial or mixed-use areas, commercial complexes", "المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية"), L("7 m²", "7 م²")],
+                [L("Office as an add-on activity or kiosk", "مكتب كنشاط إضافي أو كشك"), L("Commercial areas, tourist and leisure accommodation", "المناطق التجارية ومرافق الإيواء السياحي والترفيهي"), L("4 m², per the main activity's supervising authority", "4 م²، وفق متطلبات الجهة المشرفة على النشاط الرئيسي")],
+                [L("Business incubator, part of an existing building", "حاضنة أعمال كجزء من مبنى قائم"), L("Commercial or mixed-use areas, commercial complexes", "المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية"), L("250 m²", "250 م²")],
+                [L("Business incubator, standalone building", "حاضنة أعمال في مبنى مستقل"), L("Commercial or mixed-use areas, commercial complexes", "المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية"), L("450 m²", "450 م²")],
+            ]}),
+            ("p", L("An office partitioned from an open floor in an office or commercial building needs at least 18 m², a shorter side of at least 4 m, its own entrance, an internal direction sign and a ventilation source. Each independent office needs its own commercial licence.",
+                    "ويحتاج المكتب المجزأ من دور مفتوح في مبنى مكتبي أو تجاري إلى مساحة لا تقل عن 18 م²، وضلع أقصر لا يقل عن 4 م، ومدخل مستقل، ولوحة إرشادية داخلية، ومصدر تهوية. ويحتاج كل مكتب مستقل إلى رخصة تجارية خاصة به.")),
+            ("note", L("From the area table (section 3.1) and section 4.2.3 of the Office Requirements. The Arabic text is the official version.",
+                       "من جدول المساحات (البند 3.1) والبند 4.2.3 من اشتراطات المكاتب، والنص العربي هو المعتمد.")),
+        ]},
+        {"id": "licence", "h2": L("What Balady checks before it issues the licence", "ما تتحقق منه بلدي قبل إصدار الرخصة"), "body": [
+            ("ul", [
+                L("A valid CR that lists the activity you want licensed.", "سجل تجاري ساري يتضمن النشاط المطلوب ترخيصه."),
+                L("Civil Defence approval, which comes before the licence is issued.", "موافقة الدفاع المدني قبل إصدار الرخصة."),
+                L("For rented premises, a commercial lease registered on Ejar. Balady has asked for the Ejar contract number since 4 October 2020. If you own the property, a title deed instead.", "للمقار المستأجرة، عقد إيجار تجاري موثق على إيجار، إذ تطلب بلدي رقم عقد إيجار منذ 4 أكتوبر 2020، أو صك ملكية إن كنت تملك العقار."),
+                L("Monsha'at approval, if the premises are a business incubator.", "موافقة الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت) إذا كان المقر حاضنة أعمال."),
+                L("Issuing, renewing, amending, suspending and cancelling the licence all follow the municipal licensing system and its implementing regulations.", "ويخضع إصدار الرخصة وتجديدها وتعديلها وتعليقها وإلغاؤها لنظام إجراءات التراخيص البلدية ولائحته التنفيذية."),
+            ]),
+        ]},
+        {"id": "building", "h2": L("Floor, building and use rules", "قواعد الأدوار والمبنى والاستخدام"), "body": [
+            ("ul", [
+                L("An office on a commercial street must be on a ground floor, or a ground floor with a mezzanine. Offices can also be in multi-storey commercial buildings.", "يجب أن يكون المكتب الخارجي في دور أرضي، أو أرضي مع ميزانين، ويمكن أن تكون المكاتب أيضاً في المباني التجارية متعددة الأدوار."),
+                L("A mezzanine may cover up to a third of the floor below it, or half with an approved automatic fire suppression system and audible alarm.", "ويجوز أن تصل مساحة الميزانين إلى ثلث مساحة الدور، أو النصف مع نظام إطفاء آلي وإنذار صوتي معتمدين."),
+                L("Offices and incubators must not be used for living in.", "ولا يجوز استخدام المكاتب والحاضنات للسكن."),
+                L("Parking approved in the building permit must not be closed off.", "ولا يجوز إغلاق المواقف المعتمدة في رخصة البناء."),
+                L("An incubator must keep at least 50% of its area for shared and general services.", "ويجب أن تخصص الحاضنة 50% على الأقل من مساحتها للخدمات المشتركة والعامة."),
+            ]),
+        ]},
+        {"id": "signs", "h2": L("Signs and the QR code", "اللوحات ورمز الاستجابة السريعة"), "body": [
+            ("ul", [
+                L("Sign details must match the licence, and signs come down when the licence is cancelled or not renewed.", "يجب أن تطابق بيانات اللوحة بيانات الرخصة، وتُزال اللوحات عند إلغاء الرخصة أو عدم تجديدها."),
+                L("An office without street frontage can use the building's flat sign at the main entrance, plus a sign at the office door showing the trade name and the unified QR code.", "ويمكن للمكتب الذي لا يطل على شارع استخدام اللوحة المسطحة للمبنى عند المدخل الرئيسي، مع لوحة عند باب المكتب تعرض الاسم التجاري ورمز الاستجابة السريعة الموحد."),
+                L("Sign design follows the area's building code or urban design guidelines first, then the municipality's signage guide.", "ويتبع تصميم اللوحات كود البناء أو الموجهات التصميمية العمرانية للمنطقة أولاً، ثم دليل اللوحات لدى الأمانة."),
+            ]),
+        ]},
+        {"id": "addons", "h2": L("Running a second activity from the same office", "ممارسة نشاط إضافي من المكتب نفسه"), "body": [
+            ("ul", [
+                L("Additional activities need Ministry approval and the consent of the activity's supervising authority.", "تحتاج الأنشطة الإضافية إلى موافقة الوزارة وموافقة الجهة المشرفة على النشاط."),
+                L("Together they may use up to 50% of the licensed area.", "ويجوز أن تشغل مجتمعةً حتى 50% من المساحة المرخصة."),
+                L("Each needs at least 6 m², except self-service machines, and the main activity must keep its own minimum area.", "ويحتاج كل نشاط إضافي إلى 6 م² على الأقل، باستثناء أجهزة الخدمة الذاتية، مع الحفاظ على الحد الأدنى لمساحة النشاط الرئيسي."),
+            ]),
+        ]},
+        {"id": "virtual", "h2": L("Where a virtual office fits", "أين يقع المكتب الافتراضي"), "body": [
+            ("p", L("The Office Requirements don't define a virtual office. Balady looks at the premises on your Ejar contract: what type of office it is and how big. An address on its own, or a desk in a shared space, is not one of the licensable office types.",
+                    "لا تعرّف اشتراطات المكاتب المكتب الافتراضي، بل تنظر بلدي إلى المقر الوارد في عقد الإيجار: نوعه ومساحته. والعنوان وحده، أو مكتب في مساحة مشتركة، ليس من أنواع المكاتب القابلة للترخيص.")),
+            ("p", L("So before you sign any office, ours included, check its type and area against the table above. Desk Pink's Ejar Virtual Office reserves an office in Riyadh and registers the Ejar contract in your company's name. Ask us for its office type and area, and your licensing provider can match it to your activity before you pay.",
+                    "لذا قبل أن توقّع على أي مكتب، بما في ذلك مكاتبنا، طابق نوعه ومساحته مع الجدول أعلاه. ويحجز مكتب إيجار الافتراضي من ديسك بينك مكتباً في الرياض ويوثّق عقد الإيجار باسم شركتك؛ اسألنا عن نوع المكتب ومساحته ليتحقق مزوّد الترخيص لديك من ملاءمته لنشاطك قبل الدفع.")),
+        ]},
+        {"id": "fees", "h2": L("What the licence costs", "تكلفة الرخصة"), "body": [
+            ("p", L("Balady charges an annual fee per square metre of licensed area, set by the Municipal Services Fees Regulation, and shows the amount before you pay. Licensing agents' service charges are separate and are not set by the Ministry.",
+                    "تستوفي بلدي رسماً سنوياً على كل متر مربع من المساحة المرخصة وفق لائحة رسوم الخدمات البلدية، وتعرض المبلغ قبل الدفع. أما أتعاب مكاتب التعقيب فمنفصلة ولا تحددها الوزارة.")),
+        ]},
+        {"id": "steps", "h2": L("Step by step", "خطوة بخطوة"), "body": [
+            ("ol", [
+                L("Check on Balady or the Saudi Business Center whether your activity needs a municipal licence.", "تحقق عبر بلدي أو المركز السعودي للأعمال مما إذا كان نشاطك يحتاج رخصة بلدية."),
+                L("Pick premises whose type and area meet the table above.", "اختر مقراً يستوفي نوعه ومساحته الجدول أعلاه."),
+                L("Register the commercial lease on Ejar in your company's name.", "وثّق عقد الإيجار التجاري على إيجار باسم شركتك."),
+                L("Get Civil Defence approval and apply on Balady.", "احصل على موافقة الدفاع المدني وقدّم الطلب عبر بلدي."),
+                L("Finish within 90 days of registering the activity on your CR, or the activity is removed.", "أنجز ذلك خلال 90 يوماً من قيد النشاط في سجلك التجاري، وإلا شُطب النشاط."),
+            ]),
+        ]},
+    ],
+    "faq": [
+        (L("What is the minimum office size for a Balady licence?", "ما الحد الأدنى لمساحة المكتب لرخصة بلدي؟"),
+         L("It depends on the type: 18 m² for an office in a commercial building or on a commercial street, 7 m² for a closed office inside a business incubator, and 4 m² for an office run as an add-on or kiosk. An office in its own standalone building follows the area's building regulations.",
+           "يعتمد على النوع: 18 م² للمكتب في مبنى تجاري أو على شارع تجاري، و7 م² للمكتب المغلق داخل حاضنة أعمال، و4 م² للمكتب كنشاط إضافي أو كشك. أما المكتب في مبنى مستقل فيتبع نظام البناء في المنطقة.")),
+        (L("Can I license an office in a residential flat?", "هل يمكنني ترخيص مكتب في شقة سكنية؟"),
+         L("The area table places offices in commercial or mixed-use locations and commercial complexes, and offices may not be used for living in. A residential lease also won't pass Balady's Ejar check.",
+           "يحدد جدول المساحات مواقع المكاتب في المناطق التجارية أو متعددة الاستخدام والمجمعات التجارية، ولا يجوز استخدام المكاتب للسكن. كما أن عقد الإيجار السكني لا يجتاز تحقق بلدي من عقد إيجار.")),
+        (L("Does a coworking desk count as an office?", "هل يُحتسب مكتب في مساحة عمل مشتركة مكتباً؟"),
+         L("Not on its own. The requirements list closed offices inside a business incubator (7 m²), not shared desks. Monsha'at licenses incubators, accelerators and shared workspaces, so ask the operator whether it holds that licence and offers closed offices.",
+           "ليس بذاته. تذكر الاشتراطات المكاتب المغلقة داخل حاضنات الأعمال (7 م²) وليس المكاتب المشتركة. وتُرخّص منشآت حاضنات الأعمال والمسرّعات ومساحات العمل المشتركة، فاسأل المشغّل إن كان يحمل هذا الترخيص ويوفر مكاتب مغلقة.")),
+        (L("Do I need a separate licence for each office?", "هل أحتاج رخصة مستقلة لكل مكتب؟"),
+         L("Yes. Each independent office needs its own commercial licence, including closed offices inside an incubator.",
+           "نعم. يحتاج كل مكتب مستقل إلى رخصة تجارية خاصة به، بما في ذلك المكاتب المغلقة داخل الحاضنات.")),
+        (L("Can my office be on an upper floor?", "هل يمكن أن يكون مكتبي في دور علوي؟"),
+         L("An office on a commercial street must be on a ground floor or a ground floor with a mezzanine. Offices can also be in multi-storey commercial buildings.",
+           "يجب أن يكون المكتب الخارجي في دور أرضي أو أرضي مع ميزانين، ويمكن أن تكون المكاتب أيضاً في المباني التجارية متعددة الأدوار.")),
+        (L("How long do I have to get the licence?", "كم لدي من الوقت للحصول على الرخصة؟"),
+         L("If the activity needs a licence, 90 days from registering it on your CR. Otherwise the registrar removes the activity.",
+           "إذا كان النشاط يحتاج ترخيصاً، فلديك 90 يوماً من قيده في سجلك التجاري، وإلا شطب المسجل النشاط.")),
+    ],
+    "sources": ["office_rules", "balady", "monshaat_ep", "aleqt_balady", "fees_reg", "gazette_90"],
+    "related": ["guides/balady-licence/", "guides/90-day-activity-licence-rule/", "ejar-requirement/"],
+}
+
+GUIDES = [EJAR, NINETY, NATIONAL, CONFIRM, BALADY, OFFICE, MISA, VS]

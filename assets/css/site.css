@@ -783,3 +783,13 @@ html[dir=rtl] .qlist a .arr{transform:scaleX(-1)}
 .qhub-sec+.qhub-sec{margin-top:clamp(28px,4vw,48px)}
 .qhub-sec>p{color:var(--muted);margin-top:-6px}
 .prose ul.qlist{padding:0;margin-left:0;margin-right:0}.prose ul.qlist li{padding:0}.prose ul.qlist li::before,.prose ul.qlist li::marker{content:none;display:none}
+/* Balady office checker */
+.officecheck select{width:100%;max-width:420px;height:48px;border-radius:14px;border:0;background:#fff;color:var(--ink);padding:0 14px;font-size:16px}
+.oc-row{display:flex;gap:14px;flex-wrap:wrap}
+.oc-row>div{flex:1 1 160px;max-width:220px}
+.oc-row [hidden]{display:none}
+.oc-out{margin-top:18px;background:rgba(255,255,255,.08);border-radius:16px;padding:16px 18px;border-left:4px solid rgba(255,255,255,.25)}
+html[dir=rtl] .oc-out{border-left:0;border-right:4px solid rgba(255,255,255,.25)}
+.oc-out b{display:block;font-family:var(--display);font-size:19px;font-weight:500;line-height:1.35}
+.oc-out p{margin:8px 0 0;font-size:14.5px;color:rgba(255,255,255,.75)}
+.oc-out.ok{border-color:#7FD3A5}.oc-out.bad{border-color:#F29BBD}

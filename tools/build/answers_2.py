@@ -114,9 +114,11 @@ ANSWERS_2 = [
  "facts": [(L("Key condition", "الشرط الأساسي"), L("A commercial Ejar contract in your company's name", "عقد إيجار تجاري باسم شركتك")),
            (L("Desk Pink provides", "توفر ديسك بينك"), L("The contract and premises documents", "العقد ومستندات المقر")),
            (L("Your licensing provider files", "يقدّم مزوّد الترخيص"), L("Balady and the national address", "بلدي والعنوان الوطني"))],
- "body": [("p", L("Keep the contract current. The yearly CR confirmation and licence renewals go more smoothly when the address on file is backed by a valid Ejar lease.",
+ "body": [("p", L("For the Balady licence, the office on the contract must also meet the Office Requirements for its type and area, for example 18 m² in a commercial building or 7 m² for a closed office inside a business incubator. Check this before you sign.",
+                  "ولرخصة بلدي، يجب أن يستوفي المكتب الوارد في العقد كذلك اشتراطات المكاتب لنوعه ومساحته، مثل 18 م² في مبنى تجاري أو 7 م² للمكتب المغلق داخل حاضنة أعمال، فتحقق من ذلك قبل التوقيع.")),
+          ("p", L("Keep the contract current. The yearly CR confirmation and licence renewals go more smoothly when the address on file is backed by a valid Ejar lease.",
                   "حافظ على سريان العقد، فالتأكيد السنوي للسجل وتجديد الرخص يسيران بسلاسة أكبر حين يستند العنوان المسجّل إلى عقد إيجار ساري."))],
- "rel": ["what-is-an-ejar-virtual-office", "how-to-get-a-national-address-for-a-company", "who-files-the-balady-licence", "does-a-saudi-cr-expire"],
+ "rel": ["minimum-office-size-for-balady", "what-is-an-ejar-virtual-office", "how-to-get-a-national-address-for-a-company", "who-files-the-balady-licence"],
  "src": ["ejar", "spl", "balady"]},
 
 {"slug": "deliveries-and-signage-at-a-virtual-office", "c": "vo",

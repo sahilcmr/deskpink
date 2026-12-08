@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/
 Updated 2026-12-07
 
-40 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
+41 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
 
 ## The 90-day rule
 
@@ -58,6 +58,9 @@ No. If your company owns the property, a title deed is used instead of a lease f
 
 **[What is a Balady licence?](https://www.deskpink.com/answers/what-is-a-balady-licence/)**
 Balady is the Ministry of Municipalities and Housing platform that issues and renews municipal licences for business premises. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number. To renew, you need a current Ejar lease and a valid CR. For office-type CR activities, the Balady licence is usually the licence that must be in place within 90 days.
+
+**[What is the minimum office size for a Balady licence?](https://www.deskpink.com/answers/minimum-office-size-for-balady/)**
+It depends on the office type. Under the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024), an office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. A closed office inside a business incubator needs 7 m², and an office run as an add-on activity or kiosk 4 m². Rented premises also need an Ejar contract.
 
 **[How does a company get a national address in Saudi Arabia?](https://www.deskpink.com/answers/how-to-get-a-national-address-for-a-company/)**
 A company's national address is its official location in Saudi Post's (SPL) address system: building number, street, district, postal code and additional number. It must sit on premises the company can prove it uses, which means a commercial lease registered on Ejar or a title deed. The address appears on the CR, and any change must be updated on the CR within 15 days.

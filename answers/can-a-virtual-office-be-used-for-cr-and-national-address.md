@@ -11,6 +11,8 @@ Updated 2026-12-07
 - Desk Pink provides: The contract and premises documents
 - Your licensing provider files: Balady and the national address
 
+For the Balady licence, the office on the contract must also meet the Office Requirements for its type and area, for example 18 m² in a commercial building or 7 m² for a closed office inside a business incubator. Check this before you sign.
+
 Keep the contract current. The yearly CR confirmation and licence renewals go more smoothly when the address on file is backed by a valid Ejar lease.
 
 ## Desk Pink price
@@ -19,10 +21,10 @@ Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,6
 
 ## Related questions
 
+- [What is the minimum office size for a Balady licence?](https://www.deskpink.com/answers/minimum-office-size-for-balady/)
 - [What is an Ejar virtual office?](https://www.deskpink.com/answers/what-is-an-ejar-virtual-office/)
 - [How does a company get a national address in Saudi Arabia?](https://www.deskpink.com/answers/how-to-get-a-national-address-for-a-company/)
 - [Does Desk Pink file the Balady licence?](https://www.deskpink.com/answers/who-files-the-balady-licence/)
-- [Does a Saudi CR still expire?](https://www.deskpink.com/answers/does-a-saudi-cr-expire/)
 
 ## Sources
 

@@ -45,14 +45,23 @@ UI = {
     "License every CR activity within 90 days, or it is removed. Balady needs an Ejar contract.": "رخّص كل نشاط في السجل خلال 90 يوماً وإلا شُطب، وبلدي تتطلب عقد إيجار.",
     "What the 90-day rule means and the fastest way to meet it.": "ماذا تعني قاعدة الـ90 يوماً وأسرع طريقة لاستيفائها.",
     "Read the 90-day rule": "اقرأ قاعدة الـ90 يوماً",
+    "Check your office against Balady's minimums": "طابق مكتبك مع الحد الأدنى لاشتراطات بلدي", "Office type": "نوع المكتب",
+    "Choose the type of office": "اختر نوع المكتب", "Office on a commercial street": "مكتب على شارع تجاري",
+    "Office partitioned in an office or commercial building": "مكتب مجزأ في مبنى مكتبي أو تجاري", "Closed office in a business incubator": "مكتب مغلق داخل حاضنة أعمال",
+    "Office as an add-on activity or kiosk": "مكتب كنشاط إضافي أو كشك", "Office in its own standalone building": "مكتب في مبنى مستقل",
+    "Shared desk or address only": "مكتب مشترك أو عنوان فقط", "Area in m²": "المساحة بالمتر المربع", "Shorter side in m": "الضلع الأقصر بالمتر",
+    "e.g. 20": "مثال: 20", "e.g. 4": "مثال: 4", "Choose a type and enter the area": "اختر نوع المكتب وأدخل المساحة",
     "Answers": "إجابات", "In more detail": "بالتفصيل", "Related questions": "أسئلة ذات صلة", "Quick answers": "إجابات سريعة",
     "All answers": "كل الإجابات", "Get your Ejar address with Desk Pink": "احصل على عنوانك الموثق على إيجار مع ديسك بينك",
     "Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. You get an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.":
         "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. تحصل على عقد إيجار باسم شركتك ومستندات المقر لبلدي والعنوان الوطني، ونرد خلال 24 ساعة عبر واتساب.",
-    "Questions people ask": "أسئلة يطرحها الناس", "See all 40 answers": "اطّلع على الإجابات الأربعين",
+    "Questions people ask": "أسئلة يطرحها الناس", "See all answers": "اطّلع على كل الإجابات",
 }
 PAIRS.update(UI)
 SRC_AR = {
+    "office_rules": "وزارة البلديات والإسكان: اشتراطات المكاتب، 1446هـ / 2024م (ملف PDF)",
+    "monshaat_ep": "منشآت: تراخيص حاضنات ومسرعات الأعمال ومساحات العمل المشتركة",
+    "fees_reg": "وزارة البلديات والإسكان: لائحة رسوم الخدمات البلدية (ملف PDF)",
     "ejar": "إيجار، منصة عقود الإيجار السعودية", "ejar_faq": "إيجار: الأسئلة الشائعة (قرار مجلس الوزراء 405)",
     "rega": "الهيئة العامة للعقار", "balady": "بلدي، منصة الخدمات البلدية", "sbc": "المركز السعودي للأعمال",
     "mc_law": "وزارة التجارة: نفاذ نظام السجل التجاري اعتباراً من 3 أبريل 2025", "mc_unsuspend": "وزارة التجارة: رفع تعليق السجل التجاري لشركة",
@@ -132,6 +141,12 @@ NINETY_TOOL = '''<div class="ninety" data-ninety><h3>Check your 90-day deadline<
 <div class="ninety-out"><div><span>Licence needed by</span><b data-n-due>Add a date</b></div><div><span>Days left</span><b data-n-left>Add a date</b></div></div>
 <p class="ninety-warn" data-n-warn hidden></p></div>'''
 
+OFFICE_TOOL = '''<div class="ninety officecheck" data-officecheck><h3>Check your office against Balady's minimums</h3>
+<label for="oc-type">Office type</label>
+<select id="oc-type"><option value="">Choose the type of office</option><option value="external">Office on a commercial street</option><option value="partitioned">Office partitioned in an office or commercial building</option><option value="incubator">Closed office in a business incubator</option><option value="addon">Office as an add-on activity or kiosk</option><option value="standalone">Office in its own standalone building</option><option value="shared">Shared desk or address only</option></select>
+<div class="oc-row"><div><label for="oc-area">Area in m²</label><input type="number" id="oc-area" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 20"></div><div data-oc-side-wrap hidden><label for="oc-side">Shorter side in m</label><input type="number" id="oc-side" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4"></div></div>
+<div class="oc-out" data-oc-out aria-live="polite"><b data-oc-verdict>Choose a type and enter the area</b><p data-oc-note></p></div></div>'''
+
 def aside(base):
     return f'''<aside class="doc-side">{lead_form("start", "stack", "CR or MISA number", "e.g. 7012345678")}
 <div class="side-price"><div><b>SAR 3,375</b>a month, paid yearly</div><a href="{H(base)}#prices">See prices</a></div></aside>'''
@@ -208,11 +223,11 @@ def build_guide(g):
     path, base = g["path"], base_of(g["path"])
     crumbs = [("Home", "")] + ([("Guides", "guides/")] if path.startswith("guides/") else []) + [(P(g["crumb"]), None)]
     secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{P(s["h2"])}</h2>{body_items(s["body"])}</section>' for s in g["sections"])
-    tool = NINETY_TOOL if g.get("tool") else ""
+    tool = OFFICE_TOOL if g.get("tool") == "office" else NINETY_TOOL if g.get("tool") else ""
     quick = ""
     if g["slug"] in GUIDE_ANSWERS:
         quick = (f'<section class="sec" id="quick"><h2>Quick answers</h2>{qlist_html(base, GUIDE_ANSWERS[g["slug"]])}'
-                 f'<div class="cta-row"><a class="btn ghost" href="{H(base, "answers/")}">See all 40 answers</a></div></section>')
+                 f'<div class="cta-row"><a class="btn ghost" href="{H(base, "answers/")}">See all answers</a></div></section>')
     content = hero_html(base, crumbs, P(g["eyebrow"]), P(g["h1a"]), P(g["h1b"]), P(g["short"])) + f'''
 <section class="doc"><div class="wrap doc-grid">
 <article class="prose">{facts_html(g["facts"])}{tool}{toc_html(g["sections"])}{secs}

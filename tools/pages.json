@@ -5,6 +5,7 @@
   "guides/national-address/",
   "guides/cr-annual-confirmation/",
   "guides/balady-licence/",
+  "guides/balady-office-requirements/",
   "guides/misa-licence-address/",
   "guides/virtual-office-vs-office-lease/",
   "glossary/",
@@ -40,6 +41,7 @@
   "answers/who-files-the-balady-licence/",
   "answers/how-fast-can-i-get-an-ejar-address/",
   "answers/what-is-a-balady-licence/",
+  "answers/minimum-office-size-for-balady/",
   "answers/how-to-get-a-national-address-for-a-company/",
   "answers/is-a-national-address-mandatory/",
   "answers/does-a-saudi-cr-expire/",
@@ -89,6 +91,14 @@
    "path": "guides/balady-licence/",
    "title": "Balady Municipal Licence and Ejar: What You Need in 2026 | Desk Pink",
    "desc": "Why Balady needs an Ejar-registered commercial lease to issue or renew a municipal licence, what to prepare, and the mistakes that get applications rejected.",
+   "ar": true,
+   "kind": "guide",
+   "prio": "0.8"
+  },
+  {
+   "path": "guides/balady-office-requirements/",
+   "title": "Balady Office Requirements 2026: Minimum Area by Office Type | Desk Pink",
+   "desc": "The official minimum office areas for a Balady licence (18 m², 7 m², 4 m²), the partition, floor, sign and add-on rules, and a free checker. Taken from the Ministry's Office Requirements, 1446/2024.",
    "ar": true,
    "kind": "guide",
    "prio": "0.8"
@@ -192,7 +202,7 @@
   {
    "path": "answers/",
    "title": "Ejar, CR and Balady Questions Answered (2026) | Desk Pink",
-   "desc": "Direct, dated answers to 40 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
+   "desc": "Direct, dated answers to 41 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
    "ar": true,
    "kind": "answers",
    "prio": "0.9"
@@ -425,6 +435,14 @@
    "path": "answers/what-is-a-balady-licence/",
    "title": "What is a Balady licence? | Desk Pink",
    "desc": "Balady is the Ministry of Municipalities and Housing platform that issues and renews municipal licences for business premises. Since 4 October 2020…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/minimum-office-size-for-balady/",
+   "title": "What is the minimum office size for a Balady licence? | Desk Pink",
+   "desc": "It depends on the office type. Under the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024), an office in a commercial building…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
