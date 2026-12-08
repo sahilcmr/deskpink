@@ -5,7 +5,7 @@ window.DESK_PINK = {
   whatsapp: "971502964567",
 
   // Email used by the "Email instead" button.
-  email: "riyadh@deskpink.com",
+  email: "ksa@deskpink.com",
 
   // Optional. Paste a form service URL (for example from formspree.io) to also save
   // a copy of every enquiry. Leave empty to use WhatsApp only.

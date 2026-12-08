@@ -359,7 +359,7 @@ PRIVACY = {
                     "نسأل الزوار في أوروبا أولاً، ويمكن لأي شخص مسح ملفات تعريف الارتباط من متصفحه لإعادة الاختيار.")),
         ]},
         {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
-            ("p", L("Questions about your data: riyadh@deskpink.com", "للاستفسار عن بياناتك: riyadh@deskpink.com")),
+            ("p", L("Questions about your data: ksa@deskpink.com", "للاستفسار عن بياناتك: ksa@deskpink.com")),
         ]},
     ],
 }

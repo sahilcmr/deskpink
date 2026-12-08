@@ -13,7 +13,7 @@ GR = "#38363D"
 SITE = "https://www.deskpink.com/"
 WA = "971502964567"
 PHONE = "+971 50 296 4567"
-EMAIL = "riyadh@deskpink.com"
+EMAIL = "ksa@deskpink.com"
 NAME = "Anastasia Minakova"
 
 def ic(n, s=22, c=GR, accent=PINK): return icon(n, s, c, 1.4, accent=accent)

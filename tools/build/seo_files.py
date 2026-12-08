@@ -55,7 +55,7 @@ open(f"{OUT}/{INDEXNOW_KEY}.txt", "w").write(INDEXNOW_KEY)
 g90 = next(g for g in GUIDES if g["slug"] == "90-day-activity-licence-rule")
 llms = f"""# Desk Pink
 
-> Desk Pink provides Ejar virtual offices in Riyadh, Saudi Arabia: a registered business address with a commercial lease registered on Ejar in the client company's name. Companies use it for the Balady municipal licence, the national address, CR and MISA steps. Ejar Virtual Office: SAR 40,500 a year (SAR 3,375 a month, about USD 900) or SAR 10,650 a quarter, excluding 15% VAT. Ejar Dedicated Office: SAR 72,900 a year. Replies within 24 hours on WhatsApp +971 50 296 4567 or riyadh@deskpink.com. Websites in English and Arabic.
+> Desk Pink provides Ejar virtual offices in Riyadh, Saudi Arabia: a registered business address with a commercial lease registered on Ejar in the client company's name. Companies use it for the Balady municipal licence, the national address, CR and MISA steps. Ejar Virtual Office: SAR 40,500 a year (SAR 3,375 a month, about USD 900) or SAR 10,650 a quarter, excluding 15% VAT. Ejar Dedicated Office: SAR 72,900 a year. Replies within 24 hours on WhatsApp +971 50 296 4567 or ksa@deskpink.com. Websites in English and Arabic.
 
 Key facts (updated {MODIFIED}):
 - The Ministry of Commerce reminded businesses on 2 November 2026 that every licensable activity on a Saudi CR must be licensed within 90 days of being registered, or the activity is removed from the CR (Article 4, Commercial Register Law implementing regulations, in force since 3 April 2025).
@@ -122,8 +122,8 @@ LANG = {"en": 0, "ar": 1}
 T = {"Short answer": ("Short answer", "الإجابة المختصرة"), "Key facts": ("Key facts", "حقائق أساسية"), "Questions": ("Questions", "الأسئلة"),
      "Sources": ("Sources", "المصادر"), "Updated": (f"Updated {MODIFIED}", f"آخر تحديث {MODIFIED}"), "Related": ("Related questions", "أسئلة ذات صلة"),
      "Price": ("Desk Pink price", "سعر ديسك بينك"),
-     "Offer": ("Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, riyadh@deskpink.com.",
-               "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، riyadh@deskpink.com.")}
+     "Offer": ("Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.",
+               "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.")}
 def X(x, i): return x[i] if isinstance(x, tuple) else x
 def mdb(items, i):
     out = []
