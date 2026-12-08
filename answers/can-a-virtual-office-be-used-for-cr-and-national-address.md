@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/can-a-virtual-office-be-used-for-cr-and-national-address/
 Updated 2026-12-07
 
-**Short answer:** Yes, when the virtual office comes with a commercial lease registered on Ejar in your company's name. Desk Pink provides that contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR. A virtual office without an Ejar contract will not meet the requirement.
+**Short answer:** Only if it comes with a commercial lease registered on Ejar in your company's name, and for the Balady licence the office must also meet Balady's minimum office requirements. An address on paper is not enough. Desk Pink's Balady-Ready Office is a real office that meets them, and we provide the Ejar contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR.
 
 ## Key facts
 
@@ -17,7 +17,7 @@ Keep the contract current. The yearly CR confirmation and licence renewals go mo
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 

@@ -15,14 +15,14 @@ Each activity has its own date. If you added activities at different times, chec
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 
 - [What is the 90-day rule for CR activities in Saudi Arabia?](https://www.deskpink.com/answers/what-is-the-90-day-rule/)
 - [Can the 90-day licensing deadline be extended?](https://www.deskpink.com/answers/can-the-90-day-deadline-be-extended/)
 - [How quickly can I get an Ejar address with Desk Pink?](https://www.deskpink.com/answers/how-fast-can-i-get-an-ejar-address/)
-- [What documents do I need for an Ejar virtual office?](https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/)
+- [What documents do I need for a Balady-ready office?](https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/)
 
 ## Sources
 

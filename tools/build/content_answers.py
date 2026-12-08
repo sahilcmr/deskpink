@@ -14,7 +14,7 @@ CLUSTERS = [  # key, label, one-line intro
     ("ejar", L("Ejar contracts", "عقود إيجار"), L("What Ejar is, who needs it and how to get one.", "ما منصة إيجار ومن يحتاجها وكيف تحصل على عقد.")),
     ("cr", L("CR, national address and Balady", "السجل التجاري والعنوان الوطني وبلدي"), L("Keeping your company's registrations in good standing.", "الحفاظ على سلامة تسجيلات شركتك.")),
     ("cost", L("Prices and costs", "الأسعار والتكاليف"), L("What an Ejar address costs, in riyals, dollars and dirhams.", "تكلفة العنوان الموثق على إيجار بالريال والدولار والدرهم.")),
-    ("vo", L("How an Ejar virtual office works", "كيف يعمل المكتب الافتراضي بعقد إيجار"), L("What you get, what you don't, and how fast.", "ما تحصل عليه وما لا يشمله ومدة الإنجاز.")),
+    ("vo", L("How a Balady-ready office works", "كيف يعمل المكتب الجاهز لبلدي"), L("What you get, what you don't, and how fast.", "ما تحصل عليه وما لا يشمله ومدة الإنجاز.")),
     ("abroad", L("Foreign owners and founders abroad", "الملاك الأجانب ورواد الأعمال في الخارج"), L("MISA, GCC owners, apostilles and working remotely.", "ميسا وملاك الخليج والأبوستيل والعمل عن بُعد.")),
 ]
 CLUSTER = {k: (lab, intro) for k, lab, intro in CLUSTERS}

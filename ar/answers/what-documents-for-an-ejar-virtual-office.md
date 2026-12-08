@@ -1,4 +1,4 @@
-# ما المستندات المطلوبة للمكتب الافتراضي بعقد إيجار؟
+# ما المستندات المطلوبة للمكتب الجاهز لبلدي؟
 
 https://www.deskpink.com/ar/answers/what-documents-for-an-ejar-virtual-office/
 آخر تحديث 2026-12-07
@@ -19,14 +19,14 @@ https://www.deskpink.com/ar/answers/what-documents-for-an-ejar-virtual-office/
 
 ## سعر ديسك بينك
 
-مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
+المكتب الجاهز لبلدي في الرياض، مكتب حقيقي يستوفي الحد الأدنى لاشتراطات مكاتب بلدي مع عقد إيجار باسم شركتك: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
 
 ## أسئلة ذات صلة
 
 - [ما سرعة الحصول على عنوان موثق على إيجار مع ديسك بينك؟](https://www.deskpink.com/ar/answers/how-fast-can-i-get-an-ejar-address/)
 - [من يوافق على عقد الإيجار، وهل يتم ذلك إلكترونياً؟](https://www.deskpink.com/ar/answers/who-approves-the-ejar-contract/)
 - [هل تحتاج مستندات المملكة المتحدة أو الولايات المتحدة أو الهند أو باكستان إلى أبوستيل للسعودية؟](https://www.deskpink.com/ar/answers/apostille-for-saudi-arabia/)
-- [كم تكلفة المكتب الافتراضي بعقد إيجار في الرياض؟](https://www.deskpink.com/ar/answers/how-much-does-an-ejar-virtual-office-cost/)
+- [كم تكلفة المكتب الجاهز لبلدي في الرياض؟](https://www.deskpink.com/ar/answers/how-much-does-an-ejar-virtual-office-cost/)
 
 ## المصادر
 

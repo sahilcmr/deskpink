@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/update-cr-after-an-address-change/
 Updated 2026-12-07
 
-**Short answer:** Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match. If you are moving to an Ejar virtual office, the new contract gives your licensing provider the documents to do this.
+**Short answer:** Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match. If you are moving to a Balady-ready office, the new contract gives your licensing provider the documents to do this.
 
 ## Key facts
 
@@ -13,13 +13,13 @@ Updated 2026-12-07
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 
 - [How does a company get a national address in Saudi Arabia?](https://www.deskpink.com/answers/how-to-get-a-national-address-for-a-company/)
 - [Is a national address mandatory for companies in Saudi Arabia?](https://www.deskpink.com/answers/is-a-national-address-mandatory/)
-- [Can I cancel an Ejar virtual office contract early?](https://www.deskpink.com/answers/can-i-cancel-an-ejar-virtual-office/)
+- [Can I cancel a Balady-ready office contract early?](https://www.deskpink.com/answers/can-i-cancel-an-ejar-virtual-office/)
 
 ## Sources
 

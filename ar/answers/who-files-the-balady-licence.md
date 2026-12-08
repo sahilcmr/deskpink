@@ -14,11 +14,11 @@ https://www.deskpink.com/ar/answers/who-files-the-balady-licence/
 
 ## سعر ديسك بينك
 
-مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
+المكتب الجاهز لبلدي في الرياض، مكتب حقيقي يستوفي الحد الأدنى لاشتراطات مكاتب بلدي مع عقد إيجار باسم شركتك: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
 
 ## أسئلة ذات صلة
 
-- [ما الذي لا يشمله المكتب الافتراضي بعقد إيجار؟](https://www.deskpink.com/ar/answers/what-is-not-included/)
+- [ما الذي لا يشمله المكتب الجاهز لبلدي؟](https://www.deskpink.com/ar/answers/what-is-not-included/)
 - [ما رخصة بلدي؟](https://www.deskpink.com/ar/answers/what-is-a-balady-licence/)
 - [هل أحتاج عقد إيجار لرخصة بلدي؟](https://www.deskpink.com/ar/answers/do-i-need-ejar-for-balady/)
 

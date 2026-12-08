@@ -5,7 +5,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 
 | Page | File | What it is |
 |---|---|---|
-| Saudi Arabia | `index.html` | The main site: Ejar virtual office in Riyadh, prices, CR law, setup, terms, questions |
+| Saudi Arabia | `index.html` | The main site: Balady-ready office in Riyadh (Ejar contract, meets Balady minimums), prices, CR law, setup, terms, questions |
 | UAE | `uae/index.html` | Lighter enquiry page. No prices or legal claims yet |
 | Global | `global/index.html` | Region chooser that sends people to Saudi Arabia first |
 | Business solutions | `solutions/index.html` | Bespoke branding and marketing, with a three-step project brief (services, project, contact) |
@@ -61,7 +61,7 @@ Hello Desk Pink, I'd like to start.
 Region: Saudi Arabia
 CR or MISA number: 7012345678
 Activity: Computer programming and IT consultancy (ISIC 62)
-Package: Ejar Virtual Office · paid yearly
+Package: Balady-Ready Office · paid yearly
 Documents ready: 3 of 5
 ```
 
@@ -151,7 +151,8 @@ Rules:
 - Supporting copy stays short: about 12 to 15 words. No em dashes.
 - Every new call to action leads to the form with id "start".
 - Keep the four pages in step: if you change the header, footer or form, change all of them.
-- Don't invent prices, legal facts or promises. Saudi prices: Ejar Virtual Office SAR 40,500 a year or SAR 10,650 a quarter; Ejar Dedicated Office SAR 72,900 a year or SAR 19,200 a quarter; all excluding 15% VAT.
+- Naming: the plans are the **Balady-Ready Office** (مكتب جاهز لبلدي) and the **Dedicated Office** (مكتب مخصّص). Don't call the service a virtual office. Use "virtual office" only as a contrast ("a real office, not a virtual one") or in question pages people search for. URLs and the `#virtual-office` anchor stay as they are.
+- Don't invent prices, legal facts or promises. Saudi prices: Balady-Ready Office SAR 40,500 a year or SAR 10,650 a quarter; Dedicated Office SAR 72,900 a year or SAR 19,200 a quarter; all excluding 15% VAT.
 - Test at 1440px and 390px wide before finishing.
 Change: [describe what you want]
 ```

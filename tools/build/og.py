@@ -56,7 +56,7 @@ def html(lang, eyebrow, a, b, pill, flag=None):
 <div class="url">deskpink.com</div><div class="pill">{pill}</div>
 </body></html>"""
 
-PILL = {"en": "Ejar virtual office · Riyadh", "ar": "مكتب افتراضي بعقد إيجار · الرياض"}
+PILL = {"en": "Balady-ready office · Riyadh", "ar": "مكتب جاهز لبلدي · الرياض"}
 jobs = []
 for r in REG:
     if r["kind"] in ("guide", "glossary"):

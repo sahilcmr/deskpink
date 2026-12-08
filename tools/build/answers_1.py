@@ -23,8 +23,7 @@ ANSWERS_1 = [
 
 {"slug": "what-happens-after-90-days", "c": "ninety",
  "q": L("What happens if I don't license a CR activity within 90 days?", "ماذا يحدث إذا لم أرخّص نشاط السجل التجاري خلال 90 يوماً؟"),
- "a": L("The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you register it again and license it. To avoid this, get the licence before day 90. For office activities that means the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. Desk Pink's Ejar Virtual Office gives your company that lease from SAR 3,375 a month, paid yearly.",
-        "يشطب المسجل ذلك النشاط من سجلك التجاري. يبقى السجل نفسه قائماً بأنشطته الأخرى، لكنك تفقد النشاط غير المرخص حتى تعيد قيده وترخيصه. ولتفادي ذلك احصل على الترخيص قبل اليوم التسعين. وللأنشطة المكتبية يعني ذلك الرخصة البلدية من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار. ويمنح مكتب إيجار الافتراضي من ديسك بينك شركتك هذا العقد بدءاً من 3,375 ر.س شهرياً تُدفع سنوياً."),
+ "a": L("The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you register it again and license it. To avoid this, get the licence before day 90. For office activities that means the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. Desk Pink's Balady-Ready Office gives your company that lease, for an office that meets Balady's minimum requirements, from SAR 3,375 a month, paid yearly.", "يشطب المسجل ذلك النشاط من سجلك التجاري. يبقى السجل نفسه قائماً بأنشطته الأخرى، لكنك تفقد النشاط غير المرخص حتى تعيد قيده وترخيصه. ولتفادي ذلك احصل على الترخيص قبل اليوم التسعين. وللأنشطة المكتبية يعني ذلك الرخصة البلدية من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار. ويمنح المكتب الجاهز لبلدي من ديسك بينك شركتك هذا العقد لمكتب يستوفي الحد الأدنى لاشتراطات بلدي، بدءاً من 3,375 ر.س شهرياً تُدفع سنوياً."),
  "facts": [(L("What is removed", "ما يُشطب"), L("The unlicensed activity only", "النشاط غير المرخص فقط")),
            (L("What stays", "ما يبقى"), L("The CR and its other activities", "السجل التجاري وأنشطته الأخرى")),
            (L("To get it back", "لاستعادته"), L("Register the activity again, then license it within 90 days", "أعد قيد النشاط ثم رخّصه خلال 90 يوماً")),
@@ -113,8 +112,7 @@ ANSWERS_1 = [
 
 {"slug": "do-i-need-ejar-for-balady", "c": "ejar",
  "q": L("Do I need an Ejar contract for a Balady licence?", "هل أحتاج عقد إيجار لرخصة بلدي؟"),
- "a": L("Yes. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number for the premises. Without a commercial lease registered on Ejar, or a title deed, Balady will not issue or renew the municipal licence. Desk Pink's Ejar Virtual Office provides the Ejar contract in your company's name from SAR 3,375 a month, paid yearly.",
-        "نعم. منذ 4 أكتوبر 2020 تتطلب إجراءات الرخص التجارية في بلدي رقم عقد إيجار إلكتروني للمقر. ودون عقد إيجار تجاري موثق على إيجار أو صك ملكية، لا تصدر بلدي الرخصة البلدية ولا تجددها. ويوفر مكتب إيجار الافتراضي من ديسك بينك عقد الإيجار باسم شركتك بدءاً من 3,375 ر.س شهرياً تُدفع سنوياً."),
+ "a": L("Yes. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number for the premises. Without a commercial lease registered on Ejar, or a title deed, Balady will not issue or renew the municipal licence. Desk Pink's Balady-Ready Office provides a real office that meets Balady's minimum requirements and the Ejar contract in your company's name, from SAR 3,375 a month, paid yearly.", "نعم. منذ 4 أكتوبر 2020 تتطلب إجراءات الرخص التجارية في بلدي رقم عقد إيجار إلكتروني للمقر. ودون عقد إيجار تجاري موثق على إيجار أو صك ملكية، لا تصدر بلدي الرخصة البلدية ولا تجددها. ويوفر المكتب الجاهز لبلدي من ديسك بينك مكتباً حقيقياً يستوفي الحد الأدنى لاشتراطات بلدي، مع عقد الإيجار باسم شركتك، بدءاً من 3,375 ر.س شهرياً تُدفع سنوياً."),
  "facts": [(L("Required since", "مطلوب منذ"), L("4 October 2020", "4 أكتوبر 2020")),
            (L("What Balady asks for", "ما تطلبه بلدي"), L("An Ejar electronic contract number", "رقم عقد إيجار إلكتروني")),
            (L("Alternative", "البديل"), L("A title deed, if you own the premises", "صك الملكية إذا كنت تملك المقر"))],
@@ -137,8 +135,7 @@ ANSWERS_1 = [
 
 {"slug": "can-i-use-a-residential-lease", "c": "ejar",
  "q": L("Can I use a residential Ejar contract for my company?", "هل يمكنني استخدام عقد إيجار سكني لشركتي؟"),
- "a": L("No. A company's business address must be backed by a commercial lease registered on Ejar, or a title deed. A residential lease, an unregistered paper contract or an address borrowed from someone else will not pass the Balady or national address checks. If you don't need a working office, an Ejar virtual office is the simplest way to get a commercial contract in your company's name.",
-        "لا. يجب أن يستند عنوان عمل الشركة إلى عقد إيجار تجاري موثق على إيجار أو إلى صك ملكية. ولا يجتاز العقد السكني أو العقد الورقي غير الموثق أو العنوان المستعار متطلبات بلدي أو العنوان الوطني. وإذا لم تكن بحاجة إلى مكتب للعمل اليومي، فالمكتب الافتراضي بعقد إيجار هو أبسط طريقة للحصول على عقد تجاري باسم شركتك."),
+ "a": L("No. A company's business address must be backed by a commercial lease registered on Ejar, or a title deed. A residential lease, an unregistered paper contract or an address borrowed from someone else will not pass the Balady or national address checks. If you don't need to work there every day, a Balady-ready office is the simplest way to get a commercial contract in your company's name.", "لا. يجب أن يستند عنوان عمل الشركة إلى عقد إيجار تجاري موثق على إيجار أو إلى صك ملكية. ولا يجتاز العقد السكني أو العقد الورقي غير الموثق أو العنوان المستعار متطلبات بلدي أو العنوان الوطني. وإذا لم تكن بحاجة إلى مكتب للعمل اليومي، فالمكتب الجاهز لبلدي هو أبسط طريقة للحصول على عقد تجاري باسم شركتك."),
  "facts": [(L("Accepted", "مقبول"), L("Commercial lease on Ejar, or a title deed", "عقد إيجار تجاري موثق أو صك ملكية")),
            (L("Not accepted", "غير مقبول"), L("Residential lease, paper contract, borrowed address", "عقد سكني أو عقد ورقي أو عنوان مستعار"))],
  "body": [("p", L("The contract must also be in the company's name. A lease in a shareholder's personal name does not prove the company's address.",
@@ -148,14 +145,12 @@ ANSWERS_1 = [
 
 {"slug": "can-a-virtual-office-give-an-ejar-contract", "c": "ejar",
  "q": L("Can a virtual office give me an Ejar contract?", "هل يمكن أن يوفر لي المكتب الافتراضي عقد إيجار؟"),
- "a": L("Yes, if it comes with a commercial lease registered on Ejar in your company's name. That is what Desk Pink's Ejar Virtual Office provides in Riyadh: a reserved office address, the Ejar contract, and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.",
-        "نعم، إذا جاء بعقد إيجار تجاري موثق على إيجار باسم شركتك. وهذا ما يوفره مكتب إيجار الافتراضي من ديسك بينك في الرياض: عنوان مكتب محجوز، وعقد إيجار، ومستندات المقر التي يستخدمها مزوّد الترخيص لديك لبلدي والعنوان الوطني. وتكلفته 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%."),
+ "a": L("Only if it comes with a commercial lease registered on Ejar in your company's name, and for a Balady licence the office itself must also meet Balady's minimum requirements, such as 18 m² for an office in an existing building. An address on paper is not enough. Desk Pink's Balady-Ready Office in Riyadh is a real office that meets those requirements, with the Ejar contract and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.", "فقط إذا جاء بعقد إيجار تجاري موثق على إيجار باسم شركتك، ولرخصة بلدي يجب أن يستوفي المكتب نفسه الحد الأدنى لاشتراطات بلدي، مثل 18 م² للمكتب في مبنى قائم. فالعنوان على الورق لا يكفي. والمكتب الجاهز لبلدي من ديسك بينك في الرياض مكتب حقيقي يستوفي هذه الاشتراطات، مع عقد الإيجار ومستندات المقر التي يستخدمها مزوّد الترخيص لديك لبلدي والعنوان الوطني. وتكلفته 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%."),
  "facts": [(L("Contract", "العقد"), L("Commercial lease on Ejar, in your company's name", "عقد إيجار تجاري موثق باسم شركتك")),
            (L("Term", "المدة"), L("12 months, renewed each year", "12 شهراً تتجدد سنوياً")),
            (L("Price", "السعر"), L("SAR 40,500 a year, plus VAT", "40,500 ر.س سنوياً مع الضريبة")),
            (L("Reply time", "مدة الرد"), L("Within 24 hours", "خلال 24 ساعة"))],
- "body": [("p", L("Check that any virtual office you consider registers a commercial Ejar contract for your company. An address alone, without the contract, will not meet the requirement.",
-                  "تأكد أن أي مكتب افتراضي تفكر فيه يوثّق عقد إيجار تجارياً لشركتك، فالعنوان وحده دون عقد لا يستوفي المتطلب."))],
+ "body": [("p", L("If you are comparing virtual offices, check that the provider registers a commercial Ejar contract for your company and that the office meets Balady's minimum requirements. An address alone will not meet the requirement.", "إذا كنت تقارن بين المكاتب الافتراضية، فتأكد أن المزوّد يوثّق عقد إيجار تجارياً لشركتك وأن المكتب يستوفي الحد الأدنى لاشتراطات بلدي، فالعنوان وحده لا يستوفي المتطلب."))],
  "rel": ["what-is-an-ejar-virtual-office", "how-much-does-an-ejar-virtual-office-cost", "what-documents-for-an-ejar-virtual-office", "can-a-virtual-office-be-used-for-cr-and-national-address"],
  "src": ["ejar", "balady"]},
 
@@ -172,7 +167,7 @@ ANSWERS_1 = [
  "src": ["ejar"]},
 
 {"slug": "what-documents-for-an-ejar-virtual-office", "c": "ejar",
- "q": L("What documents do I need for an Ejar virtual office?", "ما المستندات المطلوبة للمكتب الافتراضي بعقد إيجار؟"),
+ "q": L("What documents do I need for a Balady-ready office?", "ما المستندات المطلوبة للمكتب الجاهز لبلدي؟"),
  "a": L("Five documents: the CR or MISA registration certificate, the articles or memorandum of association, IDs of the signatory and of shareholders owning 25% or more, an authorisation letter or power of attorney, and a short description of the company's activity. Send them to Desk Pink by WhatsApp or email with your plan choice, and we reply within 24 hours.",
         "خمسة مستندات: شهادة السجل التجاري أو ترخيص ميسا، وعقد التأسيس أو النظام الأساسي، وهويات المفوّض بالتوقيع والشركاء الذين يملكون 25% أو أكثر، وخطاب تفويض أو وكالة، ووصف موجز لنشاط الشركة. أرسلها إلى ديسك بينك عبر واتساب أو البريد الإلكتروني مع الباقة التي تختارها، ونرد خلال 24 ساعة."),
  "facts": [(L("Number of documents", "عدد المستندات"), L("Five", "خمسة")),

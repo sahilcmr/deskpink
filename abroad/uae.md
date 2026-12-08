@@ -23,7 +23,7 @@ For office-type activities that licence is usually the Balady municipal licence,
 ## How it works from the UAE
 
 1. Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.
-2. Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.
+2. Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.
 3. Send the five documents by email or WhatsApp: CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description.
 4. Sign the agreement and pay the first instalment online.
 5. We submit the Ejar contract and confirm who approves it for your company. Once approved, it is registered.
@@ -57,4 +57,4 @@ Usually not. GCC nationals are generally treated like Saudis for commercial owne
 Yes. Documents by WhatsApp or email, online signing and payment, and online approval of the Ejar contract. Riyadh is only 1 hour behind.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.

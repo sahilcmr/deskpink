@@ -113,8 +113,8 @@
   },
   {
    "path": "guides/virtual-office-vs-office-lease/",
-   "title": "Ejar Virtual Office vs Leasing an Office in Riyadh: Real Costs Compared | Desk Pink",
-   "desc": "The real cost of meeting the Ejar requirement in Riyadh: leasing your own office, a serviced office, or an Ejar virtual office. Prices, hidden costs and who each option suits.",
+   "title": "Balady-Ready Office vs Leasing an Office in Riyadh: Real Costs Compared | Desk Pink",
+   "desc": "The real cost of meeting the Ejar requirement in Riyadh: leasing your own office, a serviced office, or a Balady-ready office. Prices, hidden costs and who each option suits.",
    "ar": true,
    "kind": "guide",
    "prio": "0.8"
@@ -153,7 +153,7 @@
   },
   {
    "path": "abroad/uk/",
-   "title": "Saudi Ejar Address for UK Companies: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for UK Companies: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Running a Saudi company from the UK? Get an Ejar-registered business address in Riyadh without flying in. Apostilled UK documents, USD 900 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -161,7 +161,7 @@
   },
   {
    "path": "abroad/uae/",
-   "title": "Saudi Ejar Address for UAE Companies and Founders: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for UAE Companies and Founders: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Expanding from Dubai or Abu Dhabi into Saudi Arabia? Get an Ejar-registered Riyadh business address without leasing an office. AED 3,305 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -169,7 +169,7 @@
   },
   {
    "path": "abroad/usa/",
-   "title": "Saudi Ejar Address for US Companies: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for US Companies: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Running a Saudi company from the United States? Get an Ejar-registered business address in Riyadh without travelling. USD 900 a month, apostilled US documents, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -177,7 +177,7 @@
   },
   {
    "path": "abroad/india/",
-   "title": "Saudi Ejar Address for Indian Companies: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for Indian Companies: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Running a Saudi company from India? Get an Ejar-registered business address in Riyadh without flying in. Apostilled Indian documents, USD 900 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -185,7 +185,7 @@
   },
   {
    "path": "abroad/pakistan/",
-   "title": "Saudi Ejar Address for Pakistani Companies: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for Pakistani Companies: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Running a Saudi company from Pakistan? Get an Ejar-registered business address in Riyadh without travelling. Apostilled documents, USD 900 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -193,7 +193,7 @@
   },
   {
    "path": "abroad/egypt/",
-   "title": "Saudi Ejar Address for Egyptian Companies: Riyadh Virtual Office | Desk Pink",
+   "title": "Saudi Ejar Address for Egyptian Companies: Balady-Ready Riyadh Office | Desk Pink",
    "desc": "Running a Saudi company from Egypt? Get an Ejar-registered business address in Riyadh without travelling. Arabic or English, USD 900 a month, reply within 24 hours.",
    "ar": false,
    "kind": "country",
@@ -298,7 +298,7 @@
   {
    "path": "answers/can-a-virtual-office-give-an-ejar-contract/",
    "title": "Can a virtual office give me an Ejar contract? | Desk Pink",
-   "desc": "Yes, if it comes with a commercial lease registered on Ejar in your company's name. That is what Desk Pink's Ejar Virtual Office provides in Riyadh: a…",
+   "desc": "Only if it comes with a commercial lease registered on Ejar in your company's name, and for a Balady licence the office itself must also meet Balady's…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
@@ -313,7 +313,7 @@
   },
   {
    "path": "answers/what-documents-for-an-ejar-virtual-office/",
-   "title": "What documents do I need for an Ejar virtual office? | Desk Pink",
+   "title": "What documents do I need for a Balady-ready office? | Desk Pink",
    "desc": "Five documents: the CR or MISA registration certificate, the articles or memorandum of association, IDs of the signatory and of shareholders owning 25% or…",
    "ar": true,
    "kind": "answer",
@@ -329,15 +329,15 @@
   },
   {
    "path": "answers/how-much-does-an-ejar-virtual-office-cost/",
-   "title": "How much does an Ejar virtual office cost in Riyadh? | Desk Pink",
-   "desc": "At Desk Pink, the Ejar Virtual Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter. The Ejar Dedicated Office, with a…",
+   "title": "How much does a Balady-ready office cost in Riyadh? | Desk Pink",
+   "desc": "At Desk Pink, the Balady-Ready Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter. The Dedicated Office, with a dedicated…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/virtual-office-vs-serviced-office-vs-lease-cost/",
-   "title": "Virtual office, serviced office or lease: what does each cost in Riyadh? | Desk Pink",
+   "title": "Balady-ready office, serviced office or lease: what does each cost in Riyadh? | Desk Pink",
    "desc": "Public listings for offices in north Riyadh start at about SAR 15,000 a year, before fit-out, furniture and utilities. A serviced private office for 1 to 2…",
    "ar": true,
    "kind": "answer",
@@ -345,40 +345,40 @@
   },
   {
    "path": "answers/is-vat-charged-on-a-virtual-office/",
-   "title": "Is VAT charged on an Ejar virtual office? | Desk Pink",
-   "desc": "Yes. Desk Pink's prices exclude 15% VAT, which is added to the invoice. The Ejar Virtual Office is SAR 40,500 a year before VAT, or SAR 46,575 including VAT.…",
+   "title": "Is VAT charged on a Balady-ready office? | Desk Pink",
+   "desc": "Yes. Desk Pink's prices exclude 15% VAT, which is added to the invoice. The Balady-Ready Office is SAR 40,500 a year before VAT, or SAR 46,575 including VAT.…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/can-i-pay-quarterly/",
-   "title": "Can I pay for an Ejar virtual office quarterly? | Desk Pink",
-   "desc": "Yes. The Ejar Virtual Office is SAR 10,650 a quarter and the Ejar Dedicated Office SAR 19,200 a quarter, plus VAT. The first payment is due on signing, and…",
+   "title": "Can I pay for a Balady-ready office quarterly? | Desk Pink",
+   "desc": "Yes. The Balady-Ready Office is SAR 10,650 a quarter and the Dedicated Office SAR 19,200 a quarter, plus VAT. The first payment is due on signing, and later…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/price-in-us-dollars-and-dirhams/",
-   "title": "How much is a Saudi Ejar virtual office in US dollars or UAE dirhams? | Desk Pink",
-   "desc": "Desk Pink's Ejar Virtual Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi…",
+   "title": "How much is a Balady-ready office in Riyadh in US dollars or UAE dirhams? | Desk Pink",
+   "desc": "Desk Pink's Balady-Ready Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/what-is-not-included/",
-   "title": "What is not included in an Ejar virtual office? | Desk Pink",
-   "desc": "Desk Pink's fee covers the reserved office address, the Ejar contract in your company's name, the premises documents for Balady and the national address, and…",
+   "title": "What is not included in the Balady-Ready Office? | Desk Pink",
+   "desc": "Desk Pink's fee covers an office in Riyadh that meets Balady's minimum requirements, the Ejar contract in your company's name, the premises documents for…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/can-i-cancel-an-ejar-virtual-office/",
-   "title": "Can I cancel an Ejar virtual office contract early? | Desk Pink",
-   "desc": "Yes, any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the virtual office or SAR 13,500 for the dedicated office…",
+   "title": "Can I cancel a Balady-ready office contract early? | Desk Pink",
+   "desc": "Yes, any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the Balady-Ready Office or SAR 13,500 for the Dedicated…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
@@ -386,7 +386,7 @@
   {
    "path": "answers/what-is-an-ejar-virtual-office/",
    "title": "What is an Ejar virtual office? | Desk Pink",
-   "desc": "An Ejar virtual office is a registered business address with a commercial lease registered on Ejar in your company's name, without leasing and fitting out…",
+   "desc": "An Ejar virtual office usually means a business address with a commercial lease registered on Ejar, but often no usable office behind it. For a Balady…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
@@ -394,23 +394,23 @@
   {
    "path": "answers/can-a-virtual-office-be-used-for-cr-and-national-address/",
    "title": "Can I use a virtual office for my CR and national address in Saudi Arabia? | Desk Pink",
-   "desc": "Yes, when the virtual office comes with a commercial lease registered on Ejar in your company's name. Desk Pink provides that contract and the premises…",
+   "desc": "Only if it comes with a commercial lease registered on Ejar in your company's name, and for the Balady licence the office must also meet Balady's minimum…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/deliveries-and-signage-at-a-virtual-office/",
-   "title": "Can I receive deliveries or put up a sign at a virtual office address? | Desk Pink",
-   "desc": "Not at Desk Pink. The address is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily…",
+   "title": "Can I receive deliveries or put up a sign at a Desk Pink office? | Desk Pink",
+   "desc": "No. The office is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Dedicated…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
   },
   {
    "path": "answers/virtual-vs-dedicated-office/",
-   "title": "What is the difference between the Ejar Virtual Office and the Ejar Dedicated Office? | Desk Pink",
-   "desc": "Both give your company an Ejar-registered commercial lease and an office address in Riyadh. The Ejar Virtual Office, at SAR 40,500 a year, is the address and…",
+   "title": "What is the difference between the Balady-Ready Office and the Dedicated Office? | Desk Pink",
+   "desc": "Both give your company an Ejar-registered commercial lease for an office in Riyadh that meets Balady's minimum requirements. The Balady-Ready Office, at SAR…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"

@@ -32,11 +32,11 @@ UI = {
     "Check your 90-day deadline": "احسب مهلة الـ90 يوماً", "Date the activity was registered": "تاريخ قيد النشاط",
     "Licence needed by": "الترخيص مطلوب قبل", "Days left": "الأيام المتبقية",
     "Get your Ejar address": "احصل على عنوانك الموثق", "before day 90.": "قبل اليوم التسعين.",
-    "Ejar Virtual Office": "مكتب إيجار الافتراضي", "a month, paid yearly": "شهرياً، تُدفع سنوياً", "See prices": "عرض الأسعار",
+    "Balady-Ready Office": "المكتب الجاهز لبلدي", "a month, paid yearly": "شهرياً، تُدفع سنوياً", "See prices": "عرض الأسعار",
     "Desk Pink": "ديسك بينك", "Questions": "الأسئلة", "Guides": "الأدلة", "Glossary": "المصطلحات",
     "Privacy": "الخصوصية", "The 90-day rule": "قاعدة الـ90 يوماً", "Ejar requirement": "متطلب عقد إيجار",
     "National address": "العنوان الوطني", "CR annual confirmation": "التأكيد السنوي للسجل", "Balady licence": "رخصة بلدي",
-    "Virtual office vs lease": "مكتب افتراضي أم استئجار", "MISA licence address": "عنوان ترخيص ميسا",
+    "Ready office vs lease": "مكتب جاهز أم استئجار", "MISA licence address": "عنوان ترخيص ميسا",
     "United Kingdom": "المملكة المتحدة", "United Arab Emirates": "الإمارات العربية المتحدة", "United States": "الولايات المتحدة",
     "India": "الهند", "Pakistan": "باكستان", "Egypt": "مصر", "All countries": "كل الدول", "For founders abroad": "لرواد الأعمال خارج السعودية",
     "Running your Saudi company": "تدير شركتك السعودية", "from abroad?": "من الخارج؟",
@@ -52,9 +52,9 @@ UI = {
     "Shared desk or address only": "مكتب مشترك أو عنوان فقط", "Area in m²": "المساحة بالمتر المربع", "Shorter side in m": "الضلع الأقصر بالمتر",
     "e.g. 20": "مثال: 20", "e.g. 4": "مثال: 4", "Choose a type and enter the area": "اختر نوع المكتب وأدخل المساحة",
     "Answers": "إجابات", "In more detail": "بالتفصيل", "Related questions": "أسئلة ذات صلة", "Quick answers": "إجابات سريعة",
-    "All answers": "كل الإجابات", "Get your Ejar address with Desk Pink": "احصل على عنوانك الموثق على إيجار مع ديسك بينك",
-    "Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. You get an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.":
-        "مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. تحصل على عقد إيجار باسم شركتك ومستندات المقر لبلدي والعنوان الوطني، ونرد خلال 24 ساعة عبر واتساب.",
+    "All answers": "كل الإجابات", "Get a Balady-ready office with Desk Pink": "احصل على مكتب جاهز لبلدي مع ديسك بينك",
+    "Balady-Ready Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. You get a real office that meets Balady's minimum requirements, an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.":
+        "المكتب الجاهز لبلدي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. تحصل على مكتب حقيقي يستوفي الحد الأدنى لاشتراطات بلدي، وعقد إيجار باسم شركتك، ومستندات المقر لبلدي والعنوان الوطني، ونرد خلال 24 ساعة عبر واتساب.",
     "Questions people ask": "أسئلة يطرحها الناس", "See all answers": "اطّلع على كل الإجابات",
 }
 PAIRS.update(UI)
@@ -277,9 +277,9 @@ def build_guides_index():
 
 # ------------------------------------------------------------------------------------------
 # Answers: one page per question, plus the hub
-OFFER_H = "Get your Ejar address with Desk Pink"
-OFFER_P = ("Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. "
-           "You get an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.")
+OFFER_H = "Get a Balady-ready office with Desk Pink"
+OFFER_P = ("Balady-Ready Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. "
+           "You get a real office that meets Balady's minimum requirements, an Ejar contract in your company's name and the premises documents for Balady and the national address. We reply within 24 hours on WhatsApp.")
 
 def trim(t, n=158):
     if len(t) <= n: return t
@@ -320,7 +320,7 @@ def build_answer(a):
     graph = [
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "en",
          "datePublished": PUBLISHED, "dateModified": MODIFIED, "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
-         "about": {"@id": SITE + "#ejar-virtual-office"}, "publisher": {"@id": SITE + "#org"},
+         "about": {"@id": SITE + "#balady-ready-office"}, "publisher": {"@id": SITE + "#org"},
          "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".doc-hero h1", ".answer p"]}},
         {"@type": "Article", "@id": url + "#article", "headline": q, "description": desc, "datePublished": PUBLISHED, "dateModified": MODIFIED,
          "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}, "mainEntityOfPage": url, "inLanguage": "en",
@@ -394,7 +394,7 @@ def build_privacy():
 # Founders abroad (English only)
 STEPS_ABROAD = [
     "Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.",
-    "Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.",
+    "Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.",
     "Send the five documents by email or WhatsApp: CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description.",
     "Sign the agreement and pay the first instalment online.",
     "We submit the Ejar contract and confirm who approves it for your company. Once approved, it is registered.",
@@ -427,7 +427,7 @@ def build_country(c):
     ]
     if c.get("extra"):
         sections.append({"id": "ejari", "h2": c["extra"][0], "body": [("p", c["extra"][1])]})
-    faq = c["faq"] + [("What does it cost?", "The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.")]
+    faq = c["faq"] + [("What does it cost?", "The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.")]
     srcs = ["gazette_90", "ejar", "balady", "misa", "hcch"] + (["sama_gcc"] if c["code"] == "uae" else [])
     flags = f'<div class="cflags"><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="44" height="44">{ARROW}<img src="{base}assets/img/flag-sa.svg" alt="" width="44" height="44"></div>'
     secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{s["h2"]}</h2>{body_items(s["body"])}</section>' for s in sections)
@@ -449,10 +449,10 @@ def build_abroad():
     g = ABROAD; path, base = g["path"], base_of(g["path"])
     crumbs = [("Home", ""), ("From abroad", None)]
     price_tbl = {"head": ["Plan", "Saudi riyals", "US dollars", "UAE dirhams"], "rows": [
-        ["Ejar Virtual Office, yearly", "SAR 40,500", "USD 10,800", "AED 39,663"],
-        ["Ejar Virtual Office, quarterly", "SAR 10,650", "USD 2,840", "AED 10,430"],
-        ["Ejar Dedicated Office, yearly", "SAR 72,900", "USD 19,440", "AED 71,393"],
-        ["Ejar Dedicated Office, quarterly", "SAR 19,200", "USD 5,120", "AED 18,803"]]}
+        ["Balady-Ready Office, yearly", "SAR 40,500", "USD 10,800", "AED 39,663"],
+        ["Balady-Ready Office, quarterly", "SAR 10,650", "USD 2,840", "AED 10,430"],
+        ["Dedicated Office, yearly", "SAR 72,900", "USD 19,440", "AED 71,393"],
+        ["Dedicated Office, quarterly", "SAR 19,200", "USD 5,120", "AED 18,803"]]}
     sections = [
         {"id": "countries", "h2": "Pick your country", "body": [("html", f'<div class="rel-grid">{abroad_nav_cards(base)}</div>')]},
         {"id": "why", "h2": "Why your Saudi company needs an Ejar address now", "body": [("p", WHY_ABROAD[0]), ("p", WHY_ABROAD[1])]},

@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/can-a-virtual-office-give-an-ejar-contract/
 Updated 2026-12-07
 
-**Short answer:** Yes, if it comes with a commercial lease registered on Ejar in your company's name. That is what Desk Pink's Ejar Virtual Office provides in Riyadh: a reserved office address, the Ejar contract, and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.
+**Short answer:** Only if it comes with a commercial lease registered on Ejar in your company's name, and for a Balady licence the office itself must also meet Balady's minimum requirements, such as 18 m² for an office in an existing building. An address on paper is not enough. Desk Pink's Balady-Ready Office in Riyadh is a real office that meets those requirements, with the Ejar contract and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.
 
 ## Key facts
 
@@ -12,17 +12,17 @@ Updated 2026-12-07
 - Price: SAR 40,500 a year, plus VAT
 - Reply time: Within 24 hours
 
-Check that any virtual office you consider registers a commercial Ejar contract for your company. An address alone, without the contract, will not meet the requirement.
+If you are comparing virtual offices, check that the provider registers a commercial Ejar contract for your company and that the office meets Balady's minimum requirements. An address alone will not meet the requirement.
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 
 - [What is an Ejar virtual office?](https://www.deskpink.com/answers/what-is-an-ejar-virtual-office/)
-- [How much does an Ejar virtual office cost in Riyadh?](https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/)
-- [What documents do I need for an Ejar virtual office?](https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/)
+- [How much does a Balady-ready office cost in Riyadh?](https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/)
+- [What documents do I need for a Balady-ready office?](https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/)
 - [Can I use a virtual office for my CR and national address in Saudi Arabia?](https://www.deskpink.com/answers/can-a-virtual-office-be-used-for-cr-and-national-address/)
 
 ## Sources

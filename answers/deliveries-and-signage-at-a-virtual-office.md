@@ -1,9 +1,9 @@
-# Can I receive deliveries or put up a sign at a virtual office address?
+# Can I receive deliveries or put up a sign at a Desk Pink office?
 
 https://www.deskpink.com/answers/deliveries-and-signage-at-a-virtual-office/
 Updated 2026-12-07
 
-**Short answer:** Not at Desk Pink. The address is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Ejar Dedicated Office adds a dedicated office for SAR 72,900 a year, plus VAT.
+**Short answer:** No. The office is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Dedicated Office adds a dedicated office for SAR 72,900 a year, plus VAT.
 
 ## Key facts
 
@@ -13,12 +13,12 @@ Updated 2026-12-07
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 
-- [What is the difference between the Ejar Virtual Office and the Ejar Dedicated Office?](https://www.deskpink.com/answers/virtual-vs-dedicated-office/)
-- [What is not included in an Ejar virtual office?](https://www.deskpink.com/answers/what-is-not-included/)
+- [What is the difference between the Balady-Ready Office and the Dedicated Office?](https://www.deskpink.com/answers/virtual-vs-dedicated-office/)
+- [What is not included in the Balady-Ready Office?](https://www.deskpink.com/answers/what-is-not-included/)
 - [What is an Ejar virtual office?](https://www.deskpink.com/answers/what-is-an-ejar-virtual-office/)
 
 ## Sources

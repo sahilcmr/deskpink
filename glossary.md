@@ -21,7 +21,8 @@ Updated 2026-12-07
 - **Nafith**: The platform for electronic promissory notes. Desk Pink uses Nafith notes to secure later quarterly payments.
 - **ZATCA**: The Zakat, Tax and Customs Authority. VAT in Saudi Arabia is 15%.
 - **ISIC4 activity**: The activity classification used for Saudi CRs. Your activity must fit the premises in your Ejar contract.
-- **Virtual office**: A registered business address without a daily desk. In Saudi Arabia it is useful when it comes with a commercial Ejar contract in your company's name.
+- **Balady-ready office**: An office that meets Balady's minimum office requirements, with a commercial Ejar contract in your company's name. This is what Desk Pink provides in Riyadh.
+- **Virtual office**: A business address, often without a usable office behind it. For a Balady licence an address is not enough: the premises must meet Balady's minimum office requirements and have a commercial Ejar contract in your company's name.
 - **Dedicated office**: An office reserved for your daily use, plus the registered address and Ejar contract.
 - **GRO**: Government relations officer: the person or provider who handles filings with government platforms for a company.
 - **Apostille**: A certificate that authenticates a public document for use in another member country. Saudi Arabia joined the Apostille Convention from 7 December 2022.

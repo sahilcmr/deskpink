@@ -205,8 +205,8 @@ h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 .sep .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .sep .t b{font-family:var(--display);font-weight:500;font-size:18px}
 .sep .t span{font-size:14px;color:var(--muted)}
-.sep .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.sep .g .tag{justify-content:center;height:34px;font-size:14px}
+.sep .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.sep .g .tag{justify-content:center;height:auto;min-height:34px;padding-block:6px;white-space:normal;text-align:center;font-size:14px}
 .illus{position:relative;height:640px;border-radius:30px;background:var(--g-sand);overflow:hidden}
 .card{position:absolute;background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 0 0 1px var(--line),14px 16px 0 -2px #DCD2C5;transition:transform .6s var(--ease)}
 .card .lab{font-size:13px;color:var(--muted);font-weight:500}

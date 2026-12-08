@@ -35,7 +35,7 @@ Saudi Arabia joined the Apostille Convention with effect from 7 December 2022. D
 ## Questions
 
 **Do I need a physical office for a MISA licence company?**
-You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, an Ejar virtual office meets that need.
+You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, a Balady-ready office meets that need.
 
 **Do GCC citizens need a MISA licence?**
 Usually not. GCC nationals are generally treated like Saudis for commercial ownership and register directly with the Ministry of Commerce.

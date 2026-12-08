@@ -9,7 +9,7 @@ Source: https://www.deskpink.com/. Updated 2026-12-07. Prices exclude 15% VAT.
 
 URL: https://www.deskpink.com/ejar-requirement/
 
-**Short answer:** On 2 November 2026 the Ministry of Commerce reminded businesses that every activity on a CR that needs a licence must be licensed within 90 days of being registered, or it is removed from the CR. For office-type activities that licence is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar, the government rental platform. Balady needs it to issue or renew a municipal licence, Saudi Post needs it for your company's national address, and foreign-owned companies need it for their MISA and CR steps. If nobody needs to sit in the office every day, an Ejar virtual office gives your company a registered contract without leasing and fitting out premises.
+**Short answer:** On 2 November 2026 the Ministry of Commerce reminded businesses that every activity on a CR that needs a licence must be licensed within 90 days of being registered, or it is removed from the CR. For office-type activities that licence is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar, the government rental platform. Balady needs it to issue or renew a municipal licence, Saudi Post needs it for your company's national address, and foreign-owned companies need it for their MISA and CR steps. If nobody needs to sit in the office every day, a Balady-ready office gives your company a registered contract for an office that meets Balady's minimum requirements, without leasing and fitting out premises.
 
 ## Key facts
 
@@ -19,7 +19,7 @@ URL: https://www.deskpink.com/ejar-requirement/
 - Linked to Balady licences: Since 4 October 2020, licence procedures on Balady need an Ejar contract number
 - Who needs it: Companies and establishments with a CR, a municipal licence or a MISA licence
 - If you own the premises: A title deed is used instead of a lease
-- Lowest-effort way to meet it: An Ejar virtual office: a registered contract in your company's name, no fit-out
+- Lowest-effort way to meet it: A Balady-ready office: a registered contract in your company's name, no fit-out
 
 ## Why this matters now: the 90-day rule
 
@@ -58,13 +58,13 @@ There is rarely a single fine for not having an Ejar contract. The cost shows up
 |---|---|---|---|
 | Lease your own office | Your own premises, Ejar contract from the landlord | Listings from about SAR 15,000 to several hundred thousand a year, plus fit-out, furniture and utilities | High |
 | Serviced private office | A furnished room in a business centre | Median about SAR 5,094 a month for 1 to 2 people | Medium |
-| Ejar virtual office | A registered business address and an Ejar contract in your company's name | Desk Pink: SAR 3,375 a month, paid yearly (SAR 40,500 plus VAT) | Low |
+| Balady-ready office | A real office that meets Balady's minimum requirements, with an Ejar contract in your company's name | Desk Pink: SAR 3,375 a month, paid yearly (SAR 40,500 plus VAT) | Low |
 
 Office prices vary by district and building. Ranges above come from public listings in Riyadh in 2026 and are a guide, not a quote.
 
-## How to get an Ejar virtual office with Desk Pink
+## How to get a Balady-ready office with Desk Pink
 
-1. Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.
+1. Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.
 2. Send the five documents listed below by WhatsApp or email.
 3. Sign the agreement and pay the first instalment.
 4. We submit the Ejar contract, your company approves it online, and it is registered.
@@ -94,10 +94,10 @@ Under Article 4 of the CR Law implementing regulations, each activity on your CR
 Yes. Commercial leases have had to be documented on Ejar since 23 February 2020, and licensed brokers must register residential and commercial leases electronically under Cabinet Resolution 405.
 
 **Can a virtual office be used for my CR and national address?**
-Yes, when the virtual office comes with a commercial Ejar contract in your company's name. Desk Pink provides that contract and the premises documents your licensing provider uses for Balady and the national address.
+Only if it comes with a commercial Ejar contract in your company's name, and for Balady the office must also meet the minimum office requirements. Desk Pink's Balady-Ready Office is a real office that meets them, with the contract and the premises documents your licensing provider uses for Balady and the national address.
 
-**How much does an Ejar virtual office cost?**
-At Desk Pink, SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+**How much does a Balady-ready office cost?**
+At Desk Pink, SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 **Is Ejar the same as Ejari?**
 No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy registration system in Dubai. A Dubai Ejari certificate does not count in Saudi Arabia.
@@ -112,7 +112,7 @@ The Ministry of Commerce lets you lift a suspension online through the Saudi Bus
 No. Prices exclude 15% VAT. Government fees, Balady filing, accounting and GRO work are arranged separately.
 
 **Can I cancel?**
-Any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the virtual office or SAR 13,500 for the dedicated office, plus VAT.
+Any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the Balady-Ready Office or SAR 13,500 for the Dedicated Office, plus VAT.
 
 ## Sources
 
@@ -167,7 +167,7 @@ URL: https://www.deskpink.com/guides/90-day-activity-licence-rule/
 
 ## Where an Ejar address helps
 
-The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. An Ejar virtual office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.
+The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. A Balady-ready office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.
 
 ## Questions
 
@@ -220,9 +220,9 @@ Government entities, banks and couriers use the national address to find and ver
 3. Download the national address proof and keep it with your company documents.
 4. Check that the address on the CR matches the Ejar contract.
 
-## Using a virtual office address
+## Using a Balady-ready office
 
-A virtual office works for the national address when it includes a commercial Ejar contract in your company's name. Desk Pink provides that contract and the premises documents your licensing provider needs.
+An office works for the national address when it comes with a commercial Ejar contract in your company's name. Desk Pink's Balady-Ready Office provides that contract and the premises documents your licensing provider needs.
 
 It is a registered address for your company's records, not a mailbox for deliveries or a place for signage.
 
@@ -425,11 +425,11 @@ From the area table (section 3.1) and section 4.2.3 of the Office Requirements. 
 - Together they may use up to 50% of the licensed area.
 - Each needs at least 6 m², except self-service machines, and the main activity must keep its own minimum area.
 
-## Where a virtual office fits
+## Is a virtual office enough?
 
 The Office Requirements don't define a virtual office. Balady looks at the premises on your Ejar contract: what type of office it is and how big. An address on its own, or a desk in a shared space, is not one of the licensable office types.
 
-So before you sign any office, ours included, check its type and area against the table above. Desk Pink's Ejar Virtual Office reserves an office in Riyadh and registers the Ejar contract in your company's name. Ask us for its office type and area, and your licensing provider can match it to your activity before you pay.
+That is why Desk Pink provides a Balady-Ready Office, not a virtual one: a real office in Riyadh that meets these minimum requirements, with the Ejar contract registered in your company's name. Ask us for the office type and area, and your licensing provider can match it to your activity before you pay.
 
 ## What the licence costs
 
@@ -511,7 +511,7 @@ Saudi Arabia joined the Apostille Convention with effect from 7 December 2022. D
 ## Questions
 
 **Do I need a physical office for a MISA licence company?**
-You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, an Ejar virtual office meets that need.
+You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, a Balady-ready office meets that need.
 
 **Do GCC citizens need a MISA licence?**
 Usually not. GCC nationals are generally treated like Saudis for commercial ownership and register directly with the Ministry of Commerce.
@@ -528,22 +528,22 @@ Usually not. GCC nationals are generally treated like Saudis for commercial owne
 
 ---
 
-# Virtual office or lease? The real costs.
+# Ready office or lease? The real costs.
 
 URL: https://www.deskpink.com/guides/virtual-office-vs-office-lease/
 
-**Short answer:** If nobody needs to sit in the office every day, an Ejar virtual office is usually the simplest and lowest total-cost way to get an Ejar contract in your company's name. Leasing your own office makes sense when a team needs daily space, but rent is only part of the bill: fit-out, furniture, utilities and the time spent arranging it all add up.
+**Short answer:** If nobody needs to sit in the office every day, a Balady-ready office is usually the simplest and lowest total-cost way to get an Ejar contract in your company's name. Leasing your own office makes sense when a team needs daily space, but rent is only part of the bill: fit-out, furniture, utilities and the time spent arranging it all add up.
 
 ## Key facts
 
-- Desk Pink Ejar Virtual Office: SAR 40,500 a year, or SAR 10,650 a quarter, plus VAT
-- Desk Pink Ejar Dedicated Office: SAR 72,900 a year, or SAR 19,200 a quarter, plus VAT
+- Desk Pink Balady-Ready Office: SAR 40,500 a year, or SAR 10,650 a quarter, plus VAT
+- Desk Pink Dedicated Office: SAR 72,900 a year, or SAR 19,200 a quarter, plus VAT
 - Serviced private office in Riyadh: Median about SAR 5,094 a month for 1 to 2 people
 - Leased office in Riyadh: Listings from about SAR 15,000 to several hundred thousand a year, before fit-out
 
 ## Side by side
 
-| Cost item | Lease your own office | Ejar virtual office |
+| Cost item | Lease your own office | Balady-ready office |
 |---|---|---|
 | Rent | Varies widely by district | One fixed yearly fee |
 | Fit-out and furniture | Yours to pay | None |
@@ -554,16 +554,16 @@ URL: https://www.deskpink.com/guides/virtual-office-vs-office-lease/
 
 ## Which option suits whom
 
-- Ejar virtual office: companies run remotely, holding companies, new MISA companies, and anyone who only needs a compliant registered address.
-- Ejar Dedicated Office: one or two people who need a desk in Riyadh most days.
+- Balady-Ready Office: companies run remotely, holding companies, new MISA companies, and anyone who needs a compliant office without working there every day.
+- Dedicated Office: one or two people who need a desk in Riyadh most days.
 - Your own lease: teams that need space, signage, visitors or storage every day.
 
-A virtual office is a registered address for your company's records. It does not include deliveries, signage or use by other companies.
+The Balady-Ready Office is for your registered activity only. It does not include deliveries, signage or use by other companies.
 
 ## Questions
 
 **What is the cheapest way to get an Ejar contract for my company?**
-It depends on whether you need to use the space. If you don't, a virtual office avoids fit-out, utilities and long leases, which usually makes it the lowest total cost. Compare the full yearly cost, not just the rent.
+It depends on whether you need to use the space. If you don't, a Balady-ready office avoids fit-out, utilities and long leases, which usually makes it the lowest total cost. Compare the full yearly cost, not just the rent.
 
 **Is VAT charged on office rent in Saudi Arabia?**
 Commercial rent is generally subject to 15% VAT. Desk Pink prices exclude VAT.
@@ -600,7 +600,8 @@ URL: https://www.deskpink.com/glossary/
 - **Nafith**: The platform for electronic promissory notes. Desk Pink uses Nafith notes to secure later quarterly payments.
 - **ZATCA**: The Zakat, Tax and Customs Authority. VAT in Saudi Arabia is 15%.
 - **ISIC4 activity**: The activity classification used for Saudi CRs. Your activity must fit the premises in your Ejar contract.
-- **Virtual office**: A registered business address without a daily desk. In Saudi Arabia it is useful when it comes with a commercial Ejar contract in your company's name.
+- **Balady-ready office**: An office that meets Balady's minimum office requirements, with a commercial Ejar contract in your company's name. This is what Desk Pink provides in Riyadh.
+- **Virtual office**: A business address, often without a usable office behind it. For a Balady licence an address is not enough: the premises must meet Balady's minimum office requirements and have a commercial Ejar contract in your company's name.
 - **Dedicated office**: An office reserved for your daily use, plus the registered address and Ejar contract.
 - **GRO**: Government relations officer: the person or provider who handles filings with government platforms for a company.
 - **Apostille**: A certificate that authenticates a public document for use in another member country. Saudi Arabia joined the Apostille Convention from 7 December 2022.
@@ -637,7 +638,7 @@ No. Everything for the Ejar address can be done remotely: documents by email or 
 Yes. We invoice in Saudi riyals. Ask us on WhatsApp for the payment options that suit you.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -671,7 +672,7 @@ Usually not. GCC nationals are generally treated like Saudis for commercial owne
 Yes. Documents by WhatsApp or email, online signing and payment, and online approval of the Ejar contract. Riyadh is only 1 hour behind.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -705,7 +706,7 @@ We invoice in Saudi riyals. Because the riyal is pegged to the dollar at 3.75, S
 No. The Ejar address can be arranged remotely, with online signing, payment and contract approval.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -739,7 +740,7 @@ No. Documents by WhatsApp or email, online signing and payment, and online appro
 We reply in English or Arabic, within 24 hours.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -773,7 +774,7 @@ No. The Ejar address can be arranged remotely.
 Within 24 hours, in English or Arabic.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -807,7 +808,7 @@ Yes. We reply in Arabic or English, within 24 hours.
 No. The Ejar address can be arranged remotely.
 
 **What does it cost?**
-The Ejar Virtual Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
+The Balady-Ready Office is SAR 40,500 a year or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.
 
 
 ---
@@ -838,7 +839,7 @@ Sources: Saudi Gazette, 2 November 2026: Commerce Ministry warns businesses of l
 
 URL: https://www.deskpink.com/answers/what-happens-after-90-days/
 
-The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you register it again and license it. To avoid this, get the licence before day 90. For office activities that means the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. Desk Pink's Ejar Virtual Office gives your company that lease from SAR 3,375 a month, paid yearly.
+The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you register it again and license it. To avoid this, get the licence before day 90. For office activities that means the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. Desk Pink's Balady-Ready Office gives your company that lease, for an office that meets Balady's minimum requirements, from SAR 3,375 a month, paid yearly.
 
 - What is removed: The unlicensed activity only
 - What stays: The CR and its other activities
@@ -947,7 +948,7 @@ Sources: Al Eqtisadiah, 23 February 2020: commercial leases must be documented o
 
 URL: https://www.deskpink.com/answers/do-i-need-ejar-for-balady/
 
-Yes. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number for the premises. Without a commercial lease registered on Ejar, or a title deed, Balady will not issue or renew the municipal licence. Desk Pink's Ejar Virtual Office provides the Ejar contract in your company's name from SAR 3,375 a month, paid yearly.
+Yes. Since 4 October 2020, commercial licence procedures on Balady need an Ejar electronic contract number for the premises. Without a commercial lease registered on Ejar, or a title deed, Balady will not issue or renew the municipal licence. Desk Pink's Balady-Ready Office provides a real office that meets Balady's minimum requirements and the Ejar contract in your company's name, from SAR 3,375 a month, paid yearly.
 
 - Required since: 4 October 2020
 - What Balady asks for: An Ejar electronic contract number
@@ -977,7 +978,7 @@ Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 URL: https://www.deskpink.com/answers/can-i-use-a-residential-lease/
 
-No. A company's business address must be backed by a commercial lease registered on Ejar, or a title deed. A residential lease, an unregistered paper contract or an address borrowed from someone else will not pass the Balady or national address checks. If you don't need a working office, an Ejar virtual office is the simplest way to get a commercial contract in your company's name.
+No. A company's business address must be backed by a commercial lease registered on Ejar, or a title deed. A residential lease, an unregistered paper contract or an address borrowed from someone else will not pass the Balady or national address checks. If you don't need to work there every day, a Balady-ready office is the simplest way to get a commercial contract in your company's name.
 
 - Accepted: Commercial lease on Ejar, or a title deed
 - Not accepted: Residential lease, paper contract, borrowed address
@@ -991,14 +992,14 @@ Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Balad
 
 URL: https://www.deskpink.com/answers/can-a-virtual-office-give-an-ejar-contract/
 
-Yes, if it comes with a commercial lease registered on Ejar in your company's name. That is what Desk Pink's Ejar Virtual Office provides in Riyadh: a reserved office address, the Ejar contract, and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.
+Only if it comes with a commercial lease registered on Ejar in your company's name, and for a Balady licence the office itself must also meet Balady's minimum requirements, such as 18 m² for an office in an existing building. An address on paper is not enough. Desk Pink's Balady-Ready Office in Riyadh is a real office that meets those requirements, with the Ejar contract and the premises documents your licensing provider uses for Balady and the national address. It costs SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT.
 
 - Contract: Commercial lease on Ejar, in your company's name
 - Term: 12 months, renewed each year
 - Price: SAR 40,500 a year, plus VAT
 - Reply time: Within 24 hours
 
-Check that any virtual office you consider registers a commercial Ejar contract for your company. An address alone, without the contract, will not meet the requirement.
+If you are comparing virtual offices, check that the provider registers a commercial Ejar contract for your company and that the office meets Balady's minimum requirements. An address alone will not meet the requirement.
 
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Balady, the municipal services platform (https://balady.gov.sa/)
 
@@ -1018,7 +1019,7 @@ Tell us early who signs for the company, so the approval reaches the right perso
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## What documents do I need for an Ejar virtual office?
+## What documents do I need for a Balady-ready office?
 
 URL: https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/
 
@@ -1051,32 +1052,32 @@ The deed or lease must match the address you register for the company, including
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Saudi Post (SPL): national address (https://splonline.com.sa/en/national-address-1/)
 
 
-## How much does an Ejar virtual office cost in Riyadh?
+## How much does a Balady-ready office cost in Riyadh?
 
 URL: https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/
 
-At Desk Pink, the Ejar Virtual Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter. The Ejar Dedicated Office, with a dedicated office for daily use, costs SAR 72,900 a year or SAR 19,200 a quarter. Prices exclude 15% VAT. Government fees, the Balady filing, accounting and GRO work are arranged separately.
+At Desk Pink, the Balady-Ready Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter. The Dedicated Office, with a dedicated office for daily use, costs SAR 72,900 a year or SAR 19,200 a quarter. Prices exclude 15% VAT. Government fees, the Balady filing, accounting and GRO work are arranged separately.
 
-- Ejar Virtual Office, yearly: SAR 40,500 (SAR 3,375 a month)
-- Ejar Virtual Office, quarterly: SAR 10,650
-- Ejar Dedicated Office, yearly: SAR 72,900 (SAR 6,075 a month)
-- Ejar Dedicated Office, quarterly: SAR 19,200
+- Balady-Ready Office, yearly: SAR 40,500 (SAR 3,375 a month)
+- Balady-Ready Office, quarterly: SAR 10,650
+- Dedicated Office, yearly: SAR 72,900 (SAR 6,075 a month)
+- Dedicated Office, quarterly: SAR 19,200
 - VAT: 15%, added to the invoice
 
-Both plans include an office address in Riyadh reserved for the year, an Ejar contract in your company's name, the premises documents for Balady and the national address, and renewal tracking.
+Both plans include an office in Riyadh that meets Balady's minimum requirements, reserved for the year, an Ejar contract in your company's name, the premises documents for Balady and the national address, and renewal tracking.
 
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## Virtual office, serviced office or lease: what does each cost in Riyadh?
+## Balady-ready office, serviced office or lease: what does each cost in Riyadh?
 
 URL: https://www.deskpink.com/answers/virtual-office-vs-serviced-office-vs-lease-cost/
 
-Public listings for offices in north Riyadh start at about SAR 15,000 a year, before fit-out, furniture and utilities. A serviced private office for 1 to 2 people has a median of about SAR 5,094 a month. Desk Pink's Ejar Virtual Office costs SAR 40,500 a year with nothing to fit out. If nobody needs to sit in the office every day, the virtual office is usually the lowest-effort way to get an Ejar contract.
+Public listings for offices in north Riyadh start at about SAR 15,000 a year, before fit-out, furniture and utilities. A serviced private office for 1 to 2 people has a median of about SAR 5,094 a month. Desk Pink's Balady-Ready Office costs SAR 40,500 a year with nothing to fit out. If nobody needs to sit in the office every day, it is usually the lowest-effort way to get an Ejar contract for an office that meets Balady's minimum requirements.
 
 - Lease your own office: Listings from about SAR 15,000 a year, plus fit-out, furniture and utilities
 - Serviced private office: Median about SAR 5,094 a month for 1 to 2 people
-- Ejar virtual office: SAR 40,500 a year at Desk Pink, plus VAT
+- Balady-ready office: SAR 40,500 a year at Desk Pink, plus VAT
 
 Rent is only part of a lease's cost. Fit-out, furniture, utilities and the time spent arranging them add up, and you still need the landlord to register the lease on Ejar.
 
@@ -1085,14 +1086,14 @@ Office prices vary by district and building. Figures come from public listings i
 Sources: Aqar: commercial office listings in north Riyadh (Arabic) (https://sa.aqar.fm/%D9%85%D9%83%D8%AA%D8%A8-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A-%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/23); workin.space: office prices in Riyadh (https://workin.space/ar/saudi-arabia/riyadh?d=month&t=coworking)
 
 
-## Is VAT charged on an Ejar virtual office?
+## Is VAT charged on a Balady-ready office?
 
 URL: https://www.deskpink.com/answers/is-vat-charged-on-a-virtual-office/
 
-Yes. Desk Pink's prices exclude 15% VAT, which is added to the invoice. The Ejar Virtual Office is SAR 40,500 a year before VAT, or SAR 46,575 including VAT. Paid quarterly, it is SAR 10,650 a quarter before VAT, or SAR 12,247.50 including VAT.
+Yes. Desk Pink's prices exclude 15% VAT, which is added to the invoice. The Balady-Ready Office is SAR 40,500 a year before VAT, or SAR 46,575 including VAT. Paid quarterly, it is SAR 10,650 a quarter before VAT, or SAR 12,247.50 including VAT.
 
 - VAT rate: 15%
-- Virtual office, yearly, with VAT: SAR 46,575
+- Balady-Ready Office, yearly, with VAT: SAR 46,575
 - Dedicated office, yearly, with VAT: SAR 83,835
 
 Government fees, such as Balady and CR fees, are separate and paid to the relevant authority.
@@ -1100,13 +1101,13 @@ Government fees, such as Balady and CR fees, are separate and paid to the releva
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## Can I pay for an Ejar virtual office quarterly?
+## Can I pay for a Balady-ready office quarterly?
 
 URL: https://www.deskpink.com/answers/can-i-pay-quarterly/
 
-Yes. The Ejar Virtual Office is SAR 10,650 a quarter and the Ejar Dedicated Office SAR 19,200 a quarter, plus VAT. The first payment is due on signing, and later quarters are secured by Nafith electronic promissory notes. Paying yearly costs less: SAR 40,500 instead of SAR 42,600 for the virtual office.
+Yes. The Balady-Ready Office is SAR 10,650 a quarter and the Dedicated Office SAR 19,200 a quarter, plus VAT. The first payment is due on signing, and later quarters are secured by Nafith electronic promissory notes. Paying yearly costs less: SAR 40,500 instead of SAR 42,600 for the Balady-Ready Office.
 
-- Virtual office, quarterly: SAR 10,650 (SAR 42,600 over a year)
+- Balady-Ready Office, quarterly: SAR 10,650 (SAR 42,600 over a year)
 - Dedicated office, quarterly: SAR 19,200 (SAR 76,800 over a year)
 - First payment: Due on signing
 - Later quarters: Secured by Nafith e-promissory notes
@@ -1116,11 +1117,11 @@ Flexible payment plans are available on request.
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## How much is a Saudi Ejar virtual office in US dollars or UAE dirhams?
+## How much is a Balady-ready office in Riyadh in US dollars or UAE dirhams?
 
 URL: https://www.deskpink.com/answers/price-in-us-dollars-and-dirhams/
 
-Desk Pink's Ejar Virtual Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi riyals: SAR 40,500 a year. The dollar and dirham figures follow the fixed pegs of 3.75 riyals and 3.6725 dirhams to the US dollar.
+Desk Pink's Balady-Ready Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi riyals: SAR 40,500 a year. The dollar and dirham figures follow the fixed pegs of 3.75 riyals and 3.6725 dirhams to the US dollar.
 
 - Saudi riyals: SAR 40,500 a year
 - US dollars: USD 10,800 a year, about USD 900 a month
@@ -1132,28 +1133,28 @@ All amounts exclude 15% Saudi VAT.
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## What is not included in an Ejar virtual office?
+## What is not included in the Balady-Ready Office?
 
 URL: https://www.deskpink.com/answers/what-is-not-included/
 
-Desk Pink's fee covers the reserved office address, the Ejar contract in your company's name, the premises documents for Balady and the national address, and yearly renewal tracking. Government fees, the Balady filing itself, accounting and GRO work are outside the fee and arranged separately, usually through your licensing provider.
+Desk Pink's fee covers an office in Riyadh that meets Balady's minimum requirements, the Ejar contract in your company's name, the premises documents for Balady and the national address, and yearly renewal tracking. Government fees, the Balady filing itself, accounting and GRO work are outside the fee and arranged separately, usually through your licensing provider.
 
-- Included: Office address, Ejar contract, premises documents, renewal tracking
+- Included: Balady-ready office, Ejar contract, premises documents, renewal tracking
 - Not included: Government fees, Balady filing, accounting, GRO work
 
-The address is for your registered activity only: no deliveries, signage or other companies.
+The office is for your registered activity only: no deliveries, signage or other companies.
 
 Sources: Balady, the municipal services platform (https://balady.gov.sa/)
 
 
-## Can I cancel an Ejar virtual office contract early?
+## Can I cancel a Balady-ready office contract early?
 
 URL: https://www.deskpink.com/answers/can-i-cancel-an-ejar-virtual-office/
 
-Yes, any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the virtual office or SAR 13,500 for the dedicated office, plus VAT. The agreement runs for 12 months from the day the Ejar contract is registered and renews each year; either side can opt out with 60 days' written notice before the year ends.
+Yes, any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the Balady-Ready Office or SAR 13,500 for the Dedicated Office, plus VAT. The agreement runs for 12 months from the day the Ejar contract is registered and renews each year; either side can opt out with 60 days' written notice before the year ends.
 
 - Cancel: Any time, in writing
-- Cancellation fee: SAR 7,500 (virtual) or SAR 13,500 (dedicated), plus VAT
+- Cancellation fee: SAR 7,500 (Balady-Ready) or SAR 13,500 (Dedicated), plus VAT
 - Not renewing: 60 days' written notice before the year ends
 - Fee changes: Confirmed at least 90 days before renewal
 
@@ -1166,7 +1167,7 @@ Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 URL: https://www.deskpink.com/answers/what-is-an-ejar-virtual-office/
 
-An Ejar virtual office is a registered business address with a commercial lease registered on Ejar in your company's name, without leasing and fitting out your own office. Companies use it for the Balady municipal licence, the national address and CR steps. Desk Pink provides Ejar virtual offices in Riyadh from SAR 3,375 a month, paid yearly, plus VAT.
+An Ejar virtual office usually means a business address with a commercial lease registered on Ejar, but often no usable office behind it. For a Balady licence that may not be enough: Balady checks the premises on the Ejar contract against minimum office requirements, such as 18 m² for an office in an existing building. Desk Pink provides a Balady-Ready Office instead: a real office in Riyadh that meets those requirements, with the Ejar contract in your company's name, from SAR 3,375 a month, paid yearly, plus VAT.
 
 - What you get: An office address in Riyadh and an Ejar contract in your company's name
 - Used for: Balady licence, national address, CR and MISA steps
@@ -1182,7 +1183,7 @@ Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Balad
 
 URL: https://www.deskpink.com/answers/can-a-virtual-office-be-used-for-cr-and-national-address/
 
-Yes, when the virtual office comes with a commercial lease registered on Ejar in your company's name. Desk Pink provides that contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR. A virtual office without an Ejar contract will not meet the requirement.
+Only if it comes with a commercial lease registered on Ejar in your company's name, and for the Balady licence the office must also meet Balady's minimum office requirements. An address on paper is not enough. Desk Pink's Balady-Ready Office is a real office that meets them, and we provide the Ejar contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR.
 
 - Key condition: A commercial Ejar contract in your company's name
 - Desk Pink provides: The contract and premises documents
@@ -1195,11 +1196,11 @@ Keep the contract current. The yearly CR confirmation and licence renewals go mo
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Saudi Post (SPL): national address (https://splonline.com.sa/en/national-address-1/); Balady, the municipal services platform (https://balady.gov.sa/)
 
 
-## Can I receive deliveries or put up a sign at a virtual office address?
+## Can I receive deliveries or put up a sign at a Desk Pink office?
 
 URL: https://www.deskpink.com/answers/deliveries-and-signage-at-a-virtual-office/
 
-Not at Desk Pink. The address is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Ejar Dedicated Office adds a dedicated office for SAR 72,900 a year, plus VAT.
+No. The office is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Dedicated Office adds a dedicated office for SAR 72,900 a year, plus VAT.
 
 - Deliveries: Not accepted
 - Signage: Not allowed
@@ -1208,14 +1209,14 @@ Not at Desk Pink. The address is for your registered activity only: no deliverie
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
 
-## What is the difference between the Ejar Virtual Office and the Ejar Dedicated Office?
+## What is the difference between the Balady-Ready Office and the Dedicated Office?
 
 URL: https://www.deskpink.com/answers/virtual-vs-dedicated-office/
 
-Both give your company an Ejar-registered commercial lease and an office address in Riyadh. The Ejar Virtual Office, at SAR 40,500 a year, is the address and contract only, for companies that don't need daily space. The Ejar Dedicated Office, at SAR 72,900 a year, adds a dedicated office for daily use. Prices exclude 15% VAT.
+Both give your company an Ejar-registered commercial lease for an office in Riyadh that meets Balady's minimum requirements. The Balady-Ready Office, at SAR 40,500 a year, is for companies that don't need daily space. The Dedicated Office, at SAR 72,900 a year, adds a dedicated office for daily use. Prices exclude 15% VAT.
 
-- Ejar Virtual Office: Address and Ejar contract, SAR 40,500 a year
-- Ejar Dedicated Office: Adds a dedicated office for daily use, SAR 72,900 a year
+- Balady-Ready Office: Address and Ejar contract, SAR 40,500 a year
+- Dedicated Office: Adds a dedicated office for daily use, SAR 72,900 a year
 - Early exit fee: SAR 7,500 or SAR 13,500, plus VAT
 
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
@@ -1296,7 +1297,7 @@ A company's national address is its official location in Saudi Post's (SPL) addr
 - Proof of premises: Commercial Ejar lease or title deed
 - After a change: Update the CR within 15 days
 
-With a Desk Pink Ejar Virtual Office, your licensing provider uses our premises documents to register the national address for your company.
+With a Desk Pink Balady-Ready Office, your licensing provider uses our premises documents to register the national address for your company.
 
 Sources: Saudi Post (SPL): national address (https://splonline.com.sa/en/national-address-1/); Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)
 
@@ -1349,7 +1350,7 @@ Sources: Ministry of Commerce: confirm CR data within 90 days to avoid suspensio
 
 URL: https://www.deskpink.com/answers/update-cr-after-an-address-change/
 
-Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match. If you are moving to an Ejar virtual office, the new contract gives your licensing provider the documents to do this.
+Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match. If you are moving to a Balady-ready office, the new contract gives your licensing provider the documents to do this.
 
 - Deadline: 15 days from the change
 - Also update: National address and Balady licence

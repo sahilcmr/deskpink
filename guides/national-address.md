@@ -24,9 +24,9 @@ Government entities, banks and couriers use the national address to find and ver
 3. Download the national address proof and keep it with your company documents.
 4. Check that the address on the CR matches the Ejar contract.
 
-## Using a virtual office address
+## Using a Balady-ready office
 
-A virtual office works for the national address when it includes a commercial Ejar contract in your company's name. Desk Pink provides that contract and the premises documents your licensing provider needs.
+An office works for the national address when it comes with a commercial Ejar contract in your company's name. Desk Pink's Balady-Ready Office provides that contract and the premises documents your licensing provider needs.
 
 It is a registered address for your company's records, not a mailbox for deliveries or a place for signage.
 

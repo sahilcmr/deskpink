@@ -58,11 +58,11 @@ From the area table (section 3.1) and section 4.2.3 of the Office Requirements. 
 - Together they may use up to 50% of the licensed area.
 - Each needs at least 6 m², except self-service machines, and the main activity must keep its own minimum area.
 
-## Where a virtual office fits
+## Is a virtual office enough?
 
 The Office Requirements don't define a virtual office. Balady looks at the premises on your Ejar contract: what type of office it is and how big. An address on its own, or a desk in a shared space, is not one of the licensable office types.
 
-So before you sign any office, ours included, check its type and area against the table above. Desk Pink's Ejar Virtual Office reserves an office in Riyadh and registers the Ejar contract in your company's name. Ask us for its office type and area, and your licensing provider can match it to your activity before you pay.
+That is why Desk Pink provides a Balady-Ready Office, not a virtual one: a real office in Riyadh that meets these minimum requirements, with the Ejar contract registered in your company's name. Ask us for the office type and area, and your licensing provider can match it to your activity before you pay.
 
 ## What the licence costs
 

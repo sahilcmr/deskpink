@@ -3,7 +3,7 @@
 https://www.deskpink.com/abroad/
 Updated 2026-12-07
 
-**Short answer:** You can get your Saudi company's Ejar-registered business address in Riyadh without travelling. Documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online. The Ejar Virtual Office is SAR 3,375 a month paid yearly, which is USD 900 because the riyal is pegged to the dollar at 3.75, plus VAT.
+**Short answer:** You can get your Saudi company's Ejar-registered business address in Riyadh without travelling. Documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online. The Balady-Ready Office is SAR 3,375 a month paid yearly, which is USD 900 because the riyal is pegged to the dollar at 3.75, plus VAT.
 
 ## Countries
 
@@ -23,7 +23,7 @@ For office-type activities that licence is usually the Balady municipal licence,
 ## How it works, wherever you are
 
 1. Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.
-2. Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.
+2. Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.
 3. Send the five documents by email or WhatsApp: CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description.
 4. Sign the agreement and pay the first instalment online.
 5. We submit the Ejar contract and confirm who approves it for your company. Once approved, it is registered.
@@ -33,10 +33,10 @@ For office-type activities that licence is usually the Balady municipal licence,
 
 | Plan | Saudi riyals | US dollars | UAE dirhams |
 |---|---|---|---|
-| Ejar Virtual Office, yearly | SAR 40,500 | USD 10,800 | AED 39,663 |
-| Ejar Virtual Office, quarterly | SAR 10,650 | USD 2,840 | AED 10,430 |
-| Ejar Dedicated Office, yearly | SAR 72,900 | USD 19,440 | AED 71,393 |
-| Ejar Dedicated Office, quarterly | SAR 19,200 | USD 5,120 | AED 18,803 |
+| Balady-Ready Office, yearly | SAR 40,500 | USD 10,800 | AED 39,663 |
+| Balady-Ready Office, quarterly | SAR 10,650 | USD 2,840 | AED 10,430 |
+| Dedicated Office, yearly | SAR 72,900 | USD 19,440 | AED 71,393 |
+| Dedicated Office, quarterly | SAR 19,200 | USD 5,120 | AED 18,803 |
 
 Prices exclude 15% VAT. We invoice in Saudi riyals. Dollar and dirham amounts follow the fixed pegs of 3.75 riyals and 3.6725 dirhams to the US dollar.
 

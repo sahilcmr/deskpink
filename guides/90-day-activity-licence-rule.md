@@ -31,7 +31,7 @@ Updated 2026-12-07
 
 ## Where an Ejar address helps
 
-The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. An Ejar virtual office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.
+The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. A Balady-ready office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.
 
 ## Questions
 

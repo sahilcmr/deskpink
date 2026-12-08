@@ -76,7 +76,7 @@ def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/
 
 CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>'
 CHECKMARK = '<svg class="ok" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#E8236F" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>'
-REGION_INFO = {"sa": ("Saudi Arabia", "Ejar virtual office in Riyadh", "flag-sa.svg"),
+REGION_INFO = {"sa": ("Saudi Arabia", "Balady-ready office in Riyadh", "flag-sa.svg"),
                "uae": ("United Arab Emirates", "Enquiries open", "flag-ae.svg"),
                "global": ("Global", "All regions", None)}
 
@@ -150,14 +150,14 @@ def contacts(region):
 WA_FLOAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 9.2c.3 2.6 2.2 4.8 5 5.6"/></svg>'
 
 FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "guides/90-day-activity-licence-rule/"), ("National address", "guides/national-address/"), ("CR annual confirmation", "guides/cr-annual-confirmation/"),
-               ("Balady licence", "guides/balady-licence/"), ("Virtual office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
+               ("Balady licence", "guides/balady-licence/"), ("Ready office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
 
 def footer(region, base):
     def reg_li(k):
         n, p = REG[k]
         soon = "" if k == "sa" else '<span class="soon">enquiries</span>'
         return f'<li><a href="{H(base, p)}" class="{"on" if k == region else ""}">{REGION_INFO[k][0] if k != "uae" else "UAE"}</a>{soon}</li>'
-    sa_links = "".join(f'<li><a href="{(base or "") + h if h.startswith("solutions") else H(base) + h if base else h}">{t}</a></li>' for t, h in [("Ejar virtual office", "#virtual-office"), ("Commercial Register Law", "#cr-law"), ("Prices", "#prices"), ("Setup process", "#setup"), ("Business solutions", "solutions/"), ("Questions", "#faq")])
+    sa_links = "".join(f'<li><a href="{(base or "") + h if h.startswith("solutions") else H(base) + h if base else h}">{t}</a></li>' for t, h in [("Balady-ready office", "#virtual-office"), ("Commercial Register Law", "#cr-law"), ("Prices", "#prices"), ("Setup process", "#setup"), ("Business solutions", "solutions/"), ("Questions", "#faq")])
     guide_links = "".join(f'<li><a href="{H(base, h)}">{t}</a></li>' for t, h in FOOT_GUIDES)
     return f'''
 </main>
@@ -174,7 +174,7 @@ def footer(region, base):
       <div><h4>Regions</h4><ul>{reg_li("sa")}{reg_li("uae")}{reg_li("global")}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Riyadh, Saudi Arabia</li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Virtual office Riyadh · Ejar virtual office · CR business address</span></div>
+    <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Balady-ready office Riyadh · Ejar-registered office · CR business address</span></div>
   </div>
 </footer>
 <a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>
@@ -224,7 +224,8 @@ CHIPS = ["Consulting", "IT and software", "Marketing", "Trading", "E-commerce", 
 # Saudi Arabia
 # ======================================================================================
 FAQ = [
-    ("What is an Ejar virtual office?", "A registered business address in Riyadh, with an Ejar lease contract in your company’s name."),
+    ("What is a Balady-ready office?", "A real office in Riyadh that meets Balady’s minimum office requirements, with an Ejar lease contract in your company’s name."),
+    ("Is it a virtual office?", "No. It is a real office that meets Balady’s minimum office requirements, not just an address on paper. That is what the Balady licence checks."),
     ("Can I use it for my CR and national address?", "Yes. We provide the premises documents your licensing provider uses for Balady and your national address."),
     ("What changed with the 2025 Commercial Register Law?", "One national CR, no expiry date, and CR data confirmed every 12 months. Late confirmation beyond 90 days suspends the CR."),
     ("What is not included?", "Government fees, Balady filing, accounting and GRO work are arranged separately."),
@@ -240,17 +241,17 @@ ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Desk Pink"
        "priceRange": "SAR 40,500 to SAR 72,900 a year",
        "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressRegion": "Riyadh Province", "addressCountry": "SA"},
        "areaServed": [{"@type": "Country", "name": "Saudi Arabia"}, {"@type": "Place", "name": "Worldwide"}],
-       "knowsAbout": ["Ejar commercial lease registration", "Ejar virtual office", "Commercial Registration (CR) in Saudi Arabia", "CR annual confirmation",
+       "knowsAbout": ["Ejar commercial lease registration", "Balady-ready office", "Balady office requirements", "Commercial Registration (CR) in Saudi Arabia", "CR annual confirmation",
                       "Saudi national address for companies", "Balady municipal licence", "MISA investment licence", "Registered business address in Riyadh"],
        "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + WA, "email": EMAIL, "availableLanguage": ["English", "Arabic"],
                          "areaServed": "Worldwide", "contactOption": "WhatsApp"}],
-       "description": "Ejar virtual office in Riyadh: a registered business address with an Ejar contract in your company’s name."}
-SERVICE = {"@type": "Service", "@id": SITE + "#ejar-virtual-office", "name": "Ejar Virtual Office in Riyadh", "serviceType": "Registered business address with an Ejar commercial lease",
+       "description": "Balady-ready office in Riyadh: a real office that meets Balady’s minimum requirements, with an Ejar contract in your company’s name."}
+SERVICE = {"@type": "Service", "@id": SITE + "#balady-ready-office", "name": "Balady-Ready Office in Riyadh", "serviceType": "Office with an Ejar commercial lease that meets Balady’s minimum office requirements",
            "provider": {"@id": SITE + "#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"},
            "offers": [
-               {"@type": "Offer", "name": "Ejar Virtual Office", "price": "40500", "priceCurrency": "SAR", "description": "Registered business address in Riyadh with an Ejar contract, per year, excluding VAT.",
+               {"@type": "Offer", "name": "Balady-Ready Office", "price": "40500", "priceCurrency": "SAR", "description": "Office in Riyadh that meets Balady’s minimum requirements, with an Ejar contract, per year, excluding VAT.",
                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": "40500", "priceCurrency": "SAR", "unitText": "year", "valueAddedTaxIncluded": False}},
-               {"@type": "Offer", "name": "Ejar Dedicated Office", "price": "72900", "priceCurrency": "SAR", "description": "Dedicated office for daily use plus everything in the Ejar Virtual Office, per year, excluding VAT.",
+               {"@type": "Offer", "name": "Dedicated Office", "price": "72900", "priceCurrency": "SAR", "description": "Dedicated office for daily use plus everything in the Balady-Ready Office, per year, excluding VAT.",
                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": "72900", "priceCurrency": "SAR", "unitText": "year", "valueAddedTaxIncluded": False}}]}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Desk Pink", "inLanguage": ["en", "ar"], "publisher": {"@id": SITE + "#org"}}
 ld_sa = {"@context": "https://schema.org", "@graph": [ORG, WEBSITE, SERVICE,
@@ -263,7 +264,7 @@ facts = [(ksa_ic, 1, "CR", "One national registration now covers every region.")
          (ic("stamp", 28), 90, "days", "To license the activities on a new CR.")]
 facts_html = "".join(f'<div class="fact rv" style="--d:{i * .08}s"><div class="icirc">{v}</div><div class="num"><span class="big" data-count="{n}">0</span><span>{u}</span></div><p>{t}</p></div>' for i, (v, n, u, t) in enumerate(facts))
 
-inc = [("pin", "Office address in Riyadh, reserved for the year"), ("contract", "Ejar contract in your company’s name"),
+inc = [("pin", "An office in Riyadh that meets Balady’s minimum requirements"), ("contract", "Ejar contract in your company’s name"),
        ("document", "Documents for your Balady licence and national address"), ("renew", "Renewal tracked every year")]
 rows = "".join(f'<div>{ic(i, 24)}<span>{t}</span></div>' for i, t in inc)
 sep = "".join(f'<span class="tag white">{t}</span>' for t in ["Government fees", "Balady filing", "Accounting", "GRO work"])
@@ -289,21 +290,21 @@ checks = "".join(f'<label class="check"><input type="checkbox" value="{d}"><span
 
 terms = [("Term", "Twelve months from the day your Ejar contract is registered."), ("Renewal", "Renews each year. Either side can opt out with 60 days’ written notice."),
          ("Fee changes", "Any change is confirmed at least 90 days before renewal."), ("Cancelling", "Any time, in writing. Fee to date plus the fixed cancellation fee."),
-         ("Late payment", "Reminder at 7 days. Support may pause at 14 and the agreement may end at 30."), ("Using the address", "Your registered activity only. No deliveries, signage or other companies.")]
+         ("Late payment", "Reminder at 7 days. Support may pause at 14 and the agreement may end at 30."), ("Using the office", "Your registered activity only. No deliveries, signage or other companies.")]
 terms_html = "".join(f'<div class="rv" style="--d:{(i % 3) * .06}s"><h3>{k}</h3><p>{v}</p></div>' for i, (k, v) in enumerate(terms))
 faq_html = "".join(f'<details{" open" if i == 0 else ""}><summary>{q}<i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>{a}</p></div></details>' for i, (q, a) in enumerate(FAQ))
 dots_bg = logo_dots(360, 360, size=300, pitch=12, r=2.0, color="#5A5761", faint="#5A5761", faint_op=.0, faint_on=False)
 
-sa = head("sa", "", "Virtual Office in Riyadh with Ejar Contract | Desk Pink Saudi Arabia",
-          "Ejar virtual office in Riyadh: a registered business address for your company’s CR and national address. From SAR 3,375 a month. We respond within 24 hours.",
+sa = head("sa", "", "Balady-Ready Office in Riyadh with Ejar Contract | Desk Pink",
+          "A real office in Riyadh that meets Balady’s minimum requirements, with an Ejar contract in your company’s name. From SAR 3,375 a month. We respond within 24 hours.",
           "", ld_sa)
-sa += header("sa", "", [("Virtual office", "#virtual-office"), ("Ejar guide", "ejar-requirement/"), ("Prices", "#prices"), ("Business solutions", "solutions/"), ("Questions", "#faq")], "")
-sa_hero = hero("Ejar virtual office in Riyadh", "Virtual office", "in Riyadh.",
-    "An Ejar-registered business address for your company’s Commercial Registration.",
+sa += header("sa", "", [("Office", "#virtual-office"), ("Ejar guide", "ejar-requirement/"), ("Prices", "#prices"), ("Business solutions", "solutions/"), ("Questions", "#faq")], "")
+sa_hero = hero("Ejar-compliant · Balady-compliant", "Balady-ready office", "in Riyadh.",
+    "A real office that meets Balady’s minimum requirements, with an Ejar contract in your company’s name.",
     '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>',
     lead_form("start", "stack hero-form", "CR or MISA number", "e.g. 7012345678"),
     "assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
-    proof([("contract", "Ejar contract in your company’s name"), ("pin", "An address for your CR and national address"), ("clock", "We respond within 24 hours")]))
+    proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours")]))
 sa += f'''
 {sa_hero}
 
@@ -346,8 +347,8 @@ sa += f'''
 <section class="section white-bg" id="virtual-office">
   <div class="wrap vo">
     <div class="rv">
-      <div class="kicker"><b>02</b>Ejar virtual office</div>
-      <h2>Your business address,<br><span class="soft">on paper.</span></h2>
+      <div class="kicker"><b>02</b>Balady-ready office</div>
+      <h2>A real office,<br><span class="soft">not a virtual one.</span></h2>
       <p class="lead" style="margin-top:18px">We reserve the office, register the Ejar contract and pay the rent.</p>
       <div class="rows">{rows}</div>
       <div class="sep"><div class="t"><b>Arranged separately</b><span>Outside the Desk Pink fee</span></div><div class="g">{sep}</div></div>
@@ -362,11 +363,11 @@ sa += f'''
 
 <section class="section" id="prices">
   <div class="wrap">
-    <div class="sec-head rv"><div><div class="kicker"><b>03</b>Prices</div><h2>Virtual office prices,<br><span class="soft">by the year.</span></h2></div>
+    <div class="sec-head rv"><div><div class="kicker"><b>03</b>Prices</div><h2>Office prices,<br><span class="soft">by the year.</span></h2></div>
       <div class="toggle" aria-label="Payment plan"><span class="pill" aria-hidden="true"></span><button class="on" data-plan="yearly" aria-pressed="true">Pay yearly</button><button data-plan="quarterly" aria-pressed="false">Pay quarterly</button></div></div>
     <div class="plans">
-      {plan("Ejar Virtual Office", "A registered business address in Riyadh, with an Ejar contract in your company’s name.", 40500, 10650, 3375, 3550, False)}
-      {plan("Ejar Dedicated Office", "A dedicated office for daily use, plus everything in the Ejar Virtual Office.", 72900, 19200, 6075, 6400, True)}
+      {plan("Balady-Ready Office", "An office in Riyadh that meets Balady’s minimum requirements, with an Ejar contract in your company’s name.", 40500, 10650, 3375, 3550, False)}
+      {plan("Dedicated Office", "A dedicated office for daily use, plus everything in the Balady-Ready Office.", 72900, 19200, 6075, 6400, True)}
       <div class="notes rv" style="--d:.2s">{notes_html}</div>
     </div>
   </div>
@@ -403,7 +404,7 @@ sa += f'''
   <div class="wrap">
     <div class="band rv">
       <img src="assets/img/office-lounge-riyadh.webp" alt="Office lounge in Riyadh with a view of the Kingdom Centre" loading="lazy" width="1600" height="900">
-      <div class="over"><span class="tag">Ejar Dedicated Office</span><h3>Need a desk too?</h3><p>A dedicated office for daily use, plus everything in the virtual office.</p><a class="btn sm" href="#prices" data-go="#prices">See prices {ARROW}</a></div>
+      <div class="over"><span class="tag">Dedicated Office</span><h3>Need a desk too?</h3><p>A dedicated office for daily use, plus everything in the Balady-Ready Office.</p><a class="btn sm" href="#prices" data-go="#prices">See prices {ARROW}</a></div>
     </div>
   </div>
 </section>
@@ -477,7 +478,7 @@ def ksa_band(base):
     <div class="ksa-band rv">
       <img src="{base}assets/img/kafd-riyadh-sand.webp" alt="KAFD architecture in Riyadh" loading="lazy">
       <div><span class="eyebrow">Desk Pink Saudi Arabia</span><h2 style="margin-top:18px">Setting up in<br><span class="soft">Saudi Arabia?</span></h2>
-        <p>Ejar virtual office in Riyadh, from SAR 3,375 a month.</p>
+        <p>Balady-ready office in Riyadh, from SAR 3,375 a month.</p>
         <a class="btn" href="{H(base)}">Visit Desk Pink Saudi Arabia {ARROW}</a></div>
     </div>
   </div>
@@ -522,7 +523,7 @@ open(f"{OUT}/uae/index.html", "w").write(uae)
 # ======================================================================================
 glob_live = live_card("Registration", "Riyadh first", "Your number").replace('src="assets/', 'src="../assets/')
 gl = head("global", "../", "Business Addresses for Growing Companies, Starting in Riyadh | Desk Pink Global",
-          "Desk Pink starts in Riyadh with an Ejar virtual office, with the UAE next. Tell us where your company is heading. We respond within 24 hours.", "global/")
+          "Desk Pink starts in Riyadh with a Balady-ready office, with the UAE next. Tell us where your company is heading. We respond within 24 hours.", "global/")
 gl += header("global", "../", [("Regions", "#regions"), ("Saudi Arabia", "../"), ("Contact", "#contact")], "global/")
 gl_hero = hero("Desk Pink Global", "Start in Riyadh.", "Grow from there.",
     "Business addresses for growing companies. Tell us where you’re heading next.", "",
@@ -534,7 +535,7 @@ gl += f'''
   <div class="wrap">
     <div class="sec-head rv"><div><div class="kicker"><b>01</b>Regions</div><h2>Where do you need<br><span class="soft">an address?</span></h2></div><p>Saudi Arabia is live. The UAE takes enquiries. Anywhere else, just ask.</p></div>
     <div class="region-cards">
-      <a class="rcard main rv" href="../"><span class="tag pink">Live</span><h3>Saudi Arabia</h3><p>Ejar virtual office in Riyadh, from SAR 3,375 a month.</p><span class="go">Visit {ARROW}</span></a>
+      <a class="rcard main rv" href="../"><span class="tag pink">Live</span><h3>Saudi Arabia</h3><p>Balady-ready office in Riyadh, from SAR 3,375 a month.</p><span class="go">Visit {ARROW}</span></a>
       <a class="rcard rv" style="--d:.08s" href="../uae/"><span class="tag">Enquiries open</span><h3>UAE</h3><p>Tell us what your company needs in the UAE.</p><span class="go">Visit {ARROW}</span></a>
       <button type="button" class="rcard rv" style="--d:.16s;text-align:left" data-need="Another country" data-only="1"><span class="tag white">Ask us</span><h3>Somewhere else</h3><p>Tell us the country in your message.</p><span class="go">Start now {ARROW}</span></button>
     </div>
@@ -619,7 +620,7 @@ sol = head("sa", "../", "Branding and Marketing Agency Services in Saudi Arabia 
            "Bespoke branding and marketing in Saudi Arabia: brand identity, films, photography, 3D, websites, social media, campaigns, events and branded spaces, through one Desk Pink contact.",
            "solutions/")
 sol = sol.replace('<body data-region="sa">', '<body data-region="sa" data-topic="solutions">')
-sol += header("sa", "../", [("Virtual office", "../#virtual-office"), ("Prices", "../#prices"), ("Business solutions", "#services"), ("Contact", "#contact")], "solutions/")
+sol += header("sa", "../", [("Office", "../#virtual-office"), ("Prices", "../#prices"), ("Business solutions", "#services"), ("Contact", "#contact")], "solutions/")
 sol += hero("Desk Pink business solutions", "Registered.", "Now make it loved.",
             "Film, digital and launches for companies in Saudi Arabia, all through one contact.", "",
             brief_form(),
@@ -643,9 +644,9 @@ sol += f'''
   <div class="wrap">
     <div class="ksa-band rv">
       <img src="../assets/img/kafd-riyadh-sand.webp" alt="KAFD architecture in Riyadh" loading="lazy">
-      <div><span class="eyebrow">Ejar virtual office</span><h2 style="margin-top:18px">Need a Riyadh<br><span class="soft">address too?</span></h2>
+      <div><span class="eyebrow">Balady-ready office</span><h2 style="margin-top:18px">Need a Riyadh<br><span class="soft">address too?</span></h2>
         <p>Set up your business address and your brand with one team.</p>
-        <a class="btn" href="../#prices">See virtual office prices {ARROW}</a></div>
+        <a class="btn" href="../#prices">See office prices {ARROW}</a></div>
     </div>
   </div>
 </section>

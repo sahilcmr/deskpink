@@ -138,7 +138,7 @@ def build(src, page):
             node["inLanguage"] = "ar"
             for k in ("mainEntityOfPage", "url"):
                 if k in node: node[k] = arurl(node[k])
-            if isinstance(node.get("@id"), str) and not node["@id"].endswith(("#org", "#website", "#ejar-virtual-office")): node["@id"] = arurl(node["@id"])
+            if isinstance(node.get("@id"), str) and not node["@id"].endswith(("#org", "#website", "#balady-ready-office")): node["@id"] = arurl(node["@id"])
             for it in node.get("itemListElement", []):
                 if "item" in it: it["item"] = arurl(it["item"])
                 if "url" in it: it["url"] = arurl(it["url"])

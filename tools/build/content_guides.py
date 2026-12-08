@@ -47,8 +47,7 @@ EJAR = {
     "eyebrow": L("Ejar requirement guide", "دليل متطلب عقد إيجار"),
     "h1a": L("The Ejar requirement,", "متطلب عقد إيجار،"),
     "h1b": L("explained simply.", "بكل بساطة."),
-    "short": L("On 2 November 2026 the Ministry of Commerce reminded businesses that every activity on a CR that needs a licence must be licensed within 90 days of being registered, or it is removed from the CR. For office-type activities that licence is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar, the government rental platform. Balady needs it to issue or renew a municipal licence, Saudi Post needs it for your company's national address, and foreign-owned companies need it for their MISA and CR steps. If nobody needs to sit in the office every day, an Ejar virtual office gives your company a registered contract without leasing and fitting out premises.",
-               "في 2 نوفمبر 2026 ذكّرت وزارة التجارة المنشآت بأن كل نشاط في السجل التجاري يتطلب ترخيصاً يجب ترخيصه خلال 90 يوماً من قيده، وإلا شُطب من السجل. وللأنشطة المكتبية يكون هذا الترخيص عادةً الرخصة البلدية من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار الحكومية. تحتاجه منصة بلدي لإصدار الرخصة البلدية أو تجديدها، ويحتاجه البريد السعودي لتسجيل العنوان الوطني لشركتك، وتحتاجه الشركات المملوكة لأجانب في خطوات ميسا والسجل التجاري. وإذا لم يكن أحد بحاجة إلى الجلوس في المكتب يومياً، فإن المكتب الافتراضي بعقد إيجار يمنح شركتك عقداً موثقاً دون استئجار مقر وتجهيزه."),
+    "short": L("On 2 November 2026 the Ministry of Commerce reminded businesses that every activity on a CR that needs a licence must be licensed within 90 days of being registered, or it is removed from the CR. For office-type activities that licence is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar, the government rental platform. Balady needs it to issue or renew a municipal licence, Saudi Post needs it for your company's national address, and foreign-owned companies need it for their MISA and CR steps. If nobody needs to sit in the office every day, a Balady-ready office gives your company a registered contract for an office that meets Balady's minimum requirements, without leasing and fitting out premises.", "في 2 نوفمبر 2026 ذكّرت وزارة التجارة المنشآت بأن كل نشاط في السجل التجاري يتطلب ترخيصاً يجب ترخيصه خلال 90 يوماً من قيده، وإلا شُطب من السجل. وللأنشطة المكتبية يكون هذا الترخيص عادةً الرخصة البلدية من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار الحكومية. تحتاجه منصة بلدي لإصدار الرخصة البلدية أو تجديدها، ويحتاجه البريد السعودي لتسجيل العنوان الوطني لشركتك، وتحتاجه الشركات المملوكة لأجانب في خطوات ميسا والسجل التجاري. وإذا لم يكن أحد بحاجة إلى الجلوس في المكتب يومياً، فإن المكتب الجاهز لبلدي يمنح شركتك عقداً موثقاً لمكتب يستوفي الحد الأدنى لاشتراطات بلدي، دون استئجار مقر وتجهيزه."),
     "facts": [
         (L("90-day rule", "قاعدة الـ90 يوماً"), L("License every registered CR activity within 90 days, or the activity is removed from the CR (Article 4, CR Law regulations)", "رخّص كل نشاط مقيد في السجل خلال 90 يوماً وإلا شُطب النشاط من السجل (المادة 4 من اللائحة التنفيذية لنظام السجل التجاري)")),
         (L("What it is", "ما هو"), L("A commercial lease registered on Ejar (ejar.sa), the rental platform overseen by the Real Estate General Authority", "عقد إيجار تجاري موثق على منصة إيجار (ejar.sa) التي تشرف عليها الهيئة العامة للعقار")),
@@ -56,7 +55,7 @@ EJAR = {
         (L("Linked to Balady licences", "مرتبط برخص بلدي"), L("Since 4 October 2020, licence procedures on Balady need an Ejar contract number", "منذ 4 أكتوبر 2020 تتطلب إجراءات الرخص في بلدي رقم عقد على إيجار")),
         (L("Who needs it", "من يحتاجه"), L("Companies and establishments with a CR, a municipal licence or a MISA licence", "الشركات والمؤسسات التي لديها سجل تجاري أو رخصة بلدية أو ترخيص ميسا")),
         (L("If you own the premises", "إذا كنت تملك المقر"), L("A title deed is used instead of a lease", "يُستخدم صك الملكية بدلاً من عقد الإيجار")),
-        (L("Lowest-effort way to meet it", "أسهل طريقة لاستيفائه"), L("An Ejar virtual office: a registered contract in your company's name, no fit-out", "مكتب افتراضي بعقد إيجار: عقد موثق باسم شركتك دون تجهيز مقر")),
+        (L("Lowest-effort way to meet it", "أسهل طريقة لاستيفائه"), L("A Balady-ready office: a registered contract in your company's name, no fit-out", "مكتب جاهز لبلدي: عقد موثق باسم شركتك دون تجهيز مقر")),
     ],
     "sections": [
         {"id": "ninety", "h2": L("Why this matters now: the 90-day rule", "لماذا الآن: قاعدة الـ90 يوماً"), "body": [
@@ -97,14 +96,14 @@ EJAR = {
                        "rows": [
                 [L("Lease your own office", "استئجار مكتب خاص"), L("Your own premises, Ejar contract from the landlord", "مقر خاص بك، وعقد إيجار من المؤجر"), L("Listings from about SAR 15,000 to several hundred thousand a year, plus fit-out, furniture and utilities", "إعلانات من نحو 15,000 ر.س إلى مئات الآلاف سنوياً، إضافة إلى التجهيز والأثاث والخدمات"), L("High", "مرتفع")],
                 [L("Serviced private office", "مكتب خاص مخدوم"), L("A furnished room in a business centre", "غرفة مؤثثة في مركز أعمال"), L("Median about SAR 5,094 a month for 1 to 2 people", "الوسيط نحو 5,094 ر.س شهرياً لشخص أو شخصين"), L("Medium", "متوسط")],
-                [L("Ejar virtual office", "مكتب افتراضي بعقد إيجار"), L("A registered business address and an Ejar contract in your company's name", "عنوان عمل مسجّل وعقد إيجار باسم شركتك"), L("Desk Pink: SAR 3,375 a month, paid yearly (SAR 40,500 plus VAT)", "ديسك بينك: 3,375 ر.س شهرياً تُدفع سنوياً (40,500 ر.س مع الضريبة)"), L("Low", "منخفض")],
+                [L("Balady-ready office", "مكتب جاهز لبلدي"), L("A real office that meets Balady's minimum requirements, with an Ejar contract in your company's name", "مكتب حقيقي يستوفي الحد الأدنى لاشتراطات بلدي، مع عقد إيجار باسم شركتك"), L("Desk Pink: SAR 3,375 a month, paid yearly (SAR 40,500 plus VAT)", "ديسك بينك: 3,375 ر.س شهرياً تُدفع سنوياً (40,500 ر.س مع الضريبة)"), L("Low", "منخفض")],
             ]}),
             ("note", L("Office prices vary by district and building. Ranges above come from public listings in Riyadh in 2026 and are a guide, not a quote.",
                        "تختلف أسعار المكاتب حسب الحي والمبنى. النطاقات أعلاه من إعلانات منشورة في الرياض عام 2026 وهي للاسترشاد وليست عرض سعر.")),
         ]},
-        {"id": "how", "h2": L("How to get an Ejar virtual office with Desk Pink", "كيف تحصل على مكتب افتراضي بعقد إيجار مع ديسك بينك"), "body": [
+        {"id": "how", "h2": L("How to get a Balady-ready office with Desk Pink", "كيف تحصل على مكتب جاهز لبلدي مع ديسك بينك"), "body": [
             ("ol", [
-                L("Choose the Ejar Virtual Office or the Ejar Dedicated Office, paid yearly or quarterly.", "اختر مكتب إيجار الافتراضي أو مكتب إيجار المخصّص، بدفع سنوي أو ربع سنوي."),
+                L("Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.", "اختر المكتب الجاهز لبلدي أو المكتب المخصّص، بدفع سنوي أو ربع سنوي."),
                 L("Send the five documents listed below by WhatsApp or email.", "أرسل المستندات الخمسة الموضحة أدناه عبر واتساب أو البريد الإلكتروني."),
                 L("Sign the agreement and pay the first instalment.", "وقّع الاتفاقية وادفع الدفعة الأولى."),
                 L("We submit the Ejar contract, your company approves it online, and it is registered.", "نرفع عقد إيجار، وتوافق عليه شركتك إلكترونياً، فيُوثَّق."),
@@ -137,11 +136,10 @@ EJAR = {
          L("Yes. Commercial leases have had to be documented on Ejar since 23 February 2020, and licensed brokers must register residential and commercial leases electronically under Cabinet Resolution 405.",
            "نعم. أصبح توثيق عقود الإيجار التجارية على إيجار إلزامياً منذ 23 فبراير 2020، ويلزم قرار مجلس الوزراء رقم 405 الوسطاء المرخّصين بتسجيل عقود الإيجار السكنية والتجارية إلكترونياً.")),
         (L("Can a virtual office be used for my CR and national address?", "هل يمكن استخدام المكتب الافتراضي لسجلي التجاري وعنواني الوطني؟"),
-         L("Yes, when the virtual office comes with a commercial Ejar contract in your company's name. Desk Pink provides that contract and the premises documents your licensing provider uses for Balady and the national address.",
-           "نعم، عندما يأتي المكتب الافتراضي بعقد إيجار تجاري باسم شركتك. توفر ديسك بينك هذا العقد ومستندات المقر التي يستخدمها مزوّد الترخيص لبلدي والعنوان الوطني.")),
-        (L("How much does an Ejar virtual office cost?", "كم تكلفة المكتب الافتراضي بعقد إيجار؟"),
-         L("At Desk Pink, SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. The Ejar Dedicated Office, with a desk for daily use, is SAR 72,900 a year.",
-           "لدى ديسك بينك: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س للربع، مضافاً إليها ضريبة القيمة المضافة 15%. ومكتب إيجار المخصّص للاستخدام اليومي بسعر 72,900 ر.س سنوياً.")),
+         L("Only if it comes with a commercial Ejar contract in your company's name, and for Balady the office must also meet the minimum office requirements. Desk Pink's Balady-Ready Office is a real office that meets them, with the contract and the premises documents your licensing provider uses for Balady and the national address.", "فقط إذا جاء بعقد إيجار تجاري باسم شركتك، ولرخصة بلدي يجب أيضاً أن يستوفي المكتب الحد الأدنى لاشتراطات المكاتب. والمكتب الجاهز لبلدي من ديسك بينك مكتب حقيقي يستوفيها، مع العقد ومستندات المقر التي يستخدمها مزوّد الترخيص لبلدي والعنوان الوطني.")),
+        (L("How much does a Balady-ready office cost?", "كم تكلفة المكتب الجاهز لبلدي؟"),
+         L("At Desk Pink, SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. The Dedicated Office, with a desk for daily use, is SAR 72,900 a year.",
+           "لدى ديسك بينك: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س للربع، مضافاً إليها ضريبة القيمة المضافة 15%. والمكتب المخصّص للاستخدام اليومي بسعر 72,900 ر.س سنوياً.")),
         (L("Is Ejar the same as Ejari?", "هل إيجار هو نفسه إيجاري؟"),
          L("No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy registration system in Dubai. A Dubai Ejari certificate does not count in Saudi Arabia.",
            "لا. إيجار هي منصة عقود الإيجار في السعودية، أما إيجاري فهو نظام تسجيل الإيجارات المستقل في دبي، وشهادة إيجاري لا تُعتمد في السعودية.")),
@@ -155,8 +153,7 @@ EJAR = {
          L("No. Prices exclude 15% VAT. Government fees, Balady filing, accounting and GRO work are arranged separately.",
            "لا. الأسعار غير شاملة ضريبة القيمة المضافة 15%، والرسوم الحكومية وتقديم طلب بلدي والمحاسبة وأعمال مندوب العلاقات الحكومية تُرتَّب بشكل منفصل.")),
         (L("Can I cancel?", "هل يمكنني الإلغاء؟"),
-         L("Any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the virtual office or SAR 13,500 for the dedicated office, plus VAT.",
-           "في أي وقت كتابةً. تدفع الرسوم حتى تاريخه مضافاً إليها رسم إلغاء ثابت قدره 7,500 ر.س للمكتب الافتراضي أو 13,500 ر.س للمكتب المخصّص، مع الضريبة.")),
+         L("Any time, in writing. You pay the fee to date plus a fixed cancellation fee of SAR 7,500 for the Balady-Ready Office or SAR 13,500 for the Dedicated Office, plus VAT.", "في أي وقت كتابةً. تدفع الرسوم حتى تاريخه مضافاً إليها رسم إلغاء ثابت قدره 7,500 ر.س للمكتب الجاهز لبلدي أو 13,500 ر.س للمكتب المخصّص، مع الضريبة.")),
     ],
     "sources": ["gazette_90", "okaz_90", "okaz_reg", "aleqt_ejar", "aleqt_balady", "ejar_faq", "ejar", "rega", "balady", "sbc", "spl", "mc_law", "mc_unsuspend", "workin", "aqar"],
     "related": ["guides/90-day-activity-licence-rule/", "guides/national-address/", "guides/cr-annual-confirmation/", "guides/balady-licence/", "guides/virtual-office-vs-office-lease/", "abroad/"],
@@ -195,9 +192,8 @@ NATIONAL = {
                 L("Check that the address on the CR matches the Ejar contract.", "تأكد أن العنوان في السجل التجاري يطابق عقد إيجار."),
             ]),
         ]},
-        {"id": "virtual", "h2": L("Using a virtual office address", "استخدام عنوان مكتب افتراضي"), "body": [
-            ("p", L("A virtual office works for the national address when it includes a commercial Ejar contract in your company's name. Desk Pink provides that contract and the premises documents your licensing provider needs.",
-                    "يصلح المكتب الافتراضي للعنوان الوطني عندما يتضمن عقد إيجار تجارياً باسم شركتك. توفر ديسك بينك هذا العقد ومستندات المقر التي يحتاجها مزوّد الترخيص لديك.")),
+        {"id": "virtual", "h2": L("Using a Balady-ready office", "استخدام مكتب جاهز لبلدي"), "body": [
+            ("p", L("An office works for the national address when it comes with a commercial Ejar contract in your company's name. Desk Pink's Balady-Ready Office provides that contract and the premises documents your licensing provider needs.", "يصلح المكتب للعنوان الوطني عندما يأتي بعقد إيجار تجاري باسم شركتك، ويوفر المكتب الجاهز لبلدي من ديسك بينك هذا العقد ومستندات المقر التي يحتاجها مزوّد الترخيص لديك.")),
             ("p", L("It is a registered address for your company's records, not a mailbox for deliveries or a place for signage.",
                     "وهو عنوان مسجّل لسجلات شركتك، وليس صندوقاً لاستلام الشحنات أو مكاناً للوحات.")),
         ]},
@@ -380,7 +376,7 @@ MISA = {
     ],
     "faq": [
         (L("Do I need a physical office for a MISA licence company?", "هل تحتاج شركة ترخيص ميسا إلى مكتب فعلي؟"),
-         L("You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, an Ejar virtual office meets that need.", "تحتاج إلى عنوان عمل في السعودية يستند إلى عقد إيجار تجاري موثق، وإذا لم يعمل فيه أحد يومياً فإن المكتب الافتراضي بعقد إيجار يلبي ذلك.")),
+         L("You need a Saudi business address backed by an Ejar-registered commercial lease. If nobody works there daily, a Balady-ready office meets that need.", "تحتاج إلى عنوان عمل في السعودية يستند إلى عقد إيجار تجاري موثق، وإذا لم يعمل فيه أحد يومياً فإن المكتب الجاهز لبلدي يلبي ذلك.")),
         (L("Do GCC citizens need a MISA licence?", "هل يحتاج مواطنو الخليج إلى ترخيص ميسا؟"),
          L("Usually not. GCC nationals are generally treated like Saudis for commercial ownership and register directly with the Ministry of Commerce.", "غالباً لا. يُعامل مواطنو دول الخليج عموماً معاملة السعوديين في التملك التجاري ويسجّلون مباشرة لدى وزارة التجارة.")),
     ],
@@ -391,25 +387,22 @@ MISA = {
 # ------------------------------------------------------------------------------------------
 VS = {
     "path": "guides/virtual-office-vs-office-lease/", "slug": "virtual-office-vs-office-lease", "og": "virtual-vs-lease",
-    "title": L("Ejar Virtual Office vs Leasing an Office in Riyadh: Real Costs Compared | Desk Pink",
-               "المكتب الافتراضي بعقد إيجار مقابل استئجار مكتب في الرياض: مقارنة التكاليف | ديسك بينك"),
-    "desc": L("The real cost of meeting the Ejar requirement in Riyadh: leasing your own office, a serviced office, or an Ejar virtual office. Prices, hidden costs and who each option suits.",
-              "التكلفة الفعلية لاستيفاء متطلب عقد إيجار في الرياض: استئجار مكتب خاص أو مكتب مخدوم أو مكتب افتراضي بعقد إيجار. الأسعار والتكاليف الخفية ولمن يناسب كل خيار."),
-    "crumb": L("Virtual office vs lease", "مكتب افتراضي أم استئجار"),
+    "title": L("Balady-Ready Office vs Leasing an Office in Riyadh: Real Costs Compared | Desk Pink", "المكتب الجاهز لبلدي مقابل استئجار مكتب في الرياض: مقارنة التكاليف | ديسك بينك"),
+    "desc": L("The real cost of meeting the Ejar requirement in Riyadh: leasing your own office, a serviced office, or a Balady-ready office. Prices, hidden costs and who each option suits.", "التكلفة الفعلية لاستيفاء متطلب عقد إيجار في الرياض: استئجار مكتب خاص أو مكتب مخدوم أو مكتب جاهز لبلدي. الأسعار والتكاليف الخفية ولمن يناسب كل خيار."),
+    "crumb": L("Ready office vs lease", "مكتب جاهز أم استئجار"),
     "eyebrow": L("Cost guide", "دليل التكاليف"),
-    "h1a": L("Virtual office or lease?", "مكتب افتراضي أم استئجار؟"),
+    "h1a": L("Ready office or lease?", "مكتب جاهز أم استئجار؟"),
     "h1b": L("The real costs.", "التكاليف الفعلية."),
-    "short": L("If nobody needs to sit in the office every day, an Ejar virtual office is usually the simplest and lowest total-cost way to get an Ejar contract in your company's name. Leasing your own office makes sense when a team needs daily space, but rent is only part of the bill: fit-out, furniture, utilities and the time spent arranging it all add up.",
-               "إذا لم يكن أحد بحاجة إلى الجلوس في المكتب يومياً، فإن المكتب الافتراضي بعقد إيجار هو عادةً الطريقة الأبسط والأقل تكلفة إجمالية للحصول على عقد إيجار باسم شركتك. أما استئجار مكتب خاص فمناسب عندما يحتاج فريقك إلى مساحة يومية، لكن الإيجار جزء من الفاتورة فقط، إذ تتراكم تكاليف التجهيز والأثاث والخدمات والوقت المبذول."),
+    "short": L("If nobody needs to sit in the office every day, a Balady-ready office is usually the simplest and lowest total-cost way to get an Ejar contract in your company's name. Leasing your own office makes sense when a team needs daily space, but rent is only part of the bill: fit-out, furniture, utilities and the time spent arranging it all add up.", "إذا لم يكن أحد بحاجة إلى الجلوس في المكتب يومياً، فإن المكتب الجاهز لبلدي هو عادةً الطريقة الأبسط والأقل تكلفة إجمالية للحصول على عقد إيجار باسم شركتك. أما استئجار مكتب خاص فمناسب عندما يحتاج فريقك إلى مساحة يومية، لكن الإيجار جزء من الفاتورة فقط، إذ تتراكم تكاليف التجهيز والأثاث والخدمات والوقت المبذول."),
     "facts": [
-        (L("Desk Pink Ejar Virtual Office", "مكتب إيجار الافتراضي من ديسك بينك"), L("SAR 40,500 a year, or SAR 10,650 a quarter, plus VAT", "40,500 ر.س سنوياً أو 10,650 ر.س للربع مع الضريبة")),
-        (L("Desk Pink Ejar Dedicated Office", "مكتب إيجار المخصّص من ديسك بينك"), L("SAR 72,900 a year, or SAR 19,200 a quarter, plus VAT", "72,900 ر.س سنوياً أو 19,200 ر.س للربع مع الضريبة")),
+        (L("Desk Pink Balady-Ready Office", "المكتب الجاهز لبلدي من ديسك بينك"), L("SAR 40,500 a year, or SAR 10,650 a quarter, plus VAT", "40,500 ر.س سنوياً أو 10,650 ر.س للربع مع الضريبة")),
+        (L("Desk Pink Dedicated Office", "المكتب المخصّص من ديسك بينك"), L("SAR 72,900 a year, or SAR 19,200 a quarter, plus VAT", "72,900 ر.س سنوياً أو 19,200 ر.س للربع مع الضريبة")),
         (L("Serviced private office in Riyadh", "مكتب خاص مخدوم في الرياض"), L("Median about SAR 5,094 a month for 1 to 2 people", "الوسيط نحو 5,094 ر.س شهرياً لشخص أو شخصين")),
         (L("Leased office in Riyadh", "مكتب مستأجر في الرياض"), L("Listings from about SAR 15,000 to several hundred thousand a year, before fit-out", "إعلانات من نحو 15,000 ر.س إلى مئات الآلاف سنوياً قبل التجهيز")),
     ],
     "sections": [
         {"id": "compare", "h2": L("Side by side", "مقارنة جنباً إلى جنب"), "body": [
-            ("table", {"head": [L("Cost item", "بند التكلفة"), L("Lease your own office", "استئجار مكتب خاص"), L("Ejar virtual office", "مكتب افتراضي بعقد إيجار")], "rows": [
+            ("table", {"head": [L("Cost item", "بند التكلفة"), L("Lease your own office", "استئجار مكتب خاص"), L("Balady-ready office", "مكتب جاهز لبلدي")], "rows": [
                 [L("Rent", "الإيجار"), L("Varies widely by district", "يتفاوت كثيراً حسب الحي"), L("One fixed yearly fee", "رسم سنوي ثابت")],
                 [L("Fit-out and furniture", "التجهيز والأثاث"), L("Yours to pay", "على حسابك"), L("None", "لا يوجد")],
                 [L("Electricity, water, internet", "الكهرباء والماء والإنترنت"), L("Yours to pay", "على حسابك"), L("None", "لا يوجد")],
@@ -420,18 +413,16 @@ VS = {
         ]},
         {"id": "who", "h2": L("Which option suits whom", "أي خيار يناسب من"), "body": [
             ("ul", [
-                L("Ejar virtual office: companies run remotely, holding companies, new MISA companies, and anyone who only needs a compliant registered address.", "المكتب الافتراضي بعقد إيجار: الشركات المُدارة عن بُعد، والشركات القابضة، وشركات ميسا الجديدة، وكل من يحتاج عنواناً مسجّلاً نظامياً فقط."),
-                L("Ejar Dedicated Office: one or two people who need a desk in Riyadh most days.", "مكتب إيجار المخصّص: شخص أو شخصان يحتاجان مكتباً في الرياض معظم الأيام."),
+                L("Balady-Ready Office: companies run remotely, holding companies, new MISA companies, and anyone who needs a compliant office without working there every day.", "المكتب الجاهز لبلدي: الشركات المُدارة عن بُعد، والشركات القابضة، وشركات ميسا الجديدة، وكل من يحتاج مكتباً نظامياً دون العمل فيه يومياً."),
+                L("Dedicated Office: one or two people who need a desk in Riyadh most days.", "المكتب المخصّص: شخص أو شخصان يحتاجان مكتباً في الرياض معظم الأيام."),
                 L("Your own lease: teams that need space, signage, visitors or storage every day.", "الاستئجار الخاص: الفرق التي تحتاج مساحة أو لوحة أو استقبال زوار أو تخزيناً يومياً."),
             ]),
-            ("note", L("A virtual office is a registered address for your company's records. It does not include deliveries, signage or use by other companies.",
-                       "المكتب الافتراضي عنوان مسجّل لسجلات شركتك، ولا يشمل استلام الشحنات أو اللوحات أو الاستخدام من شركات أخرى.")),
+            ("note", L("The Balady-Ready Office is for your registered activity only. It does not include deliveries, signage or use by other companies.", "المكتب الجاهز لبلدي مخصص لنشاطك المسجّل فقط، ولا يشمل استلام الشحنات أو اللوحات أو الاستخدام من شركات أخرى.")),
         ]},
     ],
     "faq": [
         (L("What is the cheapest way to get an Ejar contract for my company?", "ما أوفر طريقة للحصول على عقد إيجار لشركتي؟"),
-         L("It depends on whether you need to use the space. If you don't, a virtual office avoids fit-out, utilities and long leases, which usually makes it the lowest total cost. Compare the full yearly cost, not just the rent.",
-           "يعتمد ذلك على حاجتك لاستخدام المساحة. فإن لم تكن تحتاجها، يجنّبك المكتب الافتراضي التجهيز والخدمات والعقود الطويلة، وهذا يجعله عادةً الأقل تكلفة إجمالية. قارن التكلفة السنوية الكاملة لا الإيجار وحده.")),
+         L("It depends on whether you need to use the space. If you don't, a Balady-ready office avoids fit-out, utilities and long leases, which usually makes it the lowest total cost. Compare the full yearly cost, not just the rent.", "يعتمد ذلك على حاجتك لاستخدام المساحة. فإن لم تكن تحتاجها، يجنّبك المكتب الجاهز لبلدي التجهيز والخدمات والعقود الطويلة، وهذا يجعله عادةً الأقل تكلفة إجمالية. قارن التكلفة السنوية الكاملة لا الإيجار وحده.")),
         (L("Is VAT charged on office rent in Saudi Arabia?", "هل تُفرض ضريبة القيمة المضافة على إيجار المكاتب؟"),
          L("Commercial rent is generally subject to 15% VAT. Desk Pink prices exclude VAT.", "يخضع الإيجار التجاري عموماً لضريبة القيمة المضافة 15%، وأسعار ديسك بينك غير شاملة الضريبة.")),
     ],
@@ -479,8 +470,7 @@ NINETY = {
             ]),
         ]},
         {"id": "ejar", "h2": L("Where an Ejar address helps", "أين يفيد عنوان موثق على إيجار"), "body": [
-            ("p", L("The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. An Ejar virtual office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.",
-                    "أبطأ جزء في رخصة بلدي عادةً هو المقر، فاستئجار مكتب وتجهيزه قد يستغرق أكثر من 90 يوماً. أما المكتب الافتراضي بعقد إيجار فيمنح شركتك عقداً تجارياً موثقاً بسرعة، ليتمكن مزوّد الترخيص من تقديم طلب بلدي ضمن المهلة.")),
+            ("p", L("The slowest part of a Balady licence is usually the premises. Leasing and fitting out an office can take longer than 90 days. A Balady-ready office gives your company a registered commercial contract quickly, so your licensing provider can file Balady inside the window.", "أبطأ جزء في رخصة بلدي عادةً هو المقر، فاستئجار مكتب وتجهيزه قد يستغرق أكثر من 90 يوماً. أما المكتب الجاهز لبلدي فيمنح شركتك عقداً تجارياً موثقاً بسرعة، ليتمكن مزوّد الترخيص من تقديم طلب بلدي ضمن المهلة.")),
         ]},
     ],
     "faq": [
@@ -567,11 +557,10 @@ OFFICE = {
                 L("Each needs at least 6 m², except self-service machines, and the main activity must keep its own minimum area.", "ويحتاج كل نشاط إضافي إلى 6 م² على الأقل، باستثناء أجهزة الخدمة الذاتية، مع الحفاظ على الحد الأدنى لمساحة النشاط الرئيسي."),
             ]),
         ]},
-        {"id": "virtual", "h2": L("Where a virtual office fits", "أين يقع المكتب الافتراضي"), "body": [
+        {"id": "virtual", "h2": L("Is a virtual office enough?", "هل يكفي المكتب الافتراضي؟"), "body": [
             ("p", L("The Office Requirements don't define a virtual office. Balady looks at the premises on your Ejar contract: what type of office it is and how big. An address on its own, or a desk in a shared space, is not one of the licensable office types.",
                     "لا تعرّف اشتراطات المكاتب المكتب الافتراضي، بل تنظر بلدي إلى المقر الوارد في عقد الإيجار: نوعه ومساحته. والعنوان وحده، أو مكتب في مساحة مشتركة، ليس من أنواع المكاتب القابلة للترخيص.")),
-            ("p", L("So before you sign any office, ours included, check its type and area against the table above. Desk Pink's Ejar Virtual Office reserves an office in Riyadh and registers the Ejar contract in your company's name. Ask us for its office type and area, and your licensing provider can match it to your activity before you pay.",
-                    "لذا قبل أن توقّع على أي مكتب، بما في ذلك مكاتبنا، طابق نوعه ومساحته مع الجدول أعلاه. ويحجز مكتب إيجار الافتراضي من ديسك بينك مكتباً في الرياض ويوثّق عقد الإيجار باسم شركتك؛ اسألنا عن نوع المكتب ومساحته ليتحقق مزوّد الترخيص لديك من ملاءمته لنشاطك قبل الدفع.")),
+            ("p", L("That is why Desk Pink provides a Balady-Ready Office, not a virtual one: a real office in Riyadh that meets these minimum requirements, with the Ejar contract registered in your company's name. Ask us for the office type and area, and your licensing provider can match it to your activity before you pay.", "ولهذا توفر ديسك بينك مكتباً جاهزاً لبلدي لا مكتباً افتراضياً: مكتب حقيقي في الرياض يستوفي هذا الحد الأدنى من الاشتراطات، مع عقد إيجار موثق باسم شركتك. اسألنا عن نوع المكتب ومساحته ليتحقق مزوّد الترخيص لديك من ملاءمته لنشاطك قبل الدفع.")),
         ]},
         {"id": "fees", "h2": L("What the licence costs", "تكلفة الرخصة"), "body": [
             ("p", L("Balady charges an annual fee per square metre of licensed area, set by the Municipal Services Fees Regulation, and shows the amount before you pay. Licensing agents' service charges are separate and are not set by the Ministry.",

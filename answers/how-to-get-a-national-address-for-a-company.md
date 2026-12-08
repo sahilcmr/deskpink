@@ -12,11 +12,11 @@ Updated 2026-12-07
 - Proof of premises: Commercial Ejar lease or title deed
 - After a change: Update the CR within 15 days
 
-With a Desk Pink Ejar Virtual Office, your licensing provider uses our premises documents to register the national address for your company.
+With a Desk Pink Balady-Ready Office, your licensing provider uses our premises documents to register the national address for your company.
 
 ## Desk Pink price
 
-Ejar Virtual Office in Riyadh: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
+Balady-Ready Office in Riyadh, a real office that meets Balady's minimum office requirements, with an Ejar contract in your company's name: SAR 40,500 a year (SAR 3,375 a month) or SAR 10,650 a quarter, plus 15% VAT. WhatsApp +971 50 296 4567, ksa@deskpink.com.
 
 ## Related questions
 

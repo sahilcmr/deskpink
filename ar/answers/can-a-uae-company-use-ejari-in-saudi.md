@@ -13,13 +13,13 @@ https://www.deskpink.com/ar/answers/can-a-uae-company-use-ejari-in-saudi/
 
 ## سعر ديسك بينك
 
-مكتب إيجار الافتراضي في الرياض: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
+المكتب الجاهز لبلدي في الرياض، مكتب حقيقي يستوفي الحد الأدنى لاشتراطات مكاتب بلدي مع عقد إيجار باسم شركتك: 40,500 ر.س سنوياً (3,375 ر.س شهرياً) أو 10,650 ر.س ربع سنوياً، مع ضريبة القيمة المضافة 15%. واتساب ‎+971 50 296 4567، ksa@deskpink.com.
 
 ## أسئلة ذات صلة
 
 - [هل إيجار هي نفسها إيجاري؟](https://www.deskpink.com/ar/answers/is-ejar-the-same-as-ejari/)
 - [هل تحتاج الشركات المملوكة لمواطني الخليج إلى ترخيص ميسا في السعودية؟](https://www.deskpink.com/ar/answers/do-gcc-companies-need-a-misa-licence/)
-- [كم سعر المكتب الافتراضي بعقد إيجار في السعودية بالدولار الأمريكي أو الدرهم الإماراتي؟](https://www.deskpink.com/ar/answers/price-in-us-dollars-and-dirhams/)
+- [كم سعر المكتب الجاهز لبلدي في الرياض بالدولار الأمريكي أو الدرهم الإماراتي؟](https://www.deskpink.com/ar/answers/price-in-us-dollars-and-dirhams/)
 - [هل يلزم وجودي في السعودية للحصول على عنوان عمل موثق على إيجار؟](https://www.deskpink.com/ar/answers/do-i-need-to-be-in-saudi-arabia/)
 
 ## المصادر
