@@ -167,7 +167,7 @@ def footer(region, base):
       <div class="foot-brand">
         <img src="{base}assets/img/dp-line-ink.svg" alt="Desk Pink" width="115" height="24">
         <img class="ar" src="{base}assets/img/dp-arabic-ink.svg" alt="ديسك‌بينك">
-        <p>Ejar-registered business addresses, starting in Riyadh.</p>
+        <p>Balady-ready offices with Ejar contracts, starting in Riyadh.</p>
       </div>
       <div><h4>Desk Pink Saudi Arabia</h4><ul>{sa_links}</ul></div>
       <div><h4>Guides</h4><ul>{guide_links}</ul></div>
@@ -433,7 +433,7 @@ sa += f'''
     <div class="abroad-band rv">
       <div><span class="eyebrow">For founders abroad</span>
         <h2 style="margin-top:18px">Running your Saudi company<br><span class="soft">from abroad?</span></h2>
-        <p class="lead" style="margin-top:16px">Get your Ejar address without flying in. Guides for founders in:</p></div>
+        <p class="lead" style="margin-top:16px">Get your Balady-ready office without flying in. Guides for founders in:</p></div>
       <div class="flag-links">{ABROAD_LINKS}</div>
     </div>
   </div>
@@ -454,7 +454,7 @@ sa += f'''
       <div class="dots-bg" aria-hidden="true">{dots_bg}</div>
       <div style="position:relative">
         <div class="kicker"><b>08</b>Get started</div>
-        <h2>Get your Riyadh<br><span class="soft">business address.</span></h2>
+        <h2>Get your Balady-ready<br><span class="soft">office in Riyadh.</span></h2>
         <p class="lead">Send your details now. We’ll respond within 24 hours.</p>
         {contacts("sa")}
       </div>

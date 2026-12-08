@@ -38,7 +38,7 @@ AR = {
 "WhatsApp": "واتساب",
 "Email": "البريد الإلكتروني",
 "Office": "المكتب",
-"Ejar-registered business addresses, starting in Riyadh.": "عناوين أعمال موثّقة في إيجار، بدءاً من الرياض.",
+"Balady-ready offices with Ejar contracts, starting in Riyadh.": "مكاتب جاهزة لبلدي بعقود إيجار، بدءاً من الرياض.",
 "Desk Pink Saudi Arabia": "ديسك بينك السعودية",
 "Commercial Register Law": "نظام السجل التجاري",
 "Regions": "المناطق",
@@ -213,8 +213,8 @@ AR = {
 "Your CR or MISA certificate, articles of association, IDs, an authorisation letter and a short activity description.": "شهادة السجل التجاري أو ترخيص ميسا، وعقد التأسيس، والهويات، وخطاب التفويض، ووصف موجز للنشاط.",
 "Can I cancel?": "هل يمكنني الإلغاء؟",
 "Any time, in writing. You pay the fee to date plus a fixed cancellation fee.": "في أي وقت كتابةً. تدفع الرسوم حتى تاريخه مضافاً إليها رسم إلغاء ثابت.",
-"Get your Riyadh": "احصل على عنوان",
-"business address.": "عملك في الرياض.",
+"Get your Balady-ready": "احصل على مكتبك",
+"office in Riyadh.": "الجاهز لبلدي في الرياض.",
 
 # --- Business solutions page --------------------------------------------------------
 "Branding and Marketing Agency Services in Saudi Arabia | Desk Pink Business Solutions": "خدمات العلامة التجارية والتسويق في السعودية | حلول أعمال ديسك بينك",

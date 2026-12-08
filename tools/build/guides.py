@@ -40,7 +40,7 @@ UI = {
     "United Kingdom": "المملكة المتحدة", "United Arab Emirates": "الإمارات العربية المتحدة", "United States": "الولايات المتحدة",
     "India": "الهند", "Pakistan": "باكستان", "Egypt": "مصر", "All countries": "كل الدول", "For founders abroad": "لرواد الأعمال خارج السعودية",
     "Running your Saudi company": "تدير شركتك السعودية", "from abroad?": "من الخارج؟",
-    "Get your Ejar address without flying in. Guides for founders in:": "احصل على عنوانك الموثق على إيجار دون سفر. أدلة لرواد الأعمال في:",
+    "Get your Balady-ready office without flying in. Guides for founders in:": "احصل على مكتبك الجاهز لبلدي دون سفر. أدلة لرواد الأعمال في:",
     "Ministry of Commerce, 2 November 2026": "وزارة التجارة، 2 نوفمبر 2026",
     "License every CR activity within 90 days, or it is removed. Balady needs an Ejar contract.": "رخّص كل نشاط في السجل خلال 90 يوماً وإلا شُطب، وبلدي تتطلب عقد إيجار.",
     "What the 90-day rule means and the fastest way to meet it.": "ماذا تعني قاعدة الـ90 يوماً وأسرع طريقة لاستيفائها.",
