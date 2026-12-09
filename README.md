@@ -160,3 +160,7 @@ Change: [describe what you want]
 ## Credits
 
 Flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT licence). Activity divisions follow the Saudi national classification of economic activities (ISIC4).
+
+## Brand guidelines page
+
+`/brandguidelines/` is the public copy of the Desk Pink brand and document style guide. It is a single self-contained HTML file, built outside this repo by the docs pack (`docs/build_guide.py` with `DP_PUBLIC=1`, which leaves out internal references) and copied to `brandguidelines/index.html`. The site build does not touch it. It is in the sitemap and open to search engines.

@@ -22,7 +22,7 @@ INDEXNOW_KEY = "6f3c9b1e2d8a4f7095c1e4b7a2d9f0c3"
 E = lambda x: x[0] if isinstance(x, tuple) else x
 
 # ---------------- sitemap ----------------
-core = [("", "1.0", True), ("solutions/", "0.7", True), ("uae/", "0.6", True), ("global/", "0.6", True)]
+core = [("", "1.0", True), ("solutions/", "0.7", True), ("uae/", "0.6", True), ("global/", "0.6", True), ("brandguidelines/", "0.3", False)]
 pages = core + [(r["path"], r["prio"], r["ar"]) for r in REG]
 def alts(p, has_ar):
     if p in ("", "uae/", "global/"):
