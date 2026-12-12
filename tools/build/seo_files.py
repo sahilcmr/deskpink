@@ -29,13 +29,18 @@ def alts(p, has_ar):
         return [("en-SA", ""), ("ar-SA", "ar/"), ("en-AE", "uae/"), ("ar-AE", "ar/uae/"), ("en", "global/"), ("ar", "ar/global/"), ("x-default", "")]
     if has_ar: return [("en", p), ("ar", "ar/" + p), ("x-default", p)]
     return []
+# Pages added or changed on 12 December 2026 get that date as lastmod, so search engines recrawl them first.
+FRESH_DATE = "2026-12-12"
+FRESH = {"about/", "answers/", "guides/balady-office-requirements/", "guides/90-day-activity-licence-rule/", "guides/virtual-office-vs-office-lease/",
+         "answers/can-i-get-a-balady-licence-with-a-coworking-desk/", "answers/is-a-small-serviced-office-enough-for-balady/",
+         "answers/how-to-choose-an-ejar-office-provider-in-riyadh/", "answers/what-if-a-cr-activity-needs-no-licence/"}
 rows = []
 for p, prio, has_ar in pages:
     locs = [p] + (["ar/" + p] if has_ar else [])
     for loc in locs:
         al = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{q}"/>' for h, q in alts(p, has_ar))
         pr = prio if not loc.startswith("ar/") else f"{max(float(prio) - 0.1, 0.1):.1f}"
-        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
+        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 ALL_URLS = [SITE + loc for p, prio, has_ar in pages for loc in ([p] + (["ar/" + p] if has_ar else []))]
 json.dump(ALL_URLS, open(os.path.join(HERE, "all_urls.json"), "w"), indent=0)
@@ -70,7 +75,7 @@ Key facts (updated {MODIFIED}):
 for g in GUIDES:
     llms += f"- [{E(g['crumb'])}]({SITE}{g['path']}): {E(g['desc'])}\n"
 llms += f"- [{E(GLOSSARY['crumb'])}]({SITE}{GLOSSARY['path']}): {E(GLOSSARY['desc'])}\n"
-llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, film, digital and launches for companies in Saudi Arabia.\n"
+llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, film, digital and launches for companies in Saudi Arabia.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
 llms += f"\n## For founders abroad\n- [From abroad]({SITE}abroad/): {ABROAD['desc']}\n"
 for c in COUNTRIES:
     llms += f"- [{c['short_name']}]({SITE}abroad/{c['code']}/): {c['desc']}\n"

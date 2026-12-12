@@ -34,7 +34,7 @@ UI = {
     "Get your Ejar address": "احصل على عنوانك الموثق", "before day 90.": "قبل اليوم التسعين.",
     "Balady-Ready Office": "المكتب الجاهز لبلدي", "a month, paid yearly": "شهرياً، تُدفع سنوياً", "See prices": "عرض الأسعار",
     "Desk Pink": "ديسك بينك", "Questions": "الأسئلة", "Guides": "الأدلة", "Glossary": "المصطلحات",
-    "Privacy": "الخصوصية", "The 90-day rule": "قاعدة الـ90 يوماً", "Ejar requirement": "متطلب عقد إيجار",
+    "Privacy": "الخصوصية", "About": "من نحن", "About Desk Pink": "عن ديسك بينك", "The 90-day rule": "قاعدة الـ90 يوماً", "Ejar requirement": "متطلب عقد إيجار",
     "National address": "العنوان الوطني", "CR annual confirmation": "التأكيد السنوي للسجل", "Balady licence": "رخصة بلدي",
     "Ready office vs lease": "مكتب جاهز أم استئجار", "MISA licence address": "عنوان ترخيص ميسا",
     "United Kingdom": "المملكة المتحدة", "United Arab Emirates": "الإمارات العربية المتحدة", "United States": "الولايات المتحدة",
@@ -391,6 +391,75 @@ def build_privacy():
     REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "privacy", "prio": "0.2"})
 
 # ------------------------------------------------------------------------------------------
+# About: who Desk Pink is, what it offers and how the guides are written
+ABOUT = {
+    "title": L("About Desk Pink | Balady-ready offices with Ejar contracts", "عن ديسك بينك | مكاتب جاهزة لبلدي بعقود إيجار"),
+    "desc": L("Desk Pink gives companies a real office in Riyadh that meets Balady's minimum requirements, with an Ejar contract in the company's name. What we do, prices and how we write our guides.",
+              "تمنح ديسك بينك الشركات مكتباً حقيقياً في الرياض يستوفي الحد الأدنى لاشتراطات بلدي، مع عقد إيجار باسم الشركة. ما نقدمه والأسعار وكيف نكتب أدلتنا."),
+    "h1a": L("About Desk Pink,", "عن ديسك بينك،"), "h1b": L("in plain words.", "بكلمات واضحة."),
+    "short": L("Desk Pink gives companies a real office in Riyadh that meets Balady's minimum requirements, with an Ejar contract in the company's name and the premises documents for Balady and the national address. We reply within 24 hours, in English or Arabic.",
+               "تمنح ديسك بينك الشركات مكتباً حقيقياً في الرياض يستوفي الحد الأدنى لاشتراطات بلدي، مع عقد إيجار باسم الشركة ومستندات المقر لبلدي والعنوان الوطني، ونرد خلال 24 ساعة بالعربية أو الإنجليزية."),
+    "facts": [(L("What we offer", "ما نقدمه"), L("Balady-Ready Office and Dedicated Office", "المكتب الجاهز لبلدي والمكتب المخصّص")),
+              (L("Where", "أين"), L("Riyadh, Saudi Arabia", "الرياض، المملكة العربية السعودية")),
+              (L("Lease", "العقد"), L("Ejar-registered, in your company's name", "موثق على إيجار، باسم شركتك")),
+              (L("Languages", "اللغات"), L("English and Arabic", "العربية والإنجليزية")),
+              (L("Reply time", "مدة الرد"), L("Within 24 hours", "خلال 24 ساعة"))],
+    "sections": [
+        {"id": "what", "h2": L("What we do", "ما نقدمه"), "body": [
+            ("p", L("Every CR activity that needs a licence must be licensed within 90 days. For office activities that licence is usually Balady, and Balady needs a commercial lease registered on Ejar for an office that meets its minimum requirements. We provide that office and that lease.",
+                    "يجب ترخيص كل نشاط في السجل التجاري يتطلب ترخيصاً خلال 90 يوماً، والترخيص للأنشطة المكتبية يكون عادةً من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على إيجار لمكتب يستوفي الحد الأدنى لاشتراطاتها. ونحن نوفر هذا المكتب وهذا العقد.")),
+            ("p", L("We are not a virtual office that sells an address alone. The office is real, and the Ejar contract names it.",
+                    "لسنا مكتباً افتراضياً يبيع عنواناً فقط، فالمكتب حقيقي وعقد الإيجار يحدده.")),
+        ]},
+        {"id": "who", "h2": L("Who it is for", "لمن هذه الخدمة"), "body": [
+            ("ul", [L("Companies with a Saudi CR that need a Balady licence for an office activity.", "الشركات ذات السجل التجاري السعودي التي تحتاج رخصة بلدي لنشاط مكتبي."),
+                    L("Foreign-owned companies with a MISA licence that need a registered address.", "الشركات الأجنبية الحاصلة على ترخيص ميسا وتحتاج عنواناً موثقاً."),
+                    L("Founders who run their Saudi company from abroad.", "رواد الأعمال الذين يديرون شركتهم السعودية من الخارج.")]),
+        ]},
+        {"id": "how", "h2": L("How it works", "كيف تعمل الخدمة"), "body": [
+            ("ol", [L("Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.", "راسلنا عبر واتساب أو أرسل النموذج، ونرد خلال 24 ساعة بالعربية أو الإنجليزية."),
+                    L("Choose the Balady-Ready Office or the Dedicated Office, paid yearly or quarterly.", "اختر المكتب الجاهز لبلدي أو المكتب المخصّص، بدفع سنوي أو ربع سنوي."),
+                    L("Send your company documents by email or WhatsApp.", "أرسل مستندات شركتك بالبريد الإلكتروني أو واتساب."),
+                    L("Sign the agreement and pay the first instalment online.", "وقّع الاتفاقية وادفع الدفعة الأولى إلكترونياً."),
+                    L("We submit the Ejar contract. Once your company approves it, it is registered, and your licensing provider uses our premises documents for Balady and your national address.", "نقدّم عقد الإيجار، وبعد موافقة شركتك عليه يُوثَّق، ويستخدم مزوّد الترخيص لديك مستندات المقر لبلدي والعنوان الوطني.")]),
+        ]},
+        {"id": "prices", "h2": L("Prices", "الأسعار"), "body": [
+            ("ul", [L("Balady-Ready Office: SAR 40,500 a year (SAR 3,375 a month), or SAR 10,650 a quarter.", "المكتب الجاهز لبلدي: 40,500 ر.س سنوياً (3,375 ر.س شهرياً)، أو 10,650 ر.س ربع سنوياً."),
+                    L("Dedicated Office: SAR 72,900 a year, or SAR 19,200 a quarter.", "المكتب المخصّص: 72,900 ر.س سنوياً، أو 19,200 ر.س ربع سنوياً."),
+                    L("All prices exclude 15% VAT.", "جميع الأسعار لا تشمل ضريبة القيمة المضافة 15%.")]),
+            ("p", L("Government fees, the Balady filing itself, accounting and GRO work are outside the fee and arranged separately, usually through your licensing provider.",
+                    "الرسوم الحكومية وتقديم طلب بلدي نفسه والمحاسبة وأعمال التعقيب خارج الرسوم، وتُرتَّب بشكل منفصل عادةً عبر مزوّد الترخيص لديك.")),
+        ]},
+        {"id": "guides", "h2": L("How we write our guides", "كيف نكتب أدلتنا"), "body": [
+            ("p", L("Our guides and answers explain Saudi rules on the CR, Ejar, Balady and the national address. Each one links to its sources, such as the Ministry of Commerce, the Ministry of Municipalities and Housing, Ejar, Balady and Saudi newspapers, and shows the date it was last checked.",
+                    "تشرح أدلتنا وإجاباتنا الأنظمة السعودية الخاصة بالسجل التجاري وإيجار وبلدي والعنوان الوطني، وكل منها يربط بمصادره، مثل وزارة التجارة ووزارة البلديات والإسكان وإيجار وبلدي والصحف السعودية، ويُظهر تاريخ آخر مراجعة.")),
+            ("p", L("They are general information, not legal advice. Rules change, so check the official source for your case. If you spot something out of date, email ksa@deskpink.com and we will correct it.",
+                    "وهي معلومات عامة وليست استشارة قانونية. والأنظمة تتغير، فتحقق من المصدر الرسمي لحالتك. وإذا لاحظت معلومة قديمة فراسلنا على ksa@deskpink.com وسنصححها.")),
+        ]},
+        {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
+            ("ul", [L("WhatsApp: +966 55 615 1249", "واتساب: +966 55 615 1249"),
+                    L("Email: ksa@deskpink.com", "البريد الإلكتروني: ksa@deskpink.com"),
+                    L("Riyadh, Saudi Arabia", "الرياض، المملكة العربية السعودية")]),
+        ]},
+    ],
+}
+
+def build_about():
+    path, base = "about/", "../"
+    g = ABOUT
+    crumbs = [("Home", ""), ("About", None)]
+    secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{P(s["h2"])}</h2>{body_items(s["body"])}</section>' for s in g["sections"])
+    content = (hero_html(base, crumbs, "About", P(g["h1a"]), P(g["h1b"]), P(g["short"]))
+               + '\n<section class="doc"><div class="wrap doc-grid"><article class="prose">'
+               + facts_html(g["facts"]) + toc_html(g["sections"], faq=False, sources=False) + secs
+               + '</article>' + aside(base) + '</div></section>')
+    graph = [{"@type": "AboutPage", "@id": SITE + path + "#page", "name": P(g["title"]), "description": P(g["desc"]), "url": SITE + path,
+              "inLanguage": "en", "about": {"@id": SITE + "#org"}, "mainEntity": {"@id": SITE + "#org"}, "dateModified": MODIFIED},
+             ORG, crumbs_ld(crumbs, path)]
+    page_shell(path, P(g["title"]), P(g["desc"]), "guides", graph, True, content, base, md=False)
+    REGISTRY.append({"path": path, "title": P(g["title"]), "desc": P(g["desc"]), "ar": True, "kind": "about", "prio": "0.6"})
+
+# ------------------------------------------------------------------------------------------
 # Founders abroad (English only)
 STEPS_ABROAD = [
     "Message us on WhatsApp or send the form. We reply within 24 hours, in English or Arabic.",
@@ -477,7 +546,7 @@ def build_abroad():
 
 if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
-    build_glossary(); build_guides_index(); build_privacy(); build_abroad()
+    build_glossary(); build_guides_index(); build_privacy(); build_about(); build_abroad()
     for c in COUNTRIES: build_country(c)
     build_answers_hub()
     for a in ANSWERS: build_answer(a)

@@ -24,6 +24,7 @@ Key facts (updated 2026-12-07):
 ## Service and prices
 - [Balady-ready office in Riyadh](https://www.deskpink.com/): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.
 - [Business solutions](https://www.deskpink.com/solutions/): branding, film, digital and launches for companies in Saudi Arabia.
+- [About Desk Pink](https://www.deskpink.com/about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.
 
 ## For founders abroad
 - [From abroad](https://www.deskpink.com/abroad/): Run your Saudi company from the UK, UAE, US, India, Pakistan or Egypt? Get an Ejar-registered business address in Riyadh without flying in. From USD 900 a month.
@@ -35,7 +36,7 @@ Key facts (updated 2026-12-07):
 - [Egypt](https://www.deskpink.com/abroad/egypt/): Running a Saudi company from Egypt? Get an Ejar-registered business address in Riyadh without travelling. Arabic or English, USD 900 a month, reply within 24 hours.
 
 ## Answers (one question per page, English and Arabic)
-- [All answers](https://www.deskpink.com/answers/): Direct, dated answers to 41 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.
+- [All answers](https://www.deskpink.com/answers/): Direct, dated answers to 45 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.
 
 ### The 90-day rule
 - [What is the 90-day rule for CR activities in Saudi Arabia?](https://www.deskpink.com/answers/what-is-the-90-day-rule/): Every activity on a Saudi Commercial Registration (CR) that needs a licence must be licensed within 90 days of being registered.
@@ -44,6 +45,7 @@ Key facts (updated 2026-12-07):
 - [Can the 90-day licensing deadline be extended?](https://www.deskpink.com/answers/can-the-90-day-deadline-be-extended/): Yes, in principle. The implementing regulations let the registrar extend the period, either on its own or at the trader's request.
 - [Which licence does an office-type CR activity need?](https://www.deskpink.com/answers/which-licence-for-an-office-activity/): In most cases the Balady municipal licence for the premises where you work, issued through the Ministry of Municipalities and Housing's Balady platform.
 - [How do I work out my 90-day licensing deadline?](https://www.deskpink.com/answers/how-to-check-the-90-day-deadline/): Take the date the activity was registered on your CR and add 90 days.
+- [What if a CR activity doesn't need a licence?](https://www.deskpink.com/answers/what-if-a-cr-activity-needs-no-licence/): It is not removed for lacking a licence, but you must be able to prove that you actually practise it.
 
 ### Ejar contracts
 - [What is Ejar in Saudi Arabia?](https://www.deskpink.com/answers/what-is-ejar/): Ejar (ejar.sa) is Saudi Arabia's government platform for registering rental contracts, overseen by the Real Estate General Authority (REGA).
@@ -64,6 +66,8 @@ Key facts (updated 2026-12-07):
 - [Does a Saudi CR still expire?](https://www.deskpink.com/answers/does-a-saudi-cr-expire/): No. Under the Commercial Register Law in force since 3 April 2025, a CR has no expiry date.
 - [What happens if I confirm my CR late?](https://www.deskpink.com/answers/what-if-cr-confirmation-is-late/): You have a 90-day grace period after the confirmation date.
 - [How soon must I update my CR after changing address?](https://www.deskpink.com/answers/update-cr-after-an-address-change/): Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match.
+- [Can I get a Balady licence with a coworking desk or a virtual office?](https://www.deskpink.com/answers/can-i-get-a-balady-licence-with-a-coworking-desk/): Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m².
+- [Is a 7 m² serviced office enough for a Balady licence?](https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/): Only if it is a closed office inside a business incubator.
 
 ### Prices and costs
 - [How much does a Balady-ready office cost in Riyadh?](https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/): At Desk Pink, the Balady-Ready Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter.
@@ -81,6 +85,7 @@ Key facts (updated 2026-12-07):
 - [What is the difference between the Balady-Ready Office and the Dedicated Office?](https://www.deskpink.com/answers/virtual-vs-dedicated-office/): Both give your company an Ejar-registered commercial lease for an office in Riyadh that meets Balady's minimum requirements.
 - [Does Desk Pink file the Balady licence?](https://www.deskpink.com/answers/who-files-the-balady-licence/): No. Desk Pink registers the Ejar contract and provides the premises documents.
 - [How quickly can I get an Ejar address with Desk Pink?](https://www.deskpink.com/answers/how-fast-can-i-get-an-ejar-address/): We reply within 24 hours. The Ejar contract is submitted once you have chosen a plan, sent the five documents, signed and paid the first instalment, and it is registered as soon as your company approves it online.
+- [How do I choose an Ejar office provider in Riyadh?](https://www.deskpink.com/answers/how-to-choose-an-ejar-office-provider-in-riyadh/): Check six things before you pay. The lease is commercial and registered on Ejar in your company's name.
 
 ### Foreign owners and founders abroad
 - [Do I need to be in Saudi Arabia to get an Ejar business address?](https://www.deskpink.com/answers/do-i-need-to-be-in-saudi-arabia/): No. With Desk Pink everything is done remotely: documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online.

@@ -1438,3 +1438,84 @@ No. Saudi government systems accept a commercial lease registered on Ejar, Saudi
 - Desk Pink price: AED 39,663 a year, plus VAT
 
 Sources: Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); SAMA rulebook: GCC companies with a Saudi CR and no investment licence (https://rulebook.sama.gov.sa/en/node/2141)
+
+
+## Can I get a Balady licence with a coworking desk or a virtual office?
+
+URL: https://www.deskpink.com/answers/can-i-get-a-balady-licence-with-a-coworking-desk/
+
+Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m². A hot desk, a shared desk or an address on its own is not one of them, even with an Ejar contract. What counts is the type and area of the office on the lease.
+
+- What Balady licenses: The premises named on your Ejar lease
+- Hot desk or shared desk: Not a licensable office type
+- Address only: Not a licensable office type
+- Smallest closed office: 7 m², inside a business incubator
+- Office in a commercial building: 18 m²
+
+Many virtual office packages in Riyadh are sold for the CR address and the national address. Before you pay for one to get a Balady licence, ask the provider for the office type and the area in square metres, and check both against the Office Requirements.
+
+Desk Pink's Balady-Ready Office is a real office in Riyadh that meets Balady's minimum requirements, with the Ejar contract in your company's name, from SAR 3,375 a month, paid yearly.
+
+Sources: Ministry of Municipalities and Housing: Office Requirements, 1446 AH / 2024 (Arabic PDF) (https://momah.gov.sa/sites/default/files/2024-12/office_rules.pdf); Monsha'at: business incubator, accelerator and shared workspace licences (https://monshaat.gov.sa/en/ep); Al Eqtisadiah, 11 September 2020: Balady licences need an Ejar contract number from 4 October (Arabic) (https://www.aleqt.com/2020/09/11/article_1918616.html)
+
+
+## Is a 7 m² serviced office enough for a Balady licence?
+
+URL: https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/
+
+Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself needs at least 250 m² in an existing building or 450 m² in a standalone one, Monsha'at approval, and at least half its area kept for shared services. Any other office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. Ask the provider which type its office is before you sign.
+
+- 7 m² is allowed for: A closed office inside a business incubator
+- Incubator size: 250 m² in an existing building, 450 m² standalone
+- Incubator approval: Monsha'at
+- Shared services: At least 50% of the incubator's area
+- Any other office in a commercial building: 18 m²
+
+Small rooms of around 7 m² are common in business centres. Whether one works for your licence depends on how the whole centre is licensed, not on the room. Ask for the centre's incubator approval and for the office area written on the Ejar contract.
+
+If the centre is not an approved incubator, the 18 m² minimum applies, and a 7 m² room will not pass.
+
+Sources: Ministry of Municipalities and Housing: Office Requirements, 1446 AH / 2024 (Arabic PDF) (https://momah.gov.sa/sites/default/files/2024-12/office_rules.pdf); Monsha'at: business incubator, accelerator and shared workspace licences (https://monshaat.gov.sa/en/ep); Balady, the municipal services platform (https://balady.gov.sa/)
+
+
+## How do I choose an Ejar office provider in Riyadh?
+
+URL: https://www.deskpink.com/answers/how-to-choose-an-ejar-office-provider-in-riyadh/
+
+Check six things before you pay. The lease is commercial and registered on Ejar in your company's name. The office type and area meet Balady's minimums: 18 m² in a commercial building, or 7 m² inside an approved business incubator. The premises documents work for the national address. The price states VAT and any Ejar or government fees. The term and renewal fit your CR plans. And the exit terms are in writing. A low monthly price that fails one of these can cost you the activity under the 90-day rule.
+
+- Lease: Commercial, on Ejar, in your company's name
+- Office: Type and area that meet Balady's minimums
+- Address: Premises documents for the national address
+- Price: VAT and fees stated in writing
+- Term: Fits your CR and licence renewals
+- Exit: Cancellation terms in writing
+
+How Desk Pink's Balady-Ready Office answers each check:
+
+- An Ejar contract in your company's name, which you approve online.
+- A real office in Riyadh that meets Balady's minimum requirements. Ask us for the office type and area before you pay.
+- Premises documents for Balady and the national address.
+- SAR 40,500 a year or SAR 10,650 a quarter, excluding 15% VAT. Government fees are separate.
+- Twelve months from the day the Ejar contract is registered, renewing each year unless either side gives 60 days' written notice before the year ends.
+- Cancel any time in writing: the fee to date plus a fixed fee of SAR 7,500 or SAR 13,500 depending on the plan, plus VAT.
+
+Sources: Ministry of Municipalities and Housing: Office Requirements, 1446 AH / 2024 (Arabic PDF) (https://momah.gov.sa/sites/default/files/2024-12/office_rules.pdf); Ejar, the Saudi rental contracts platform (https://www.ejar.sa/); Al Eqtisadiah, 11 September 2020: Balady licences need an Ejar contract number from 4 October (Arabic) (https://www.aleqt.com/2020/09/11/article_1918616.html); Saudi Post (SPL): national address (https://splonline.com.sa/en/national-address-1/)
+
+
+## What if a CR activity doesn't need a licence?
+
+URL: https://www.deskpink.com/answers/what-if-a-cr-activity-needs-no-licence/
+
+It is not removed for lacking a licence, but you must be able to prove that you actually practise it. The Ministry of Commerce said on 2 November 2026 that, under Article 4 of the Commercial Register Law implementing regulations, the registration of an activity can be cancelled if the required licence is not issued within 90 days, or if the trader cannot provide proof of practising an activity that needs no licence. Check each activity on the Saudi Business Center to see which group it falls in.
+
+- Activity that needs a licence: Licence within 90 days of registering it
+- Activity that needs no licence: Proof that you practise it
+- If neither: The activity's registration can be cancelled
+- Legal basis: Article 4, Commercial Register Law implementing regulations
+
+The Ministry's statement does not list which documents count as proof. Keep records that show the activity is running, and check with the Ministry of Commerce what it accepts for your case.
+
+For office activities that do need a licence, that licence is usually Balady, and Balady needs a commercial lease registered on Ejar.
+
+Sources: Saudi Gazette, 2 November 2026: Commerce Ministry warns businesses of licence cancellation after 90 days (https://saudigazette.com.sa/article/665925/saudi-arabia/commerce-ministry-warns-businesses-of-license-cancellation-after-90-days); Okaz: Ministry of Commerce warning on licensing activities within 90 days (Arabic and English) (https://okaz.com.sa/economy/na/2273455); Saudi Business Center (https://business.sa/)

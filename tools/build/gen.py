@@ -121,7 +121,7 @@ def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your compan
     return f'''
 <form class="lead-form {layout}" id="{fid}" data-form novalidate>
   <div class="fh"><div><h3>{title}</h3><p>{sub}</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
-  <div class="field"><label for="{fid}-cr">{id_label}</label><input id="{fid}-cr" name="cr" autocomplete="off" placeholder="{id_ph}" required><div class="err">Add your {id_label[0].lower() + id_label[1:]}.</div></div>
+  <div class="field"><label for="{fid}-cr">{id_label}</label><input id="{fid}-cr" name="cr" autocomplete="off" placeholder="{id_ph}" required><div class="err">Add your {id_label if id_label[1:2].isupper() else id_label[0].lower() + id_label[1:]}.</div></div>
   <div class="field combo" data-combo>
     <label for="{fid}-act">Your activity</label>
     <div class="combo-box"><input id="{fid}-act" name="activity" role="combobox" aria-expanded="false" aria-controls="{fid}-list" aria-autocomplete="list" autocomplete="off" placeholder="Search or choose an activity" required>{CHEV}</div>
@@ -172,7 +172,7 @@ def footer(region, base):
       <div><h4>Desk Pink Saudi Arabia</h4><ul>{sa_links}</ul></div>
       <div><h4>Guides</h4><ul>{guide_links}</ul></div>
       <div><h4>Regions</h4><ul>{reg_li("sa")}{reg_li("uae")}{reg_li("global")}</ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Riyadh, Saudi Arabia</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Riyadh, Saudi Arabia</li><li><a href="{H(base, "about/")}">About Desk Pink</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Balady-ready office Riyadh · Ejar-registered office · CR business address</span></div>
   </div>

@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/
 Updated 2026-12-07
 
-41 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
+45 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
 
 ## The 90-day rule
 
@@ -24,6 +24,9 @@ In most cases the Balady municipal licence for the premises where you work, issu
 
 **[How do I work out my 90-day licensing deadline?](https://www.deskpink.com/answers/how-to-check-the-90-day-deadline/)**
 Take the date the activity was registered on your CR and add 90 days. That is the last day to hold the licence. Desk Pink's free 90-day calculator does the sum and shows the days left. If the date is close, start the Ejar lease now, because Balady will not issue the municipal licence without an Ejar contract number.
+
+**[What if a CR activity doesn't need a licence?](https://www.deskpink.com/answers/what-if-a-cr-activity-needs-no-licence/)**
+It is not removed for lacking a licence, but you must be able to prove that you actually practise it. The Ministry of Commerce said on 2 November 2026 that, under Article 4 of the Commercial Register Law implementing regulations, the registration of an activity can be cancelled if the required licence is not issued within 90 days, or if the trader cannot provide proof of practising an activity that needs no licence. Check each activity on the Saudi Business Center to see which group it falls in.
 
 ## Ejar contracts
 
@@ -77,6 +80,12 @@ You have a 90-day grace period after the confirmation date. After that the CR is
 **[How soon must I update my CR after changing address?](https://www.deskpink.com/answers/update-cr-after-an-address-change/)**
 Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match. If you are moving to a Balady-ready office, the new contract gives your licensing provider the documents to do this.
 
+**[Can I get a Balady licence with a coworking desk or a virtual office?](https://www.deskpink.com/answers/can-i-get-a-balady-licence-with-a-coworking-desk/)**
+Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m². A hot desk, a shared desk or an address on its own is not one of them, even with an Ejar contract. What counts is the type and area of the office on the lease.
+
+**[Is a 7 m² serviced office enough for a Balady licence?](https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/)**
+Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself needs at least 250 m² in an existing building or 450 m² in a standalone one, Monsha'at approval, and at least half its area kept for shared services. Any other office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. Ask the provider which type its office is before you sign.
+
 ## Prices and costs
 
 **[How much does a Balady-ready office cost in Riyadh?](https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/)**
@@ -119,6 +128,9 @@ No. Desk Pink registers the Ejar contract and provides the premises documents. Y
 
 **[How quickly can I get an Ejar address with Desk Pink?](https://www.deskpink.com/answers/how-fast-can-i-get-an-ejar-address/)**
 We reply within 24 hours. The Ejar contract is submitted once you have chosen a plan, sent the five documents, signed and paid the first instalment, and it is registered as soon as your company approves it online. Having the documents ready is what speeds it up most.
+
+**[How do I choose an Ejar office provider in Riyadh?](https://www.deskpink.com/answers/how-to-choose-an-ejar-office-provider-in-riyadh/)**
+Check six things before you pay. The lease is commercial and registered on Ejar in your company's name. The office type and area meet Balady's minimums: 18 m² in a commercial building, or 7 m² inside an approved business incubator. The premises documents work for the national address. The price states VAT and any Ejar or government fees. The term and renewal fit your CR plans. And the exit terms are in writing. A low monthly price that fails one of these can cost you the activity under the 90-day rule.
 
 ## Foreign owners and founders abroad
 

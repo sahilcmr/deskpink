@@ -11,6 +11,7 @@
   "glossary/",
   "guides/",
   "privacy/",
+  "about/",
   "answers/",
   "answers/what-is-the-90-day-rule/",
   "answers/what-happens-after-90-days/",
@@ -52,7 +53,11 @@
   "answers/what-is-a-misa-licence/",
   "answers/do-gcc-companies-need-a-misa-licence/",
   "answers/apostille-for-saudi-arabia/",
-  "answers/can-a-uae-company-use-ejari-in-saudi/"
+  "answers/can-a-uae-company-use-ejari-in-saudi/",
+  "answers/can-i-get-a-balady-licence-with-a-coworking-desk/",
+  "answers/is-a-small-serviced-office-enough-for-balady/",
+  "answers/how-to-choose-an-ejar-office-provider-in-riyadh/",
+  "answers/what-if-a-cr-activity-needs-no-licence/"
  ],
  "pages": [
   {
@@ -144,6 +149,14 @@
    "prio": "0.2"
   },
   {
+   "path": "about/",
+   "title": "About Desk Pink | Balady-ready offices with Ejar contracts",
+   "desc": "Desk Pink gives companies a real office in Riyadh that meets Balady's minimum requirements, with an Ejar contract in the company's name. What we do, prices and how we write our guides.",
+   "ar": true,
+   "kind": "about",
+   "prio": "0.6"
+  },
+  {
    "path": "abroad/",
    "title": "Saudi Ejar Business Address for Companies Run from Abroad | Desk Pink",
    "desc": "Run your Saudi company from the UK, UAE, US, India, Pakistan or Egypt? Get an Ejar-registered business address in Riyadh without flying in. From USD 900 a month.",
@@ -202,7 +215,7 @@
   {
    "path": "answers/",
    "title": "Ejar, CR and Balady Questions Answered (2026) | Desk Pink",
-   "desc": "Direct, dated answers to 41 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
+   "desc": "Direct, dated answers to 45 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.",
    "ar": true,
    "kind": "answers",
    "prio": "0.9"
@@ -531,6 +544,38 @@
    "path": "answers/can-a-uae-company-use-ejari-in-saudi/",
    "title": "Can a UAE company use its Dubai office or Ejari for its Saudi CR? | Desk Pink",
    "desc": "No. Saudi government systems accept a commercial lease registered on Ejar, Saudi Arabia's platform, or a Saudi title deed. A Dubai Ejari certificate or a UAE…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/can-i-get-a-balady-licence-with-a-coworking-desk/",
+   "title": "Can I get a Balady licence with a coworking desk or a virtual office? | Desk Pink",
+   "desc": "Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/is-a-small-serviced-office-enough-for-balady/",
+   "title": "Is a 7 m² serviced office enough for a Balady licence? | Desk Pink",
+   "desc": "Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/how-to-choose-an-ejar-office-provider-in-riyadh/",
+   "title": "How do I choose an Ejar office provider in Riyadh? | Desk Pink",
+   "desc": "Check six things before you pay. The lease is commercial and registered on Ejar in your company's name. The office type and area meet Balady's minimums: 18…",
+   "ar": true,
+   "kind": "answer",
+   "prio": "0.7"
+  },
+  {
+   "path": "answers/what-if-a-cr-activity-needs-no-licence/",
+   "title": "What if a CR activity doesn't need a licence? | Desk Pink",
+   "desc": "It is not removed for lacking a licence, but you must be able to prove that you actually practise it. The Ministry of Commerce said on 2 November 2026 that…",
    "ar": true,
    "kind": "answer",
    "prio": "0.7"
