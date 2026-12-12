@@ -13,7 +13,7 @@ GR = "#38363D"
 SITE = "https://www.deskpink.com/"
 WA = "966556151249"
 PHONE = "+966 55 615 1249"
-EMAIL = "ksa@deskpink.com"
+EMAIL = "sales@deskpink.com"
 NAME = "Anastasia Minakova"
 
 def ic(n, s=22, c=GR, accent=PINK): return icon(n, s, c, 1.4, accent=accent)
@@ -152,7 +152,10 @@ WA_FLOAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "guides/90-day-activity-licence-rule/"), ("National address", "guides/national-address/"), ("CR annual confirmation", "guides/cr-annual-confirmation/"),
                ("Balady licence", "guides/balady-licence/"), ("Ready office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
 
-def footer(region, base):
+MBAR_WA = f'<div class="mbar wa-first"><a class="btn wa" href="#" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}WhatsApp us</a><a class="btn ghost" href="#start" data-go="#start">Start now</a></div>'
+
+def footer(region, base, wa_first=False):
+    mbar = MBAR_WA if wa_first else f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>'
     def reg_li(k):
         n, p = REG[k]
         soon = "" if k == "sa" else '<span class="soon">enquiries</span>'
@@ -178,7 +181,7 @@ def footer(region, base):
   </div>
 </footer>
 <a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>
-<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>
+{mbar}
 <script src="{base}assets/js/config.js"></script>
 <script src="{base}assets/js/activities.js"></script>
 <script src="{base}assets/js/site.js" defer></script>

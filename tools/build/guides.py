@@ -8,7 +8,8 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
-from gen import head, header, footer, lead_form, final, H, ARROW, SITE, ORG, PHONE, EMAIL
+from gen import head, header, footer, lead_form, final, H, ARROW, SITE, ORG, PHONE, EMAIL, WA, WA_FLOAT
+from urllib.parse import quote
 from content_guides import GUIDES, S, UPDATED, PUBLISHED, MODIFIED, L
 from content_extra import GLOSSARY, GUIDES_INDEX, ABROAD, COUNTRIES
 from content_answers import ANSWERS, BY_SLUG as ANS, CLUSTERS, CLUSTER, HUB, GUIDE_ANSWERS
@@ -151,19 +152,19 @@ def aside(base):
     return f'''<aside class="doc-side">{lead_form("start", "stack", "CR or MISA number", "e.g. 7012345678")}
 <div class="side-price"><div><b>SAR 3,375</b>a month, paid yearly</div><a href="{H(base)}#prices">See prices</a></div></aside>'''
 
-def hero_html(base, crumbs, eyebrow, h1a, h1b, short, extra_top=""):
+def hero_html(base, crumbs, eyebrow, h1a, h1b, short, extra_top="", cta=""):
     return f'''
 <section class="doc-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">{crumbs_html(base, crumbs)}</nav>
 {extra_top}<span class="eyebrow">{eyebrow}</span>
 <h1>{h1a}<br><span class="soft">{h1b}</span></h1>
-<div class="answer"><span class="answer-k">Short answer</span><p>{short}</p></div>
+<div class="answer"><span class="answer-k">Short answer</span><p>{short}</p></div>{cta}
 <p class="meta"><span>{P(UPDATED)}</span><span aria-hidden="true">·</span><span>Desk Pink</span></p>
 </div></section>'''
 
 def card(base, href, title, blurb, flag=None):
     fl = f'<img src="{base}assets/img/flag-{flag}.svg" alt="" width="32" height="32">' if flag else ""
-    return f'''<a class="rel-card{" flag" if flag else ""}" href="{H(base, href)}"><div><h3>{fl}{title}</h3><p>{blurb}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
+    return f'''<a class="rel-card{" has-flag" if flag else ""}" href="{H(base, href)}"><div><h3>{fl}{title}</h3><p>{blurb}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
 
 BY_PATH = {g["path"]: g for g in GUIDES}
 BY_PATH[GLOSSARY["path"]] = GLOSSARY
@@ -204,7 +205,7 @@ def first_sentence(a):
     en, ar = a["a"]
     return P((cut(en), cut(ar)))
 
-def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90."), md=True):
+def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90."), md=True, wa_first=False):
     pairs = [("en", path), ("ar", "ar/" + path), ("x-default", path)] if has_ar else []
     ld = {"@context": "https://schema.org", "@graph": graph}
     meta = f'\n<meta property="article:published_time" content="{PUBLISHED}">\n<meta property="article:modified_time" content="{MODIFIED}">'
@@ -213,7 +214,7 @@ def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=
     html += header("sa", base, nav(base), path if has_ar else "")
     html += content
     html += final("start-2", "CR or MISA number", "e.g. 7012345678", base, final_title[0], final_title[1], num="")
-    html += footer("sa", base)
+    html += footer("sa", base, wa_first=wa_first)
     write(path, html)
     if has_ar: AR_PATHS.append(path)
     return html
@@ -374,7 +375,7 @@ PRIVACY = {
                     "نسأل الزوار في أوروبا أولاً، ويمكن لأي شخص مسح ملفات تعريف الارتباط من متصفحه لإعادة الاختيار.")),
         ]},
         {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
-            ("p", L("Questions about your data: ksa@deskpink.com", "للاستفسار عن بياناتك: ksa@deskpink.com")),
+            ("p", L("Questions about your data: sales@deskpink.com", "للاستفسار عن بياناتك: sales@deskpink.com")),
         ]},
     ],
 }
@@ -433,12 +434,12 @@ ABOUT = {
         {"id": "guides", "h2": L("How we write our guides", "كيف نكتب أدلتنا"), "body": [
             ("p", L("Our guides and answers explain Saudi rules on the CR, Ejar, Balady and the national address. Each one links to its sources, such as the Ministry of Commerce, the Ministry of Municipalities and Housing, Ejar, Balady and Saudi newspapers, and shows the date it was last checked.",
                     "تشرح أدلتنا وإجاباتنا الأنظمة السعودية الخاصة بالسجل التجاري وإيجار وبلدي والعنوان الوطني، وكل منها يربط بمصادره، مثل وزارة التجارة ووزارة البلديات والإسكان وإيجار وبلدي والصحف السعودية، ويُظهر تاريخ آخر مراجعة.")),
-            ("p", L("They are general information, not legal advice. Rules change, so check the official source for your case. If you spot something out of date, email ksa@deskpink.com and we will correct it.",
-                    "وهي معلومات عامة وليست استشارة قانونية. والأنظمة تتغير، فتحقق من المصدر الرسمي لحالتك. وإذا لاحظت معلومة قديمة فراسلنا على ksa@deskpink.com وسنصححها.")),
+            ("p", L("They are general information, not legal advice. Rules change, so check the official source for your case. If you spot something out of date, email sales@deskpink.com and we will correct it.",
+                    "وهي معلومات عامة وليست استشارة قانونية. والأنظمة تتغير، فتحقق من المصدر الرسمي لحالتك. وإذا لاحظت معلومة قديمة فراسلنا على sales@deskpink.com وسنصححها.")),
         ]},
         {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
             ("ul", [L("WhatsApp: +966 55 615 1249", "واتساب: +966 55 615 1249"),
-                    L("Email: ksa@deskpink.com", "البريد الإلكتروني: ksa@deskpink.com"),
+                    L("Email: sales@deskpink.com", "البريد الإلكتروني: sales@deskpink.com"),
                     L("Riyadh, Saudi Arabia", "الرياض، المملكة العربية السعودية")]),
         ]},
     ],
@@ -476,8 +477,14 @@ WHY_ABROAD = [
 COUNTRY_FLAGS = {"uk": "gb", "uae": "ae", "usa": "us", "india": "in", "pakistan": "pk", "egypt": "eg"}
 COUNTRY_TITLE = {"uk": "United Kingdom", "uae": "United Arab Emirates", "usa": "United States", "india": "India", "pakistan": "Pakistan", "egypt": "Egypt"}
 
+def wa_cta(where):
+    """Big WhatsApp button for the founders-abroad pages, with a ready-written message."""
+    msg = f"Hello Desk Pink, my Saudi company (CR) is run from {where}. I'd like a Riyadh office with an Ejar contract for Balady."
+    return (f'<div class="wa-cta" data-wa-page-msg="{msg}"><a class="btn wa" href="https://wa.me/{WA}?text={quote(msg)}" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}Chat with us on WhatsApp</a>'
+            f'<p><b>{PHONE}</b><span>We reply within 24 hours, in English or Arabic. Nothing to pay yet.</span></p></div>')
+
 def abroad_nav_cards(base, skip=None):
-    return "".join(f'''<a class="rel-card flag" href="{H(base, "abroad/" + c["code"] + "/")}"><div><h3><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="32" height="32">{COUNTRY_TITLE[c["code"]]}</h3><p>{c["time"][0]}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
+    return "".join(f'''<a class="rel-card has-flag" href="{H(base, "abroad/" + c["code"] + "/")}"><div><h3><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="32" height="32">{COUNTRY_TITLE[c["code"]]}</h3><p>{c["time"][0]}</p></div><span class="go">Read the guide {ARROW}</span></a>'''
                    for c in COUNTRIES if c["code"] != skip)
 
 def build_country(c):
@@ -500,7 +507,7 @@ def build_country(c):
     srcs = ["gazette_90", "ejar", "balady", "misa", "hcch"] + (["sama_gcc"] if c["code"] == "uae" else [])
     flags = f'<div class="cflags"><img src="{base}assets/img/flag-{c["flag"]}.svg" alt="" width="44" height="44">{ARROW}<img src="{base}assets/img/flag-sa.svg" alt="" width="44" height="44"></div>'
     secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{s["h2"]}</h2>{body_items(s["body"])}</section>' for s in sections)
-    content = hero_html(base, crumbs, f"For founders in {c['name']}", "Running your Saudi company", f"from {c['name']}?", short, flags) + f'''
+    content = hero_html(base, crumbs, f"For founders in {c['name']}", "Running your Saudi company", f"from {c['name']}?", short, flags, wa_cta(c["name"])) + f'''
 <section class="doc"><div class="wrap doc-grid">
 <article class="prose">{facts_html(facts, "At a glance")}{toc_html(sections)}{secs}
 <section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(faq)}</div></section>
@@ -511,7 +518,7 @@ def build_country(c):
     pg = {"title": c["title"], "desc": c["desc"], "og": f"abroad-{c['code']}"}
     graph = [article_ld(pg, path), ORG, crumbs_ld(crumbs, path), faq_ld(faq, path),
              {"@type": "HowTo", "@id": SITE + path + "#howto", "name": f"How to get a Saudi Ejar address from {c['name']}", "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(STEPS_ABROAD)]}]
-    page_shell(path, c["title"], c["desc"], pg["og"], graph, False, content, base, ("Start your Saudi address", f"from {c['name']}."))
+    page_shell(path, c["title"], c["desc"], pg["og"], graph, False, content, base, ("Start your Saudi address", f"from {c['name']}."), wa_first=True)
     REGISTRY.append({"path": path, "title": c["title"], "desc": c["desc"], "ar": False, "kind": "country", "data": c, "short": short, "facts": facts, "sections": sections, "faq": faq, "prio": "0.7"})
 
 def build_abroad():
@@ -532,7 +539,7 @@ def build_abroad():
            ("Which documents need an apostille?", "Saudi Arabia joined the Apostille Convention from 7 December 2022. Documents from other member countries, such as the UK, the US, India and Pakistan, can be apostilled. Documents from non-members, such as the UAE and Egypt, go through consular legalisation."),
            ("Is Ejar the same as Ejari in Dubai?", "No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate system in Dubai and does not count in Saudi Arabia.")]
     secs = "".join(f'<section class="sec" id="{s["id"]}"><h2>{s["h2"]}</h2>{body_items(s["body"])}</section>' for s in sections)
-    content = hero_html(base, crumbs, g["eyebrow"], g["h1a"], g["h1b"], g["short"]) + f'''
+    content = hero_html(base, crumbs, g["eyebrow"], g["h1a"], g["h1b"], g["short"], cta=wa_cta("abroad")) + f'''
 <section class="doc"><div class="wrap doc-grid">
 <article class="prose">{toc_html(sections)}{secs}
 <section class="sec" id="faq"><h2>Questions</h2><div class="qa">{faq_html(faq)}</div></section>
@@ -541,7 +548,7 @@ def build_abroad():
 </div></section>'''
     pg = {"title": g["title"], "desc": g["desc"], "og": "abroad"}
     graph = [article_ld(pg, path), ORG, crumbs_ld(crumbs, path), faq_ld(faq, path)]
-    page_shell(path, g["title"], g["desc"], "abroad", graph, False, content, base, ("Get your Saudi address", "from anywhere."))
+    page_shell(path, g["title"], g["desc"], "abroad", graph, False, content, base, ("Get your Saudi address", "from anywhere."), wa_first=True)
     REGISTRY.append({"path": path, "title": g["title"], "desc": g["desc"], "ar": False, "kind": "abroad", "short": g["short"], "sections": sections, "faq": faq, "prio": "0.8"})
 
 if __name__ == "__main__":

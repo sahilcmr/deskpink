@@ -529,7 +529,8 @@
     $$("[data-form], .hero").forEach(el => mo.observe(el));
     addEventListener("scroll", () => { mbar.classList.toggle("show", seen.size === 0 && scrollY > 400); body.classList.toggle("mbar-on", mbar.classList.contains("show")); }, { passive: true });
   }
-  $$("[data-wa-direct]").forEach(a => a.href = waUrl([TOPIC === "solutions" ? T.waQSol : T.waQ(REGION_NAME)].concat(trailer()).join("\n")));
+  const pageMsgEl = $("[data-wa-page-msg]"), pageMsg = pageMsgEl ? pageMsgEl.dataset.waPageMsg : "";
+  $$("[data-wa-direct]").forEach(a => a.href = waUrl([a.dataset.waMsg || pageMsg || (TOPIC === "solutions" ? T.waQSol : T.waQ(REGION_NAME))].concat(trailer()).join("\n")));
 
   /* 15. 90-day activity licence calculator (guide page) */
   $$("[data-ninety]").forEach(box => {

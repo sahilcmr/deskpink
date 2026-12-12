@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, nothing to install
 **Answers hub (English and Arabic):** `/answers/` plus 41 question pages at `/answers/<question>/`, grouped into six topics. Each opens with a short, dated answer, key facts, the price, related questions and official sources. Text lives in `tools/build/answers_1.py`, `answers_2.py` and `answers_3.py`; topics and the "Quick answers" shown on each guide are in `tools/build/content_answers.py`.
 
 **Founders abroad (English):** `/abroad/` plus `/abroad/uk/`, `/abroad/uae/`, `/abroad/usa/`, `/abroad/india/`, `/abroad/pakistan/`, `/abroad/egypt/`.
+Each of these pages has a large green WhatsApp button under the short answer and a WhatsApp-first bar on phones, with a ready-written message about a Riyadh office for a Saudi CR run from abroad (`wa_cta()` in `tools/build/guides.py`; any link can set its own message with `data-wa-msg`).
 
 **AI search and search engines:** `llms.txt` and `llms-full.txt` (plain-text summaries for AI assistants), `robots.txt` (all crawlers, including AI search bots, allowed), `sitemap.xml` (every page with its Arabic twin), structured data on every page (organisation, service and prices, articles, FAQs, how-to steps, breadcrumbs), share images in `assets/og/`, and an IndexNow key file at the root. Every guide and answer also has a Markdown copy for AI readers: add `.md` to the address without the final slash (for example `/answers/what-is-ejar.md`), linked from each page's head.
 

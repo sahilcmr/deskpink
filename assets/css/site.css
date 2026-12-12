@@ -708,8 +708,8 @@ html[dir=rtl] .phone select{font-size:14.5px;padding-left:34px;padding-right:10p
 .rel-card p{font-size:14.5px;line-height:1.5;color:var(--muted);margin-top:8px}
 .rel-card .go{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:var(--ink)}
 .rel-card .go .arr{width:16px;height:16px}
-.rel-card.flag h3{display:flex;align-items:center;gap:12px}
-.rel-card.flag img{width:32px;height:32px;border-radius:50%}
+.rel-card.has-flag h3{display:flex;align-items:center;gap:12px}
+.rel-card.has-flag img{flex:none;width:32px;height:32px;border-radius:50%}
 dl.terms{display:block;margin-top:28px;border-top:1px solid var(--stone)}
 dl.terms>div{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:100px}
 dl.terms dt{font-family:var(--display);font-size:19px;font-weight:500;color:var(--ink);line-height:1.3}
@@ -793,3 +793,16 @@ html[dir=rtl] .oc-out{border-left:0;border-right:4px solid rgba(255,255,255,.25)
 .oc-out b{display:block;font-family:var(--display);font-size:19px;font-weight:500;line-height:1.35}
 .oc-out p{margin:8px 0 0;font-size:14.5px;color:rgba(255,255,255,.75)}
 .oc-out.ok{border-color:#7FD3A5}.oc-out.bad{border-color:#F29BBD}
+
+/* WhatsApp call to action (founders-abroad pages) */
+.btn.wa{background:#168A45;color:#fff;box-shadow:0 14px 30px -14px rgba(22,138,69,.7)}
+.btn.wa:hover{background:#127A3C}
+.btn.wa svg{flex:none}
+.wa-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:22px;max-width:880px}
+.wa-cta .btn{height:58px;padding:0 28px;font-size:16.5px;font-weight:600}
+.wa-cta p{display:flex;flex-direction:column;gap:2px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.wa-cta p b{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.mbar.wa-first .btn.wa{flex:1.5;gap:8px}
+.mbar.wa-first .btn.ghost{flex:1}
+@media(max-width:560px){.wa-cta .btn{width:100%}.wa-cta p{width:100%;text-align:center}}
+html[dir=rtl] .wa-cta p{text-align:right}
