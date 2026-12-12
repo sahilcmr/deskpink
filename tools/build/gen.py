@@ -11,8 +11,8 @@ from dots import ksa, logo_dots, PINK
 OUT = ROOT
 GR = "#38363D"
 SITE = "https://www.deskpink.com/"
-WA = "971502964567"
-PHONE = "+971 50 296 4567"
+WA = "966556151249"
+PHONE = "+966 55 615 1249"
 EMAIL = "ksa@deskpink.com"
 NAME = "Anastasia Minakova"
 

@@ -12,7 +12,7 @@ Updated 2026-12-07
 - Price: SAR 3,375 a month, paid yearly: exactly USD 900 a month or USD 10,800 a year, plus VAT, because the riyal is pegged at 3.75 to the dollar.
 - Ownership route: US owners normally hold a MISA investment licence for their Saudi company before the CR.
 - Reply time: Within 24 hours, in English or Arabic
-- WhatsApp: +971 50 296 4567
+- WhatsApp: +966 55 615 1249
 
 ## Why your Saudi company needs an Ejar address now
 

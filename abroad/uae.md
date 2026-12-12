@@ -12,7 +12,7 @@ Updated 2026-12-07
 - Price: SAR 3,375 a month, paid yearly: about AED 3,305 a month or AED 39,663 a year, plus VAT. Both currencies are pegged to the US dollar, so this barely moves.
 - Ownership route: Citizens of GCC countries, including Emiratis, are generally treated like Saudis for commercial ownership and can usually register directly with the Ministry of Commerce without a MISA licence. Expatriate owners based in the UAE normally need a MISA investment licence.
 - Reply time: Within 24 hours, in English or Arabic
-- WhatsApp: +971 50 296 4567
+- WhatsApp: +966 55 615 1249
 
 ## Why your Saudi company needs an Ejar address now
 

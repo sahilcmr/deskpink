@@ -45,7 +45,7 @@ AR = {
 "UAE": "الإمارات",
 "enquiries": "استفسارات",
 "Contact": "تواصل معنا",
-"WhatsApp +971 50 296 4567": "واتساب +971 50 296 4567",
+"WhatsApp +966 55 615 1249": "واتساب +966 55 615 1249",
 "© 2026 Desk Pink · deskpink.com": "© 2026 ديسك بينك · deskpink.com",
 "Balady-ready office Riyadh · Ejar-registered office · CR business address": "مكتب جاهز لبلدي الرياض · مكتب موثّق في إيجار · عنوان للسجل التجاري",
 "WhatsApp us": "راسلنا على واتساب",

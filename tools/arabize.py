@@ -19,7 +19,7 @@ SKIP_KEYS = {"@type", "@id", "url", "cssSelector", "citation", "image", "logo", 
              "contactType", "contactOption", "availableLanguage", "unitText", "addressRegion", "datePublished", "dateModified", "mainEntityOfPage",
              "item", "inDefinedTermSet", "valueAddedTaxIncluded", "inLanguage", "isAccessibleForFree", "areaServed", "serviceType"}
 ATTRS = ("alt", "aria-label", "placeholder", "title", "data-need", "data-v", "data-name", "data-empty")
-PHONE = "+971 50 296 4567"
+PHONE = "+966 55 615 1249"
 missing = {}
 
 def norm(t): return re.sub(r"\s+", " ", t).strip()

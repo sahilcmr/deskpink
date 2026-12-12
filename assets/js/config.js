@@ -2,7 +2,7 @@
    Change a value, save the file, and the site uses it. There is no build step. */
 window.DESK_PINK = {
   // WhatsApp number that receives "Start now" enquiries. Digits only, with the country code.
-  whatsapp: "971502964567",
+  whatsapp: "966556151249",
 
   // Email used by the "Email instead" button.
   email: "ksa@deskpink.com",
