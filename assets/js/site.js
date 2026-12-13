@@ -725,6 +725,8 @@
     if (matchMedia("(max-width: 860px)").matches && h > 0 && maxY / h > .5 && lastY - y > 140) openModal("scroll_back");
     lastY = y;
   }, { passive: true });
+  // Arriving from an ad: show the code straight away, so the ad's offer is visible on landing
+  try { const q = new URLSearchParams(location.search); if (q.get("gclid") || q.get("gbraid") || q.get("wbraid") || /google|cpc|paid/i.test(q.get("utm_medium") || "")) reveal("ad"); } catch (e) {}
   chips();
 
   /* 22. CR calculator: email reminder 30 days before the confirmation is due */
