@@ -165,3 +165,13 @@ Flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT licence). Acti
 ## Brand guidelines page
 
 `/brandguidelines/` is the public copy of the Desk Pink brand and document style guide. It is a single self-contained HTML file, built outside this repo by the docs pack (`docs/build_guide.py` with `DP_PUBLIC=1`, which leaves out internal references) and copied to `brandguidelines/index.html`. The site build does not touch it. It is in the sitemap and open to search engines.
+
+## Email enquiries, personal offer and ad tracking (14 December 2026)
+
+- **`/api/enquiry`** (`api/enquiry.js`) emails every email-form enquiry to sales@deskpink.com, with the visitor as reply-to, and sends the visitor a short copy. It also emails a copy of each WhatsApp "Start now" lead. It needs two Vercel environment variables: `ZOHO_SMTP_USER` (sales@deskpink.com) and `ZOHO_SMTP_PASS` (a Zoho app password). Until they exist, the forms open the visitor's own email app with the same details.
+- **Email option:** every "Start now" form has "Prefer email? Get the details by email".
+- **UK page:** `/uk/` is an email-first landing page for the UK Google Ads campaign (not indexed). Built by `build_uk()` in `tools/build/guides.py`.
+- **Personal offer:** each visitor gets a code (`DP-` plus 4 digits) worth an extra 10% off the first year, valid 7 days from their first visit. It appears once they engage, or once (every 3 days) as they are about to leave, and is added to their WhatsApp or email message.
+- **Tracking:** Google Ads click IDs (`gclid`, `gbraid`, `wbraid`) and UTM tags are kept for 90 days and sent with each enquiry; every message ends with `Ref: DP-xxxx`. New events: `offer_view`, `offer_claim`, `email_option_open`, `reminder_signup`.
+- **Ad headlines:** `/?h=ejar`, `balady`, `90day`, `address` or `virtual` swaps the homepage headline to match the ad.
+- **Legal line:** Unwan Corp Company, Saudi CR 7055719954, DotGo Space, near Kingdom Tower, Olaya Street, Riyadh 12214, in every footer, on About and on Privacy.

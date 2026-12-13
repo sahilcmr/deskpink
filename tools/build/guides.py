@@ -367,14 +367,20 @@ PRIVACY = {
         {"id": "send", "h2": L("What you send us", "ما ترسله إلينا"), "body": [
             ("p", L("The forms on this site prepare a WhatsApp message or an email with your details. Nothing is sent until you press send in WhatsApp or your email app. We use those details only to reply and to prepare your contract.",
                     "تجهّز النماذج في هذا الموقع رسالة واتساب أو بريداً إلكترونياً ببياناتك، ولا يُرسل شيء حتى تضغط إرسال في واتساب أو تطبيق البريد. ونستخدم هذه البيانات فقط للرد عليك وتجهيز عقدك.")),
+            ("p", L("If you ask us to reply by email, the details you type (your email, CR or MISA number, activity and any date you enter) are sent straight to sales@deskpink.com, and we email you a copy. We keep them only as long as we need to reply and to prepare your contract. To have them deleted, email sales@deskpink.com.",
+                    "إذا طلبت الرد بالبريد الإلكتروني، تُرسل البيانات التي تكتبها (بريدك ورقم السجل التجاري أو ميسا والنشاط وأي تاريخ تدخله) مباشرة إلى sales@deskpink.com، ونرسل لك نسخة منها. ونحتفظ بها فقط للمدة اللازمة للرد عليك وتجهيز عقدك، ولحذفها راسلنا على sales@deskpink.com.")),
         ]},
         {"id": "analytics", "h2": L("Analytics", "التحليلات"), "body": [
             ("p", L("We use Google Analytics, Microsoft Clarity and Vercel Web Analytics to count visits, see which pages help, and find what is hard to use. Clarity can record anonymised clicks and scrolling. These tools may set cookies.",
                     "نستخدم Google Analytics وMicrosoft Clarity وVercel Web Analytics لعدّ الزيارات ومعرفة الصفحات المفيدة واكتشاف ما يصعب استخدامه، وقد يسجّل Clarity النقرات والتمرير دون هوية. وقد تضع هذه الأدوات ملفات تعريف ارتباط.")),
+            ("p", L("We run Google Ads. When you arrive from an ad, we keep the ad's click reference with your enquiry so we know which ads help people, and Google Ads may set cookies to measure this.",
+                    "نعلن عبر إعلانات Google، وعندما تصل من إعلان نحتفظ بمرجع النقرة مع استفسارك لنعرف الإعلانات المفيدة، وقد تضع إعلانات Google ملفات تعريف ارتباط لقياس ذلك.")),
             ("p", L("Visitors in Europe are asked first. Anyone can clear cookies in their browser to reset the choice.",
                     "نسأل الزوار في أوروبا أولاً، ويمكن لأي شخص مسح ملفات تعريف الارتباط من متصفحه لإعادة الاختيار.")),
         ]},
         {"id": "contact", "h2": L("Contact", "التواصل"), "body": [
+            ("p", L("Desk Pink is operated by Unwan Corp Company, Saudi CR 7055719954, DotGo Space, near Kingdom Tower, Olaya Street, Riyadh 12214, Saudi Arabia.",
+                    "تُدار ديسك بينك من قبل Unwan Corp Company، السجل التجاري السعودي 7055719954، DotGo Space، بالقرب من برج المملكة، شارع العليا، الرياض 12214، المملكة العربية السعودية.")),
             ("p", L("Questions about your data: sales@deskpink.com", "للاستفسار عن بياناتك: sales@deskpink.com")),
         ]},
     ],
@@ -404,7 +410,9 @@ ABOUT = {
               (L("Where", "أين"), L("Riyadh, Saudi Arabia", "الرياض، المملكة العربية السعودية")),
               (L("Lease", "العقد"), L("Ejar-registered, in your company's name", "موثق على إيجار، باسم شركتك")),
               (L("Languages", "اللغات"), L("English and Arabic", "العربية والإنجليزية")),
-              (L("Reply time", "مدة الرد"), L("Within 24 hours", "خلال 24 ساعة"))],
+              (L("Reply time", "مدة الرد"), L("Within 24 hours", "خلال 24 ساعة")),
+              (L("Company", "الشركة"), L("Unwan Corp Company, Saudi CR 7055719954", "Unwan Corp Company، السجل التجاري السعودي 7055719954")),
+              (L("Registered address", "العنوان المسجل"), L("DotGo Space, near Kingdom Tower, Olaya Street, Riyadh 12214", "DotGo Space، بالقرب من برج المملكة، شارع العليا، الرياض 12214"))],
     "sections": [
         {"id": "what", "h2": L("What we do", "ما نقدمه"), "body": [
             ("p", L("Every CR activity that needs a licence must be licensed within 90 days. For office activities that licence is usually Balady, and Balady needs a commercial lease registered on Ejar for an office that meets its minimum requirements. We provide that office and that lease.",
@@ -476,6 +484,95 @@ WHY_ABROAD = [
 ]
 COUNTRY_FLAGS = {"uk": "gb", "uae": "ae", "usa": "us", "india": "in", "pakistan": "pk", "egypt": "eg"}
 COUNTRY_TITLE = {"uk": "United Kingdom", "uae": "United Arab Emirates", "usa": "United States", "india": "India", "pakistan": "Pakistan", "egypt": "Egypt"}
+
+# ------------------------------------------------------------------------------------------
+# UK email-first landing page for Google Ads (English only, not indexed)
+def build_uk():
+    path, base = "uk/", "../"
+    from gen import icon
+    MAILI = icon("mail", 18, "currentColor", 1.5)
+    title = "Saudi CR run from the UK? License your activity within 90 days | Desk Pink"
+    desc = "Every licensed activity on a Saudi CR must be licensed within 90 days or it is struck off. Get an Ejar-registered, Balady-ready office in Riyadh, fully online. Email us your CR date."
+    form = f"""
+<form class="lead-form stack hero-form uk-form" id="start" data-uk-form novalidate>
+  <div class="fh"><div><h3>Get your deadline and a quote by email.</h3><p>We reply from sales@deskpink.com within 24 hours.</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
+  <div class="field"><label for="uk-email">Work email</label><input id="uk-email" type="email" data-f="email" autocomplete="email" placeholder="you@company.com" required><div class="err">Add a valid email.</div></div>
+  <div class="field"><label for="uk-name">Your name (optional)</label><input id="uk-name" data-f="name" autocomplete="name"></div>
+  <div class="field"><label for="uk-company">Company (optional)</label><input id="uk-company" data-f="company" autocomplete="organization"></div>
+  <div class="field"><label for="uk-date">When was your activity added to your CR? (optional)</label><input id="uk-date" type="date" data-f="activityDate" data-uk-date></div>
+  <div class="hp" aria-hidden="true"><label>Website <input data-f="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn pink submit" type="submit">Email me my deadline and a quote {ARROW}</button>
+  <p class="fine">{MAILI}<span>No calls unless you ask. Nothing to pay yet.</span></p>
+  <p class="uk-msg" data-uk-msg aria-live="polite"></p>
+</form>"""
+    calc = """
+<section class="section uk-sec"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>01</b>Your dates</div><h2>When do your<br><span class="soft">90 days run out?</span></h2></div>
+  <p>There is no single national deadline. Your clock starts on the day your activity was added to your CR.</p></div>
+  <div class="uk-calc" data-uk-calc>
+    <div class="field"><label for="uk-date-2">Date the activity was added to your CR</label><input id="uk-date-2" type="date" data-uk-date></div>
+    <div class="uk-out">
+      <div><span>Activity licence deadline</span><b data-u="due">Add a date</b></div>
+      <div><span>Days left</span><b data-u="left">Add a date</b></div>
+      <div><span>Annual CR confirmation due (estimate)</span><b data-u="conf">Add a date</b></div>
+      <div><span>Suspension risk after</span><b data-u="susp">Add a date</b></div>
+    </div>
+    <p class="uk-late" data-u="late" hidden>Past the 90 days. Talk to us today: the activity may already be struck off.</p>
+    <p class="src">Estimates from the Commercial Register Law and its Implementing Regulations. Check your exact dates with the Ministry of Commerce.</p>
+    <a class="btn" href="#start" data-go="#start">Email me these dates</a>
+  </div>
+</div></section>"""
+    miss = """
+<section class="section uk-sec alt"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>02</b>If you miss it</div><h2>What happens<br><span class="soft">if you miss it.</span></h2></div>
+  <p>Office-type activities usually need a Balady licence, and Balady needs a commercial lease registered on Ejar.</p></div>
+  <div class="uk-cards">
+    <div class="uk-card"><h3>Activity struck off</h3><p>An activity that needs a licence and is not licensed within 90 days of registration is removed from your CR.</p></div>
+    <div class="uk-card"><h3>CR suspended</h3><p>Miss the annual CR confirmation by 90 days and the CR is suspended, together with every licence issued under it.</p></div>
+    <div class="uk-card"><h3>Fines up to SAR 50,000</h3><p>Breaches of the Commercial Register Law can be fined up to SAR 50,000, doubled for a repeat within three years.</p></div>
+  </div>
+</div></section>"""
+    why = f"""
+<section class="section uk-sec"><div class="wrap uk-two">
+  <div><div class="kicker"><b>03</b>Why UK-run companies get stuck</div>
+  <h2>Balady needs Ejar.<br><span class="soft">Ejar needs an office.</span></h2></div>
+  <div><p class="lead">Balady will not issue a licence without a commercial lease registered on Ejar, and signing one normally means a trip to Riyadh. We hold a real office that meets Balady's minimum requirements and register the Ejar contract in your company's name, all online and in English.</p>
+  <div class="uk-price"><div><b>SAR 3,375</b> a month, paid yearly (SAR 40,500 a year, or SAR 10,650 a quarter)</div><p>A full year costs less than the maximum SAR 50,000 fine. Prices exclude 15% VAT. Government fees are separate.</p><a href="{H(base)}#prices">See both plans</a></div>
+  <div data-offer-slot></div></div>
+</div></section>"""
+    steps = """
+<section class="section uk-sec alt"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>04</b>How it works</div><h2>Three steps,<br><span class="soft">no flights.</span></h2></div><p>You email us your CR details. We do the Ejar side.</p></div>
+  <ol class="uk-steps"><li><b>Email us your CR details</b><span>Your CR or MISA number and activity. We reply within 24 hours.</span></li>
+  <li><b>Sign and pay online</b><span>Yearly or quarterly. The first payment is due on signing.</span></li>
+  <li><b>We register your Ejar contract</b><span>Your company approves it online. Your licensing provider then files Balady.</span></li></ol>
+</div></section>"""
+    faq = [(("Do I need to travel to Saudi Arabia?", ""), ("No. Documents travel by email, the agreement is signed and paid online, and the Ejar contract is approved online.", "")),
+           (("Is this a virtual office?", ""), ("No. It is a real office in Riyadh that meets Balady's minimum requirements, with an Ejar contract in your company's name, not an address alone.", "")),
+           (("What do you need from me?", ""), ("Your CR or MISA certificate, articles of association, IDs of the signatory and of shareholders owning 25% or more, an authorisation letter and a short activity description.", "")),
+           (("Can I cancel?", ""), ("Yes, any time in writing: the fee to date plus a fixed cancellation fee. The contract runs twelve months and renews unless either side opts out with 60 days' notice.", ""))]
+    faqsec = f"""
+<section class="section uk-sec"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>05</b>Questions</div><h2>Questions,<br><span class="soft">answered.</span></h2></div><p>Anything else? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+  <div class="qa">{faq_html(faq)}</div>
+  <p class="src uk-src">Sources: <a href="https://saudigazette.com.sa/article/665925/saudi-arabia/commerce-ministry-warns-businesses-of-license-cancellation-after-90-days" target="_blank" rel="noopener">Saudi Gazette, 2 November 2026</a> · <a href="https://mc.gov.sa/en/mediacenter/News/Pages/06-07-25-03.aspx" target="_blank" rel="noopener">Ministry of Commerce, annual confirmation</a> · <a href="https://www.spa.gov.sa/en/N2292296" target="_blank" rel="noopener">SPA, law in force 3 April 2025</a></p>
+</div></section>"""
+    hero = f"""<section class="hero uk-hero">
+  <div class="wrap hero-top">
+    <div class="hero-text rv">
+      <span class="eyebrow">For Saudi companies run from the UK</span>
+      <h1>License your Saudi activity<br><span class="soft">within 90 days.</span></h1>
+      <p class="lead">Every activity on a CR that needs a licence must be licensed within 90 days, or it is struck off. Balady needs an Ejar-registered office in Riyadh. We set one up for you fully online, so nobody flies in.</p>
+      <p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>
+    </div>
+    {form}
+  </div>
+</section>"""
+    html = head("sa", base, title, desc, path, None, pairs=[("en-GB", path), ("x-default", path)], og="assets/og/abroad-uk.jpg", robots="noindex,follow")
+    html += header("sa", base, nav(base), "")
+    html += hero + calc + miss + why + steps + faqsec
+    html += footer("sa", base, email_first=True)
+    write(path, html)
 
 def wa_cta(where):
     """Big WhatsApp button for the founders-abroad pages, with a ready-written message."""
@@ -553,7 +650,7 @@ def build_abroad():
 
 if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
-    build_glossary(); build_guides_index(); build_privacy(); build_about(); build_abroad()
+    build_glossary(); build_guides_index(); build_privacy(); build_about(); build_abroad(); build_uk()
     for c in COUNTRIES: build_country(c)
     build_answers_hub()
     for a in ANSWERS: build_answer(a)

@@ -75,6 +75,14 @@
   <div class="picked" aria-live="polite"><span data-picked></span><button type="button" data-unpick aria-label="Remove">&times;</button></div>
   <button class="btn pink submit" type="submit">Start now <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.13" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" style=""><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
   <p class="fine"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" style=""><path d="M3.5 4.5h17v11h-9l-5 4v-4h-3z"/><path d="M8 10h.5M12 10h.5M16 10h.5"/></svg><span>Opens WhatsApp with your details ready. Nothing to pay yet.</span></p>
+  <div class="mail-opt">
+    <button type="button" class="link-btn" data-mail-toggle>Prefer email? Get the details by email</button>
+    <div class="mail-row" hidden>
+      <div class="field"><label for="start-email">Work email</label><input id="start-email" type="email" data-email autocomplete="email" placeholder="you@company.com"><div class="err">Add a valid email.</div></div>
+      <button type="button" class="btn ghost sm" data-mail-send>Email me the details</button>
+      <p class="mail-msg" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="done" aria-live="polite">
     <svg class="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg>
     <div class="dtext"><h3>Your details are ready on WhatsApp.</h3>
@@ -123,6 +131,14 @@
   <div class="picked" aria-live="polite"><span data-picked></span><button type="button" data-unpick aria-label="Remove">&times;</button></div>
   <button class="btn pink submit" type="submit">Start now <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.13" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" style=""><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
   <p class="fine"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8" style=""><path d="M3.5 4.5h17v11h-9l-5 4v-4h-3z"/><path d="M8 10h.5M12 10h.5M16 10h.5"/></svg><span>Opens WhatsApp with your details ready. Nothing to pay yet.</span></p>
+  <div class="mail-opt">
+    <button type="button" class="link-btn" data-mail-toggle>Prefer email? Get the details by email</button>
+    <div class="mail-row" hidden>
+      <div class="field"><label for="start-2-email">Work email</label><input id="start-2-email" type="email" data-email autocomplete="email" placeholder="you@company.com"><div class="err">Add a valid email.</div></div>
+      <button type="button" class="btn ghost sm" data-mail-send>Email me the details</button>
+      <p class="mail-msg" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="done" aria-live="polite">
     <svg class="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg>
     <div class="dtext"><h3>Your details are ready on WhatsApp.</h3>
@@ -150,6 +166,7 @@
       <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp +966 55 615 1249</a></li><li><a href="mailto:sales@deskpink.com">sales@deskpink.com</a></li><li>Riyadh, Saudi Arabia</li><li><a href="../about/">About Desk Pink</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Balady-ready office Riyadh · Ejar-registered office · CR business address</span></div>
+    <p class="foot-legal">Desk Pink is operated by Unwan Corp Company · Saudi CR 7055719954 · DotGo Space, near Kingdom Tower, Olaya Street, Riyadh 12214, Saudi Arabia</p>
   </div>
 </footer>
 <a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 9.2c.3 2.6 2.2 4.8 5 5.6"/></svg></span><span class="wa-t">WhatsApp us</span></a>

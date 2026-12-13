@@ -1,0 +1,8 @@
+{
+  "name": "deskpink",
+  "private": true,
+  "description": "deskpink.com: static pages plus one serverless function (api/enquiry.js) that emails enquiries to sales@deskpink.com",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

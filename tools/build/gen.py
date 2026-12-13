@@ -28,7 +28,7 @@ REG = {"sa": ("Saudi Arabia", ""), "uae": ("UAE", "uae/"), "global": ("Global", 
 GOOGLE_VERIFY = "z7qiL0P7BH8MsWRKwTYWcCtQg2Z6_srW4k8jAXAoiDw"   # paste the Search Console HTML-tag code here
 BING_VERIFY = "D6A958EB53F0B1054D33C30C3AB48A54"     # paste the Bing Webmaster Tools msvalidate.01 code here
 
-def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/img/og-deskpink.jpg", ogtype="website", extra_meta=""):
+def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/img/og-deskpink.jpg", ogtype="website", extra_meta="", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"):
     url = SITE + path
     if pairs is not None:
         pass
@@ -45,7 +45,7 @@ def head(region, base, title, desc, path, extra_ld=None, pairs=None, og="assets/
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
 {alt}
 <meta name="theme-color" content="#F6F2EC">
@@ -131,6 +131,14 @@ def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your compan
   <div class="picked" aria-live="polite"><span data-picked></span><button type="button" data-unpick aria-label="Remove">&times;</button></div>
   <button class="btn pink submit" type="submit">Start now {ARROW}</button>
   <p class="fine">{CHAT}<span>Opens WhatsApp with your details ready. Nothing to pay yet.</span></p>
+  <div class="mail-opt">
+    <button type="button" class="link-btn" data-mail-toggle>Prefer email? Get the details by email</button>
+    <div class="mail-row" hidden>
+      <div class="field"><label for="{fid}-email">Work email</label><input id="{fid}-email" type="email" data-email autocomplete="email" placeholder="you@company.com"><div class="err">Add a valid email.</div></div>
+      <button type="button" class="btn ghost sm" data-mail-send>Email me the details</button>
+      <p class="mail-msg" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="done" aria-live="polite">
     {TICK}
     <div class="dtext"><h3>Your details are ready on WhatsApp.</h3>
@@ -152,10 +160,16 @@ WA_FLOAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "guides/90-day-activity-licence-rule/"), ("National address", "guides/national-address/"), ("CR annual confirmation", "guides/cr-annual-confirmation/"),
                ("Balady licence", "guides/balady-licence/"), ("Ready office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
 
+MBAR_EMAIL = f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Email me my dates {ARROW}</a></div>'
 MBAR_WA = f'<div class="mbar wa-first"><a class="btn wa" href="#" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}WhatsApp us</a><a class="btn ghost" href="#start" data-go="#start">Start now</a></div>'
 
-def footer(region, base, wa_first=False):
-    mbar = MBAR_WA if wa_first else f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>'
+LEGAL_NAME, CR_NO = "Unwan Corp Company", "7055719954"
+STREET, POSTCODE = "DotGo Space, near Kingdom Tower, Olaya Street", "12214"
+LEGAL_LINE = f"Desk Pink is operated by {LEGAL_NAME} · Saudi CR {CR_NO} · {STREET}, Riyadh {POSTCODE}, Saudi Arabia"
+WA_FLOAT_LINK = f'<a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>'
+
+def footer(region, base, wa_first=False, email_first=False):
+    mbar = MBAR_EMAIL if email_first else MBAR_WA if wa_first else f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>'
     def reg_li(k):
         n, p = REG[k]
         soon = "" if k == "sa" else '<span class="soon">enquiries</span>'
@@ -178,9 +192,10 @@ def footer(region, base, wa_first=False):
       <div><h4>Contact</h4><ul><li><a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Riyadh, Saudi Arabia</li><li><a href="{H(base, "about/")}">About Desk Pink</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Desk Pink · deskpink.com</span><span>Balady-ready office Riyadh · Ejar-registered office · CR business address</span></div>
+    <p class="foot-legal">{LEGAL_LINE}</p>
   </div>
 </footer>
-<a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>
+{"" if email_first else WA_FLOAT_LINK}
 {mbar}
 <script src="{base}assets/js/config.js"></script>
 <script src="{base}assets/js/activities.js"></script>
@@ -242,7 +257,8 @@ ABROAD_LINKS = "".join(f'<a href="abroad/{c}/"><img src="assets/img/flag-{f}.svg
 ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Desk Pink", "alternateName": ["Desk Pink Saudi Arabia", "DeskPink", "ديسك بينك"], "url": SITE,
        "email": EMAIL, "telephone": "+" + WA, "image": SITE + "assets/img/og-deskpink.jpg", "logo": SITE + "assets/img/dp-mark-ink.svg",
        "priceRange": "SAR 40,500 to SAR 72,900 a year",
-       "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressRegion": "Riyadh Province", "addressCountry": "SA"},
+       "legalName": "Unwan Corp Company", "identifier": {"@type": "PropertyValue", "propertyID": "Saudi Commercial Registration (Unified National Number)", "value": "7055719954"},
+       "address": {"@type": "PostalAddress", "streetAddress": "DotGo Space, near Kingdom Tower, Olaya Street", "postalCode": "12214", "addressLocality": "Riyadh", "addressRegion": "Riyadh Province", "addressCountry": "SA"},
        "areaServed": [{"@type": "Country", "name": "Saudi Arabia"}, {"@type": "Place", "name": "Worldwide"}],
        "knowsAbout": ["Ejar commercial lease registration", "Balady-ready office", "Balady office requirements", "Commercial Registration (CR) in Saudi Arabia", "CR annual confirmation",
                       "Saudi national address for companies", "Balady municipal licence", "MISA investment licence", "Registered business address in Riyadh"],
@@ -307,7 +323,7 @@ sa_hero = hero("Ejar-compliant · Balady-compliant", "Balady-ready office", "in 
     '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>',
     lead_form("start", "stack hero-form", "CR or MISA number", "e.g. 7012345678"),
     "assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
-    proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours")]))
+    proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]))
 sa += f'''
 {sa_hero}
 
@@ -329,6 +345,11 @@ sa += f'''
         </div>
         <p class="warn" id="cr-warn" role="status"></p>
         <p class="src">An estimate based on Articles 11 and 15 of the Commercial Register Law. Check your exact date with the Ministry of Commerce.</p>
+        <div class="remind" data-remind hidden>
+          <p>Email me a reminder 30 days before my confirmation is due.</p>
+          <div class="remind-row"><input type="email" data-remind-email autocomplete="email" placeholder="you@company.com" aria-label="Your email"><button type="button" class="btn ghost sm" data-remind-send>Remind me</button></div>
+          <p class="remind-msg" aria-live="polite"></p>
+        </div>
       </div>
       <div class="dial" id="cr-dial"><svg viewBox="0 0 340 340" aria-hidden="true"></svg><div class="mid"><span class="big" id="cr-days">12</span><span id="cr-cap">months between confirmations</span></div></div>
     </div>

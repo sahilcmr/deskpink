@@ -806,3 +806,71 @@ html[dir=rtl] .oc-out{border-left:0;border-right:4px solid rgba(255,255,255,.25)
 .mbar.wa-first .btn.ghost{flex:1}
 @media(max-width:560px){.wa-cta .btn{width:100%}.wa-cta p{width:100%;text-align:center}}
 html[dir=rtl] .wa-cta p{text-align:right}
+
+/* ---- December 2026: legal line, email option, personal offer, reminder, UK page ---- */
+.foot-legal{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:90ch}
+.proof:has(>div:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px}
+@media (max-width:980px){.proof:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.proof:has(>div:nth-child(4)){grid-template-columns:1fr}}
+.mail-opt{grid-column:1/-1;order:7;flex-basis:100%;margin-top:10px}
+.lead-form.sent .mail-opt{display:none}
+.link-btn{font-size:14px;color:var(--graphite);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.link-btn:hover{color:var(--pink-deep)}
+.mail-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+.mail-row .field{flex:1 1 220px;margin:0}
+.mail-row .btn{margin-top:0;height:54px}
+.mail-msg,.remind-msg,.uk-msg{flex-basis:100%;font-size:13.5px;color:var(--graphite);min-height:0;margin:2px 0 0}
+.mail-row.ok .field,.mail-row.ok .btn{display:none}
+.offer-chip{grid-column:1/-1;order:8;flex-basis:100%;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--pink-deep);background:var(--pink-tint);border-radius:12px;padding:9px 12px}
+.offer-card{position:relative;background:#fff;border-radius:22px;padding:24px 24px 22px;box-shadow:0 0 0 1px var(--line),var(--shadow);margin-top:24px;max-width:520px}
+.offer-card h3{font-size:24px;margin:6px 0 8px}
+.offer-card p{font-size:15px;color:var(--graphite);margin-top:6px}
+.offer-k{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--pink-deep)}
+.offer-code b{font-family:var(--display);font-size:20px;letter-spacing:.02em;color:var(--ink);background:var(--pink-tint);border-radius:8px;padding:2px 8px}
+.offer-note{font-size:13px!important;color:var(--muted)!important}
+.offer-card .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.offer-card .row .btn{margin-top:0}
+.offer-modal{position:fixed;inset:0;z-index:200;background:rgba(43,42,48,.42);display:flex;align-items:center;justify-content:center;padding:20px;animation:offerIn .25s var(--ease)}
+.offer-modal .offer-card{margin:0;width:min(520px,100%)}
+.offer-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;color:var(--muted)}
+.offer-x:hover{background:var(--shell);color:var(--ink)}
+[dir="rtl"] .offer-x{right:auto;left:12px}
+@keyframes offerIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.offer-modal{animation:none}}
+.remind{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.remind p{font-size:14.5px;color:var(--graphite)}
+.remind-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.remind-row input{flex:1 1 200px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:16px}
+.remind-row .btn{margin-top:0;height:46px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.uk-hero{padding-bottom:clamp(40px,6vw,80px)}
+.uk-form .field{margin-top:14px}
+.uk-form.done-uk .field,.uk-form.done-uk .submit,.uk-form.done-uk .fine{display:none}
+.uk-form.done-uk .uk-msg{font-size:17px;color:var(--ink);margin-top:14px}
+.uk-sec.alt{background:var(--g-sand)}
+.uk-calc{background:#fff;border-radius:26px;padding:clamp(22px,3vw,34px);box-shadow:0 0 0 1px var(--line),var(--shadow);max-width:860px}
+.uk-calc .field{max-width:360px}
+.uk-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.uk-out div{background:var(--shell);border-radius:16px;padding:14px 16px}
+.uk-out span{display:block;font-size:13px;color:var(--muted)}
+.uk-out b{font-family:var(--display);font-weight:500;font-size:22px}
+.uk-out b.late,.uk-late{color:var(--pink-deep)}
+.uk-late{margin-top:12px;font-weight:500}
+.uk-calc .src{margin-top:14px;font-size:13px;color:var(--muted)}
+.uk-calc .btn{margin-top:18px}
+.uk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.uk-card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 0 0 1px var(--line)}
+.uk-card p{margin-top:8px;color:var(--graphite);font-size:15.5px}
+.uk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.uk-price{margin-top:22px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 0 0 1px var(--line)}
+.uk-price b{font-family:var(--display);font-size:24px;font-weight:500}
+.uk-price p{font-size:14.5px;color:var(--graphite);margin-top:6px}
+.uk-price a{display:inline-block;margin-top:8px;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.uk-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.uk-steps li{background:#fff;border-radius:22px;padding:24px;box-shadow:0 0 0 1px var(--line);counter-increment:s}
+.uk-steps li::before{content:"0" counter(s);display:block;font-family:var(--display);color:var(--pink);font-size:15px;margin-bottom:10px}
+.uk-steps b{display:block;font-family:var(--display);font-weight:500;font-size:20px}
+.uk-steps span{display:block;margin-top:6px;color:var(--graphite);font-size:15.5px}
+.uk-src{margin-top:22px;font-size:13px;color:var(--muted)}
+.uk-src a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.uk-cards,.uk-steps,.uk-two{grid-template-columns:1fr}.uk-out{grid-template-columns:1fr}}

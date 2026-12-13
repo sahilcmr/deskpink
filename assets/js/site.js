@@ -8,6 +8,20 @@
   const REGION = body.dataset.region || "sa";
   const AR = document.documentElement.lang === "ar";
   const T = AR ? {
+    mBad: "أضف بريداً إلكترونياً صحيحاً.", mSending: "جارٍ الإرسال…", mOk: "شكراً. أرسلنا التفاصيل إلى بريدك وسنرد خلال 24 ساعة.",
+    mFail: "تعذّر الإرسال من هنا، لذلك يفتح تطبيق البريد وبياناتك جاهزة.", mReply: "الرد إلى",
+    rOk: d => `تم. سنذكّرك قبل ${d}.`, rFail: "تعذّر حفظ التذكير هنا. راسلنا على sales@deskpink.com وسنضبطه لك.",
+    lRef: "المرجع", oKicker: "عرضك الخاص", oLeave: "قبل أن تغادر", oTitle: "خصم إضافي 10% على سنتك الأولى",
+    oCode: (c, u) => `رمزك ${c} · صالح حتى ${u}`, oPrice: "المكتب الجاهز لبلدي: 36,450 ر.س للسنة الأولى بدلاً من 40,500 ر.س.",
+    oNote: "الرمز خاص بك، ويُضاف تلقائياً إلى رسالتك.", oWa: "احصل عليه عبر واتساب", oMail: "احصل عليه بالبريد", oClose: "إغلاق",
+    oLine: (c, u) => `رمز العرض: ${c} (خصم 10% على السنة الأولى، صالح حتى ${u})`,
+    oChip: c => `رمزك ${c} يمنحك خصماً إضافياً 10% على السنة الأولى، ويُضاف إلى رسالتك.`,
+    oWaMsg: (c, u) => `السلام عليكم ديسك بينك، أود استخدام رمز العرض ${c} (خصم 10% على السنة الأولى، صالح حتى ${u}).`,
+    H: { ejar: ["عقد إيجار باسم شركتك.", "مكتب حقيقي في الرياض يستوفي الحد الأدنى لاشتراطات بلدي، من 3,375 ر.س شهرياً."],
+         balady: ["المكتب الذي تحتاجه رخصة بلدي.", "موثق على إيجار وجاهز لبلدي، ويُجهَّز بالكامل عن بُعد."],
+         "90day": ["90 يوماً لترخيص نشاط سجلك.", "احصل على المكتب الموثق على إيجار الذي تطلبه بلدي، دون السفر."],
+         address: ["عنوان مكتب لسجلك التجاري.", "مكتب حقيقي بعقد إيجار، وليس عنواناً فقط."],
+         virtual: ["أكثر من مكتب افتراضي.", "مكتب حقيقي يستوفي الحد الأدنى لاشتراطات بلدي، بعقد إيجار باسمك."] },
     region: { sa: "المملكة العربية السعودية", uae: "الإمارات", global: "عالمي" },
     helloSol: "السلام عليكم ديسك بينك، أود الحديث عن العلامة التجارية والتسويق.", hello: "السلام عليكم ديسك بينك، أود البدء.",
     lRegion: "المنطقة", lActivity: "النشاط", lPackage: "الباقة", lDocs: "المستندات الجاهزة", lLooking: "ما أبحث عنه", docsOf: (n, m) => `${n} من ${m}`,
@@ -36,6 +50,23 @@
     ocAlso: "مطلوب أيضاً: سجل تجاري ساري يتضمن النشاط، وعقد إيجار موثق (أو صك ملكية)، وموافقة الدفاع المدني.",
     pvText: "نستخدم ملفات تعريف الارتباط التحليلية لمعرفة الصفحات المفيدة للزوار.", pvYes: "موافق", pvNo: "رفض", pvLink: "الخصوصية"
   } : {
+    mBad: "Add a valid email.", mSending: "Sending…", mOk: "Thanks. We’ve emailed you the details and we’ll reply within 24 hours.",
+    mFail: "We couldn’t send it from here, so your email app is opening with the details ready.", mReply: "Reply to",
+    rOk: d => `Done. We’ll remind you before ${d}.`, rFail: "We couldn’t save the reminder here. Email sales@deskpink.com and we’ll set it for you.",
+    lRef: "Ref", oKicker: "Your private offer", oLeave: "Before you go", oTitle: "An extra 10% off your first year",
+    oCode: (c, u) => `Your code ${c} · valid until ${u}`, oPrice: "Balady-Ready Office: SAR 36,450 for your first year instead of SAR 40,500.",
+    oNote: "The code is yours alone and is added to your message automatically.", oWa: "Claim on WhatsApp", oMail: "Claim by email", oClose: "Close",
+    oLine: (c, u) => `Offer code: ${c} (10% off the first year, valid until ${u})`,
+    oChip: c => `Your code ${c} gives you an extra 10% off your first year. It’s added to your message.`,
+    oWaMsg: (c, u) => `Hello Desk Pink, I’d like to use my offer code ${c} (10% off the first year, valid until ${u}).`,
+    H: { ejar: ["Ejar contract in your company’s name.", "A real Riyadh office that meets Balady’s minimum requirements. From SAR 3,375 a month."],
+         balady: ["The office your Balady licence needs.", "Ejar-registered, Balady-ready, set up fully online."],
+         "90day": ["90 days to license your CR activity.", "Get the Ejar-registered office Balady asks for, without flying in."],
+         address: ["An office address for your Saudi CR.", "A real office with an Ejar contract, not an address alone."],
+         virtual: ["More than a virtual office.", "A real office that meets Balady’s minimum requirements, with Ejar in your name."] },
+    ukDone: "Thanks. Check your inbox: we’ve emailed you a copy and we’ll reply within 24 hours.",
+    ukDue: "Activity licence deadline", ukConf: "Annual CR confirmation due (estimate)", ukSusp: "Suspension risk after", ukLeft: "Days left",
+    ukLate: "Past the 90 days", ukSub: c => `UK enquiry: ${c}`,
     region: { sa: "Saudi Arabia", uae: "UAE", global: "Global" },
     helloSol: "Hello Desk Pink, I'd like to talk about branding and marketing.", hello: "Hello Desk Pink, I'd like to start.",
     lRegion: "Region", lActivity: "Activity", lPackage: "Package", lDocs: "Documents ready", lLooking: "Looking for", docsOf: (n, m) => `${n} of ${m}`,
@@ -116,6 +147,29 @@
     if (window.va) window.va("event", { name: name });
   };
   window.dpTrack = track;
+
+  /* Ads attribution: keep the click ID and UTM tags for 90 days, and give every visitor a reference code */
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let ATTR = {};
+  try {
+    const q = new URLSearchParams(location.search), keys = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+    const old = JSON.parse(ls.get("dp_attr") || "{}");
+    const fresh = old.ts && Date.now() - old.ts < 90 * 864e5 ? old : {};
+    const got = {}; keys.forEach(k => { if (q.get(k)) got[k] = q.get(k).slice(0, 200); });
+    ATTR = (got.gclid || got.gbraid || got.wbraid || got.utm_source) ? Object.assign({ ts: Date.now(), landing: location.pathname }, got) : fresh;
+    if (ATTR.ts) ls.set("dp_attr", JSON.stringify(ATTR));
+  } catch (e) {}
+  let REF = ls.get("dp_ref");
+  if (!/^DP-\d{4}$/.test(REF || "")) { REF = "DP-" + String(Math.floor(1000 + Math.random() * 9000)); ls.set("dp_ref", REF); }
+  let OFFER_EXP = +ls.get("dp_offer_exp");
+  if (!OFFER_EXP) { const d = new Date(); d.setHours(23, 59, 0, 0); d.setDate(d.getDate() + 7); OFFER_EXP = d.getTime(); ls.set("dp_offer_exp", String(OFFER_EXP)); }
+  const offerLive = () => Date.now() < OFFER_EXP;
+  const offerOn = () => offerLive() && ls.get("dp_offer_on") === "1";
+  const offerUntil = () => new Date(OFFER_EXP).toLocaleDateString(AR ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const LEAD = C.leadEndpoint || "/api/enquiry";
+  const sendLead = data => fetch(LEAD, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify(Object.assign({ page: location.pathname, language: AR ? "ar" : "en", region: REGION_NAME, ref: REF, offer: offerOn() ? REF : "", offerUntil: offerOn() ? offerUntil() : "", attr: ATTR }, data)) })
+    .then(r => r.ok).catch(() => false);
   /* Where the visitor came from (UTM tags), kept for this visit and added to the WhatsApp message */
   /* Visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude and others) are tagged too */
   const AI_REF = [["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/], ["perplexity", /(^|\.)perplexity\.ai$/], ["gemini", /(^|\.)(gemini\.google\.com|bard\.google\.com)$/],
@@ -131,7 +185,7 @@
     if (ai && !sessionStorage.getItem("dp-ai")) { sessionStorage.setItem("dp-ai", ai[0]); track("ai_referral", { ai_engine: ai[0], referrer_host: ref || us }); }
   } catch (e) {}
   const srcTag = () => { try { return sessionStorage.getItem("dp-src") || ""; } catch (e) { return ""; } };
-  const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); return L; };
+  const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); if (offerOn()) L.push(T.oLine(REF, offerUntil())); L.push(`${T.lRef}: ${REF}`); return L; };
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
     const h = a.getAttribute("href") || "";
@@ -306,6 +360,7 @@
       const wa = waUrl(text);
       window.open(wa, "_blank", "noopener");
       track("generate_lead", { form_id: form.id, method: "whatsapp", activity_code: state.code || "other", package_name: state.pkg || "" });
+      sendLead({ channel: "whatsapp", cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
       if (C.formEndpoint) {
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ language: AR ? "ar" : "en", region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
@@ -585,6 +640,173 @@
       if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
     }), { rootMargin: "-45% 0px -50% 0px" });
     links.forEach(a => { const s = $(a.getAttribute("href")); s && so.observe(s); });
+  }
+
+
+  /* 20. Email option on every form: same details, sent to sales@deskpink.com, with a copy to the visitor */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const mailFallback = (text, email) => { location.href = mailUrl(text + (email ? `\n${T.mReply}: ${email}` : "")); };
+  forms.forEach(form => {
+    const tog = $("[data-mail-toggle]", form), row = $(".mail-row", form);
+    if (!tog || !row) return;
+    const inp = $("[data-email]", form), btn = $("[data-mail-send]", form), msg = $(".mail-msg", form);
+    tog.addEventListener("click", () => { row.hidden = false; tog.hidden = true; inp.focus(); track("email_option_open", { form_id: form.id }); });
+    inp.addEventListener("input", () => inp.closest(".field").classList.remove("bad"));
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); btn.click(); } });
+    btn.addEventListener("click", async () => {
+      if (!valid(form)) return;
+      const email = inp.value.trim();
+      if (!EMAIL_RE.test(email)) { inp.closest(".field").classList.add("bad"); inp.focus(); return; }
+      btn.disabled = true; msg.textContent = T.mSending;
+      const text = message(form);
+      const ok = await sendLead({ channel: "email", email, cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
+      track("generate_lead", { form_id: form.id, method: "email", activity_code: state.code || "other", package_name: state.pkg || "" });
+      btn.disabled = false;
+      if (ok) { msg.textContent = T.mOk; row.classList.add("ok"); }
+      else { msg.textContent = T.mFail; mailFallback(text, email); }
+    });
+  });
+
+  /* 21. Personal offer: an extra 10% off the first year, with the visitor's own code and a 7-day expiry */
+  const claimWa = () => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(T.oWaMsg(REF, offerUntil()) + "\n" + trailer().join("\n"))}`;
+  const emailFirst = !!$("[data-uk-form]");
+  const reveal = trigger => { if (!offerLive()) return false; if (ls.get("dp_offer_on") !== "1") { ls.set("dp_offer_on", "1"); track("offer_view", { trigger, offer_code: REF }); } chips(); return true; };
+  const chips = () => {
+    if (!offerOn()) return;
+    $$("[data-form], [data-uk-form]").forEach(f => {
+      if ($(".offer-chip", f)) return;
+      const c = document.createElement("p"); c.className = "offer-chip"; c.textContent = T.oChip(REF);
+      const anchor = $(".fine", f); anchor ? anchor.after(c) : f.appendChild(c);
+    });
+  };
+  const offerCard = (where, leave) => {
+    const box = document.createElement("div");
+    box.className = "offer-card"; box.setAttribute("data-offer", where);
+    box.innerHTML = `<span class="offer-k">${leave ? T.oLeave + " · " : ""}${T.oKicker}</span><h3>${T.oTitle}</h3>
+      <p class="offer-code">${T.oCode(`<b>${REF}</b>`, offerUntil())}</p><p>${T.oPrice}</p><p class="offer-note">${T.oNote}</p>
+      <div class="row">${emailFirst ? "" : `<a class="btn wa sm" href="${claimWa()}" target="_blank" rel="noopener" data-claim="whatsapp">${T.oWa}</a>`}<a class="btn ghost sm" href="#start" data-claim="email">${T.oMail}</a></div>`;
+    box.addEventListener("click", e => {
+      const a = e.target.closest("[data-claim]"); if (!a) return;
+      track("offer_claim", { method: a.dataset.claim, offer_code: REF });
+      if (a.dataset.claim === "email") {
+        e.preventDefault(); closeModal();
+        const start = $("#start"); if (start) { start.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); const t = $("[data-mail-toggle]", start); if (t && !t.hidden) t.click(); else { const i = $('input[type="email"]', start); i && i.focus({ preventScroll: true }); } }
+      }
+    });
+    return box;
+  };
+  $$("[data-offer-slot]").forEach(slot => { if (offerLive()) { slot.appendChild(offerCard("inline")); reveal("inline"); } });
+  // Reveal once the visitor engages: details typed, a calculator used, or a plan picked
+  document.addEventListener("input", e => { if (e.target.closest("[data-form], [data-uk-form], .calc, [data-ninety], [data-uk-calc]")) reveal("engaged"); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-plan], .plan .btn, [data-need]")) reveal("plan"); });
+  // Before leaving: once every 3 days, only while the offer is live
+  let modal = null, armed = false;
+  const closeModal = () => { if (modal) { modal.remove(); modal = null; document.removeEventListener("keydown", escClose); } };
+  const escClose = e => { if (e.key === "Escape") closeModal(); };
+  const openModal = trigger => {
+    if (modal || !armed || !offerLive()) return;
+    const last = +ls.get("dp_offer_pop") || 0;
+    if (Date.now() - last < 3 * 864e5) return;
+    ls.set("dp_offer_pop", String(Date.now()));
+    modal = document.createElement("div"); modal.className = "offer-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", T.oTitle);
+    const card = offerCard("modal", true);
+    const x = document.createElement("button"); x.type = "button"; x.className = "offer-x"; x.setAttribute("aria-label", T.oClose); x.innerHTML = "&times;"; x.addEventListener("click", closeModal);
+    card.prepend(x); modal.appendChild(card);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.body.appendChild(modal); document.addEventListener("keydown", escClose);
+    x.focus(); reveal(trigger);
+  };
+  setTimeout(() => { armed = true; }, 12000);
+  document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) openModal("exit_intent"); });
+  let maxY = 0, lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    maxY = Math.max(maxY, y);
+    if (matchMedia("(max-width: 860px)").matches && h > 0 && maxY / h > .5 && lastY - y > 140) openModal("scroll_back");
+    lastY = y;
+  }, { passive: true });
+  chips();
+
+  /* 22. CR calculator: email reminder 30 days before the confirmation is due */
+  const remind = $("[data-remind]"), crDate = $("#cr-date");
+  if (remind && crDate) {
+    let due = null;
+    const addY = (d, n) => { const r = new Date(d); r.setFullYear(d.getFullYear() + n); if (r.getDate() !== d.getDate()) r.setDate(0); return r; };
+    const calc = () => {
+      if (!crDate.value) { remind.hidden = true; return; }
+      const [y, m, d] = crDate.value.split("-").map(Number), reg = new Date(y, m - 1, d), today = new Date(); today.setHours(0, 0, 0, 0);
+      if (reg > today) { remind.hidden = true; return; }
+      let k = 1; while (addY(reg, k) < today) k++;
+      due = addY(reg, k); remind.hidden = false;
+    };
+    crDate.addEventListener("input", calc); crDate.addEventListener("change", calc);
+    const ri = $("[data-remind-email]", remind), rb = $("[data-remind-send]", remind), rm = $(".remind-msg", remind);
+    rb.addEventListener("click", async () => {
+      const email = ri.value.trim();
+      if (!EMAIL_RE.test(email)) { rm.textContent = T.mBad; ri.focus(); return; }
+      rb.disabled = true; rm.textContent = T.mSending;
+      const before = new Date(due); before.setDate(before.getDate() - 30);
+      const ok = await sendLead({ channel: "reminder", email, crDate: crDate.value, due: due.toISOString().slice(0, 10), remindOn: before.toISOString().slice(0, 10) });
+      rb.disabled = false; rm.textContent = ok ? T.rOk(fmtD(due)) : T.rFail;
+      if (ok) track("reminder_signup", { tool: "cr_confirmation" });
+    });
+  }
+
+  /* 23. Ad landing headlines: ?h=ejar|balady|90day|address|virtual swaps the homepage headline (fixed list only) */
+  try {
+    const hk = new URLSearchParams(location.search).get("h");
+    const h1 = $(".hero .hero-text h1"), lead = $(".hero .hero-text .lead");
+    if (hk && T.H && Object.prototype.hasOwnProperty.call(T.H, hk) && h1 && /^\/(ar\/)?$/.test(location.pathname)) {
+      const [a, b] = T.H[hk];
+      h1.textContent = a;
+      if (lead) lead.textContent = b;
+    }
+  } catch (e) {}
+
+  /* 24. UK email-first page: deadline calculator and the email form */
+  const ukForm = $("[data-uk-form]");
+  if (ukForm) {
+    const dates = $$("[data-uk-date]"), out = k => $(`[data-u="${k}"]`);
+    const addY = (d, n) => { const r = new Date(d); r.setFullYear(d.getFullYear() + n); if (r.getDate() !== d.getDate()) r.setDate(0); return r; };
+    const addD = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    let D = null, used = false;
+    const compute = v => {
+      if (!v) return null;
+      const [y, m, d] = v.split("-").map(Number), reg = new Date(y, m - 1, d), today = new Date(); today.setHours(0, 0, 0, 0);
+      const due = addD(reg, 90), conf = addY(reg, 1), susp = addD(conf, 90), left = Math.round((due - today) / 864e5);
+      return { reg, due, conf, susp, left };
+    };
+    const paint = v => {
+      D = compute(v);
+      dates.forEach(i => { if (i.value !== v) i.value = v; });
+      if (!out("due")) return;
+      if (!D) { ["due", "left", "conf", "susp"].forEach(k => out(k).textContent = T.addDate); out("late").hidden = true; return; }
+      out("due").textContent = fmtD(D.due); out("conf").textContent = fmtD(D.conf); out("susp").textContent = fmtD(D.susp);
+      out("left").textContent = D.left > 0 ? T.days(D.left) : D.left === 0 ? T.dueToday : T.ukLate;
+      out("left").classList.toggle("late", D.left < 0); out("late").hidden = D.left >= 0;
+      if (!used) { used = true; track("use_calculator", { tool: "uk_deadlines" }); }
+    };
+    dates.forEach(i => { i.max = iso(new Date()); i.addEventListener("input", () => paint(i.value)); });
+    const f = k => $(`[data-f="${k}"]`, ukForm), msg = $("[data-uk-msg]", ukForm), btn = $(".submit", ukForm);
+    ukForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = f("email").value.trim();
+      if (!EMAIL_RE.test(email)) { f("email").closest(".field").classList.add("bad"); f("email").focus(); return; }
+      if (f("website").value) return;
+      const lines = [`${T.ukSub(f("company").value.trim() || email)}`, "", `Email: ${email}`, `Name: ${f("name").value.trim() || "-"}`, `Company: ${f("company").value.trim() || "-"}`,
+        `Activity added to CR: ${D ? fmtD(D.reg) : "not given"}`];
+      if (D) lines.push(`${T.ukDue}: ${fmtD(D.due)}`, `${T.ukConf}: ${fmtD(D.conf)}`, `${T.ukSusp}: ${fmtD(D.susp)}`);
+      const text = lines.concat(trailer()).join("\n");
+      btn.disabled = true; msg.textContent = T.mSending;
+      const ok = await sendLead({ channel: "uk", email, name: f("name").value.trim(), company: f("company").value.trim(), activityDate: D ? iso(D.reg) : "",
+        due: D ? iso(D.due) : "", confirmationDue: D ? iso(D.conf) : "", suspensionAfter: D ? iso(D.susp) : "", website: f("website").value, message: text });
+      track("generate_lead", { form_id: "uk", method: "email" });
+      btn.disabled = false;
+      if (ok) { ukForm.classList.add("done-uk"); msg.textContent = T.ukDone; }
+      else { msg.textContent = T.mFail; mailFallback(text, email); }
+    });
+    f("email").addEventListener("input", () => f("email").closest(".field").classList.remove("bad"));
   }
 
   live(); onScroll();
