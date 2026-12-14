@@ -161,6 +161,7 @@ FOOT_GUIDES = [("Ejar requirement", "ejar-requirement/"), ("The 90-day rule", "g
                ("Balady licence", "guides/balady-licence/"), ("Ready office vs lease", "guides/virtual-office-vs-office-lease/"), ("From abroad", "abroad/"), ("Glossary", "glossary/"), ("Answers", "answers/")]
 
 MBAR_EMAIL = f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Email me my dates {ARROW}</a></div>'
+MBAR_BOTH = f'<div class="mbar both"><a class="btn pink" href="#start" data-open-mail>Email us</a><a class="btn wa" href="#" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}WhatsApp</a></div>'
 MBAR_WA = f'<div class="mbar wa-first"><a class="btn wa" href="#" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}WhatsApp us</a><a class="btn ghost" href="#start" data-go="#start">Start now</a></div>'
 
 LEGAL_NAME, CR_NO = "Unwan Corp Company", "7055719954"
@@ -168,8 +169,8 @@ STREET, POSTCODE = "DotGo Space, near Kingdom Tower, Olaya Street", "12214"
 LEGAL_LINE = f"Desk Pink is operated by {LEGAL_NAME} · Saudi CR {CR_NO} · {STREET}, Riyadh {POSTCODE}, Saudi Arabia"
 WA_FLOAT_LINK = f'<a class="wa-float" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="Chat with Desk Pink on WhatsApp"><span class="wa-ic">{WA_FLOAT}</span><span class="wa-t">WhatsApp us</span></a>'
 
-def footer(region, base, wa_first=False, email_first=False):
-    mbar = MBAR_EMAIL if email_first else MBAR_WA if wa_first else f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>'
+def footer(region, base, wa_first=False, email_first=False, both=False):
+    mbar = MBAR_BOTH if both else MBAR_EMAIL if email_first else MBAR_WA if wa_first else f'<div class="mbar"><a class="btn pink" href="#start" data-go="#start">Start now {ARROW}</a><a class="wa-mini" href="#" data-wa-direct target="_blank" rel="noopener" aria-label="WhatsApp">{WA_FLOAT}</a></div>'
     def reg_li(k):
         n, p = REG[k]
         soon = "" if k == "sa" else '<span class="soon">enquiries</span>'

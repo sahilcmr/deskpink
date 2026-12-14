@@ -874,3 +874,46 @@ html[dir=rtl] .wa-cta p{text-align:right}
 .uk-src{margin-top:22px;font-size:13px;color:var(--muted)}
 .uk-src a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.uk-cards,.uk-steps,.uk-two{grid-template-columns:1fr}.uk-out{grid-template-columns:1fr}}
+
+/* Ad landing pages (/uk/, /ae/): homepage opening with the Ejar and Balady check card */
+.chk-card{display:flex;flex-direction:column}
+.chk-card .fh{margin-bottom:6px}
+.chk-q{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.chk-q p,.chk-q label{display:flex;align-items:baseline;gap:10px;font-size:15.5px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:10px}
+.chk-q b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--shell);font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--graphite);transform:translateY(-1px)}
+.chk-q label span{font-weight:400;color:var(--muted)}
+.chk-q .nb{white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:14px;background:var(--shell)}
+.seg button{height:40px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--graphite);transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{background:rgba(255,255,255,.7)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgba(43,42,48,.5)}
+.seg button[data-a=yes][aria-pressed=true]{color:#127A3C}
+.seg button[data-a=no][aria-pressed=true]{color:var(--pink-deep)}
+.chk-date input{width:100%;height:48px;border-radius:14px;border:1px solid transparent;background:var(--shell);padding:0 16px;font-size:16px}
+.chk-date input:focus{outline:none;background:#fff;border-color:var(--ink)}
+.chk-res{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.5;background:var(--shell);color:var(--graphite)}
+.chk-res.risk{background:var(--pink-tint);color:var(--pink-deep)}
+.chk-res.ok{background:#E5F3EA;color:#14653A}
+.chk-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.chk-cta .btn{height:56px;padding:0 14px;font-size:16.5px;font-weight:600;gap:9px}
+.chk-cta .btn svg{flex:none}
+.chk-cta .btn.on{box-shadow:0 0 0 3px #fff,0 0 0 5px currentColor}
+.chk-cta .btn:not(.pink):not(.wa){background:var(--ink)}
+.chk-mail{margin-top:4px}
+.chk-mail .field{margin-top:12px}
+.chk-mail .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk-mail .two .field input{height:48px;font-size:16px}
+.chk-mail .submit{width:100%;margin-top:14px}
+.chk-card .fine{margin-top:14px}
+.chk-card .offer-chip{order:0}
+.chk-card.done-uk .chk-q,.chk-card.done-uk .chk-cta,.chk-card.done-uk .chk-mail,.chk-card.done-uk .chk-res,.chk-card.done-uk .fine{display:none}
+.mbar.both .btn{flex:1;gap:8px;font-weight:600}
+@media(max-width:560px){
+  .chk-cta{grid-template-columns:1fr}
+  .chk-mail .two{grid-template-columns:1fr;gap:0}
+  .seg button{font-size:14px}
+}
+.lead-form.chk-card .fine{order:0}
+.chk-q p>span,.chk-q label>span{flex:1}
+.chk-q label i{font-style:normal;font-weight:400;color:var(--muted)}
+.land-hero h1{font-size:clamp(44px,5.6vw,80px);text-wrap:balance}

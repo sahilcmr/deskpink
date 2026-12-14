@@ -6,7 +6,8 @@ const nodemailer = require("nodemailer");
 
 const TO = process.env.SALES_TO || "sales@deskpink.com";
 const HOST = process.env.ZOHO_SMTP_HOST || "smtp.zoho.in";
-const CHANNELS = ["whatsapp", "email", "uk", "reminder"];
+const CHANNELS = ["whatsapp", "email", "uk", "ae", "reminder"];
+const LANDING = ["uk", "ae"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const clip = (v, n = 300) => (typeof v === "string" ? v : v == null ? "" : String(v)).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n);
@@ -35,21 +36,23 @@ module.exports = async (req, res) => {
     name: oneLine(b.name), company: oneLine(b.company), page: oneLine(b.page), language: oneLine(b.language), region: oneLine(b.region),
     ref: oneLine(b.ref), offer: oneLine(b.offer), offerUntil: oneLine(b.offerUntil),
     activityDate: oneLine(b.activityDate), due: oneLine(b.due), confirmationDue: oneLine(b.confirmationDue), suspensionAfter: oneLine(b.suspensionAfter),
-    crDate: oneLine(b.crDate), remindOn: oneLine(b.remindOn), message: clip(b.message, 4000)
+    crDate: oneLine(b.crDate), remindOn: oneLine(b.remindOn), message: clip(b.message, 4000),
+    ejar: oneLine(b.ejar), balady: oneLine(b.balady), market: oneLine(b.market)
   };
   const a = b.attr && typeof b.attr === "object" ? b.attr : {};
   const attr = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "landing"].filter(k => a[k]).map(k => `${k}: ${oneLine(a[k])}`);
 
   const subject = {
-    whatsapp: `WhatsApp lead (copy): CR ${f.cr || "-"} · ${f.activity || "-"}`,
+    whatsapp: f.ejar ? `WhatsApp lead (copy, ${f.market === "ae" ? "UAE" : "UK"} page): Ejar ${f.ejar} · Balady ${f.balady}${f.due ? " · licence due " + fmt(f.due) : ""}` : `WhatsApp lead (copy): CR ${f.cr || "-"} · ${f.activity || "-"}`,
     email: `Email enquiry: CR ${f.cr || "-"} · ${f.activity || "-"}`,
     uk: `UK enquiry: ${f.company || f.name || email}${f.due ? " · licence due " + fmt(f.due) : ""}`,
+    ae: `UAE enquiry: ${f.company || f.name || email}${f.due ? " · licence due " + fmt(f.due) : ""}`,
     reminder: `Reminder request: ${email} · CR confirmation due ${fmt(f.due) || f.due}`
   }[channel] + (f.ref ? ` [${f.ref}]` : "");
 
   const rows = [
     ["Channel", channel], ["Email", email], ["Name", f.name], ["Company", f.company], ["CR or MISA number", f.cr], ["Activity", f.activity],
-    ["Package", f.pkg], ["Documents ready", f.docs], ["Activity added to CR", fmt(f.activityDate)], ["Activity licence deadline", fmt(f.due) && channel === "uk" ? fmt(f.due) : ""],
+    ["Package", f.pkg], ["Documents ready", f.docs], ["Ejar lease in company name", f.ejar], ["Balady licence", f.balady], ["Activity added to CR", fmt(f.activityDate)], ["Activity licence deadline", channel !== "reminder" ? fmt(f.due) : ""],
     ["Annual confirmation due", fmt(f.confirmationDue)], ["Suspension risk after", fmt(f.suspensionAfter)],
     ["CR registration date", fmt(f.crDate)], ["Confirmation due", channel === "reminder" ? fmt(f.due) : ""], ["Send reminder on", fmt(f.remindOn)],
     ["Offer code", f.offer ? `${f.offer} (10% off the first year, valid until ${f.offerUntil})` : ""], ["Reference", f.ref],
@@ -71,7 +74,7 @@ module.exports = async (req, res) => {
   if (channel !== "whatsapp") {
     const offerLine = f.offer ? `\nYour offer code ${f.offer} gives you an extra 10% off your first year (valid until ${f.offerUntil}). Quote it when you reply.\n` : "";
     let subj = "Your Desk Pink enquiry", body = "";
-    if (channel === "uk") {
+    if (LANDING.includes(channel)) {
       subj = "Your Saudi CR deadlines";
       body = `Hello${f.name ? " " + f.name : ""},\n\nThanks for your enquiry. We'll reply with a quote within 24 hours.\n`
         + (f.due ? `\nYour dates (estimates):\n- Activity licence deadline: ${fmt(f.due)}\n- Annual CR confirmation due: ${fmt(f.confirmationDue)}\n- Suspension risk after: ${fmt(f.suspensionAfter)}\n` : "")

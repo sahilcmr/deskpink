@@ -486,31 +486,68 @@ COUNTRY_FLAGS = {"uk": "gb", "uae": "ae", "usa": "us", "india": "in", "pakistan"
 COUNTRY_TITLE = {"uk": "United Kingdom", "uae": "United Arab Emirates", "usa": "United States", "india": "India", "pakistan": "Pakistan", "egypt": "Egypt"}
 
 # ------------------------------------------------------------------------------------------
-# UK email-first landing page for Google Ads (English only, not indexed)
-def build_uk():
-    path, base = "uk/", "../"
-    from gen import icon
-    MAILI = icon("mail", 18, "currentColor", 1.5)
-    title = "Saudi CR run from the UK? License your activity within 90 days | Desk Pink"
-    desc = "Every licensed activity on a Saudi CR must be licensed within 90 days or it is struck off. Get an Ejar-registered, Balady-ready office in Riyadh, fully online. Email us your CR date."
-    form = f"""
-<form class="lead-form stack hero-form uk-form" id="start" data-uk-form novalidate>
-  <div class="fh"><div><h3>Get your deadline and a quote by email.</h3><p>We reply from sales@deskpink.com within 24 hours.</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
-  <div class="field"><label for="uk-email">Work email</label><input id="uk-email" type="email" data-f="email" autocomplete="email" placeholder="you@company.com" required><div class="err">Add a valid email.</div></div>
-  <div class="field"><label for="uk-name">Your name (optional)</label><input id="uk-name" data-f="name" autocomplete="name"></div>
-  <div class="field"><label for="uk-company">Company (optional)</label><input id="uk-company" data-f="company" autocomplete="organization"></div>
-  <div class="field"><label for="uk-date">When was your activity added to your CR? (optional)</label><input id="uk-date" type="date" data-f="activityDate" data-uk-date></div>
-  <div class="hp" aria-hidden="true"><label>Website <input data-f="website" tabindex="-1" autocomplete="off"></label></div>
-  <button class="btn pink submit" type="submit">Email me my deadline and a quote {ARROW}</button>
-  <p class="fine">{MAILI}<span>No calls unless you ask. Nothing to pay yet.</span></p>
+# Google Ads landing pages (English only, not indexed): /uk/ and /ae/.
+# Same opening as the homepage; the card asks the one question that matters: is the company covered yet?
+LANDINGS = {
+    "uk": {"path": "uk/", "hl": "en-GB", "og": "assets/og/abroad-uk.jpg", "first": "email", "where": "the UK",
+           "title": "Is your Saudi CR safe from the fine? Ejar office for Balady | Desk Pink"},
+    "ae": {"path": "ae/", "hl": "en-AE", "og": "assets/og/abroad-uae.jpg", "first": "whatsapp", "where": "the UAE",
+           "title": "Is your Saudi CR safe from the fine? Ejar office for Balady | Desk Pink"},
+}
+
+def build_landing(code):
+    L_ = LANDINGS[code]; path, base = L_["path"], "../"
+    from gen import icon, hero as home_hero, proof as home_proof
+    MAILI, CHATI = icon("mail", 18, "currentColor", 1.6), icon("chat", 18, "currentColor", 1.6)
+    desc = ("Every activity on a Saudi CR that needs a licence must be licensed within 90 days, and Balady needs an Ejar-registered office. "
+            "Check in 10 seconds, then get an Ejar office in your company's name, fully online.")
+    seg = lambda q: (f'<div class="seg" role="group" data-q="{q}">'
+                     '<button type="button" data-a="yes">Yes</button><button type="button" data-a="no">Not yet</button><button type="button" data-a="unsure">Not sure</button></div>')
+    mail_btn = f'<button type="button" class="btn{" pink" if L_["first"] == "email" else ""}" data-chk-mail>{MAILI}Email us</button>'
+    wa_btn = f'<a class="btn wa" href="#" data-chk-wa target="_blank" rel="noopener">{WA_FLOAT}WhatsApp us</a>'
+    ctas = mail_btn + wa_btn if L_["first"] == "email" else wa_btn + mail_btn
+    card = f"""
+<form class="lead-form stack hero-form chk-card uk-form" id="start" data-uk-form data-chk data-market="{code}" novalidate>
+  <div class="fh"><div><h3>Have you done both?</h3><p>Two taps. Then reach us your way.</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
+  <div class="chk-q"><p><b>1</b><span>Office lease registered on Ejar in your company’s name</span></p>{seg("ejar")}</div>
+  <div class="chk-q"><p><b>2</b><span>Balady licence for each activity on your CR</span></p>{seg("balady")}</div>
+  <div class="chk-q chk-date"><label for="{code}-date"><b>3</b><span>Date the activity was added to your CR <i>(optional)</i></span></label><input id="{code}-date" type="date" data-f="activityDate" data-uk-date></div>
+  <div class="chk-res" data-chk-res hidden aria-live="polite"></div>
+  <div class="chk-cta">{ctas}</div>
+  <div class="chk-mail" data-chk-mailrow hidden>
+    <div class="field"><label for="{code}-email">Work email</label><input id="{code}-email" type="email" data-f="email" autocomplete="email" placeholder="you@company.com"><div class="err">Add a valid email.</div></div>
+    <div class="two"><div class="field"><label for="{code}-name">Name (optional)</label><input id="{code}-name" data-f="name" autocomplete="name"></div>
+    <div class="field"><label for="{code}-company">Company (optional)</label><input id="{code}-company" data-f="company" autocomplete="organization"></div></div>
+    <div class="hp" aria-hidden="true"><label>Website <input data-f="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn pink submit" type="submit">Email me the next steps {ARROW}</button>
+  </div>
+  <p class="fine">{CHATI}<span>We reply within 24 hours on WhatsApp or from sales@deskpink.com. Nothing to pay yet.</span></p>
   <p class="uk-msg" data-uk-msg aria-live="polite"></p>
 </form>"""
+    top = home_hero("Ejar-compliant · Balady-compliant", "Is your Saudi CR", "safe from the\u00a0fine?",
+        "Every activity on your CR that needs a licence must be licensed within 90 days, or it is struck off. Balady only licenses an office "
+        "with a lease registered on Ejar. We give you one in your company’s name, fully online.",
+        '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>', card,
+        f"{base}assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
+        home_proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"),
+                    ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]))
+    top = top.replace('<section class="hero">', '<section class="hero land-hero">', 1)
+    miss = """
+<section class="section uk-sec alt"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>01</b>If it isn’t done</div><h2>What happens<br><span class="soft">if you miss it.</span></h2></div>
+  <p>Office-type activities usually need a Balady licence, and Balady needs a commercial lease registered on Ejar.</p></div>
+  <div class="uk-cards">
+    <div class="uk-card"><h3>Activity struck off</h3><p>An activity that needs a licence and is not licensed within 90 days of registration is removed from your CR.</p></div>
+    <div class="uk-card"><h3>CR suspended</h3><p>Miss the annual CR confirmation by 90 days and the CR is suspended, together with every licence issued under it.</p></div>
+    <div class="uk-card"><h3>Fines up to SAR 50,000</h3><p>Breaches of the Commercial Register Law can be fined up to SAR 50,000, doubled for a repeat within three years.</p></div>
+  </div>
+</div></section>"""
     calc = """
 <section class="section uk-sec"><div class="wrap">
-  <div class="sec-head"><div><div class="kicker"><b>01</b>Your dates</div><h2>When do your<br><span class="soft">90 days run out?</span></h2></div>
+  <div class="sec-head"><div><div class="kicker"><b>02</b>Your dates</div><h2>When do your<br><span class="soft">90 days run out?</span></h2></div>
   <p>There is no single national deadline. Your clock starts on the day your activity was added to your CR.</p></div>
   <div class="uk-calc" data-uk-calc>
-    <div class="field"><label for="uk-date-2">Date the activity was added to your CR</label><input id="uk-date-2" type="date" data-uk-date></div>
+    <div class="field"><label for="land-date-2">Date the activity was added to your CR</label><input id="land-date-2" type="date" data-uk-date></div>
     <div class="uk-out">
       <div><span>Activity licence deadline</span><b data-u="due">Add a date</b></div>
       <div><span>Days left</span><b data-u="left">Add a date</b></div>
@@ -519,60 +556,44 @@ def build_uk():
     </div>
     <p class="uk-late" data-u="late" hidden>Past the 90 days. Talk to us today: the activity may already be struck off.</p>
     <p class="src">Estimates from the Commercial Register Law and its Implementing Regulations. Check your exact dates with the Ministry of Commerce.</p>
-    <a class="btn" href="#start" data-go="#start">Email me these dates</a>
-  </div>
-</div></section>"""
-    miss = """
-<section class="section uk-sec alt"><div class="wrap">
-  <div class="sec-head"><div><div class="kicker"><b>02</b>If you miss it</div><h2>What happens<br><span class="soft">if you miss it.</span></h2></div>
-  <p>Office-type activities usually need a Balady licence, and Balady needs a commercial lease registered on Ejar.</p></div>
-  <div class="uk-cards">
-    <div class="uk-card"><h3>Activity struck off</h3><p>An activity that needs a licence and is not licensed within 90 days of registration is removed from your CR.</p></div>
-    <div class="uk-card"><h3>CR suspended</h3><p>Miss the annual CR confirmation by 90 days and the CR is suspended, together with every licence issued under it.</p></div>
-    <div class="uk-card"><h3>Fines up to SAR 50,000</h3><p>Breaches of the Commercial Register Law can be fined up to SAR 50,000, doubled for a repeat within three years.</p></div>
+    <a class="btn" href="#start" data-go="#start">Send me these dates</a>
   </div>
 </div></section>"""
     why = f"""
-<section class="section uk-sec"><div class="wrap uk-two">
-  <div><div class="kicker"><b>03</b>Why UK-run companies get stuck</div>
+<section class="section uk-sec alt"><div class="wrap uk-two">
+  <div><div class="kicker"><b>03</b>Why companies get stuck</div>
   <h2>Balady needs Ejar.<br><span class="soft">Ejar needs an office.</span></h2></div>
   <div><p class="lead">Balady will not issue a licence without a commercial lease registered on Ejar, and signing one normally means a trip to Riyadh. We hold a real office that meets Balady's minimum requirements and register the Ejar contract in your company's name, all online and in English.</p>
   <div class="uk-price"><div><b>SAR 3,375</b> a month, paid yearly (SAR 40,500 a year, or SAR 10,650 a quarter)</div><p>A full year costs less than the maximum SAR 50,000 fine. Prices exclude 15% VAT. Government fees are separate.</p><a href="{H(base)}#prices">See both plans</a></div>
   <div data-offer-slot></div></div>
 </div></section>"""
     steps = """
-<section class="section uk-sec alt"><div class="wrap">
-  <div class="sec-head"><div><div class="kicker"><b>04</b>How it works</div><h2>Three steps,<br><span class="soft">no flights.</span></h2></div><p>You email us your CR details. We do the Ejar side.</p></div>
-  <ol class="uk-steps"><li><b>Email us your CR details</b><span>Your CR or MISA number and activity. We reply within 24 hours.</span></li>
+<section class="section uk-sec"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>04</b>How it works</div><h2>Three steps,<br><span class="soft">no flights.</span></h2></div><p>You send us your CR details. We do the Ejar side.</p></div>
+  <ol class="uk-steps"><li><b>Send your CR details</b><span>On WhatsApp or by email: your CR or MISA number and activity. We reply within 24 hours.</span></li>
   <li><b>Sign and pay online</b><span>Yearly or quarterly. The first payment is due on signing.</span></li>
   <li><b>We register your Ejar contract</b><span>Your company approves it online. Your licensing provider then files Balady.</span></li></ol>
 </div></section>"""
-    faq = [(("Do I need to travel to Saudi Arabia?", ""), ("No. Documents travel by email, the agreement is signed and paid online, and the Ejar contract is approved online.", "")),
+    faq = [(("Do I need to travel to Saudi Arabia?", ""), ("No. Documents travel by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online.", "")),
            (("Is this a virtual office?", ""), ("No. It is a real office in Riyadh that meets Balady's minimum requirements, with an Ejar contract in your company's name, not an address alone.", "")),
            (("What do you need from me?", ""), ("Your CR or MISA certificate, articles of association, IDs of the signatory and of shareholders owning 25% or more, an authorisation letter and a short activity description.", "")),
            (("Can I cancel?", ""), ("Yes, any time in writing: the fee to date plus a fixed cancellation fee. The contract runs twelve months and renews unless either side opts out with 60 days' notice.", ""))]
+    if code == "ae":
+        faq.insert(1, (("Is Ejar the same as Ejari in Dubai?", ""), ("No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy system in Dubai, and a Dubai Ejari certificate does not count in Saudi Arabia.", "")))
     faqsec = f"""
-<section class="section uk-sec"><div class="wrap">
-  <div class="sec-head"><div><div class="kicker"><b>05</b>Questions</div><h2>Questions,<br><span class="soft">answered.</span></h2></div><p>Anything else? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+<section class="section uk-sec alt"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker"><b>05</b>Questions</div><h2>Questions,<br><span class="soft">answered.</span></h2></div><p>Anything else? <a href="#" data-wa-direct target="_blank" rel="noopener">WhatsApp {PHONE}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
   <div class="qa">{faq_html(faq)}</div>
   <p class="src uk-src">Sources: <a href="https://saudigazette.com.sa/article/665925/saudi-arabia/commerce-ministry-warns-businesses-of-license-cancellation-after-90-days" target="_blank" rel="noopener">Saudi Gazette, 2 November 2026</a> · <a href="https://mc.gov.sa/en/mediacenter/News/Pages/06-07-25-03.aspx" target="_blank" rel="noopener">Ministry of Commerce, annual confirmation</a> · <a href="https://www.spa.gov.sa/en/N2292296" target="_blank" rel="noopener">SPA, law in force 3 April 2025</a></p>
 </div></section>"""
-    hero = f"""<section class="hero uk-hero">
-  <div class="wrap hero-top">
-    <div class="hero-text rv">
-      <span class="eyebrow">For Saudi companies run from the UK</span>
-      <h1>License your Saudi activity<br><span class="soft">within 90 days.</span></h1>
-      <p class="lead">Every activity on a CR that needs a licence must be licensed within 90 days, or it is struck off. Balady needs an Ejar-registered office in Riyadh. We set one up for you fully online, so nobody flies in.</p>
-      <p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>
-    </div>
-    {form}
-  </div>
-</section>"""
-    html = head("sa", base, title, desc, path, None, pairs=[("en-GB", path), ("x-default", path)], og="assets/og/abroad-uk.jpg", robots="noindex,follow")
+    html = head("sa", base, L_["title"], desc, path, None, pairs=[(L_["hl"], path), ("x-default", path)], og=L_["og"], robots="noindex,follow")
     html += header("sa", base, nav(base), "")
-    html += hero + calc + miss + why + steps + faqsec
-    html += footer("sa", base, email_first=True)
+    html += top + miss + calc + why + steps + faqsec
+    html += footer("sa", base, both=True)
     write(path, html)
+
+def build_uk():
+    for k in LANDINGS: build_landing(k)
 
 def wa_cta(where):
     """Big WhatsApp button for the founders-abroad pages, with a ready-written message."""
