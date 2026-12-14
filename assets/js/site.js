@@ -116,22 +116,24 @@
     window.clarity("consent");
     window.clarity("set", "language", AR ? "ar" : "en");
   };
-  if (C.ga4) {
+  const GTAG = C.ga4 || C.googleAds;
+  if (GTAG) {
     const g = allowed() ? "granted" : "denied";
     gtag("consent", "default", { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g, wait_for_update: 500 });
     gtag("js", new Date());
-    gtag("config", C.ga4, { page_language: AR ? "ar" : "en", site_region: REGION });
-    addScript("https://www.googletagmanager.com/gtag/js?id=" + C.ga4);
+    if (C.ga4) gtag("config", C.ga4, { page_language: AR ? "ar" : "en", site_region: REGION });
+    if (C.googleAds) gtag("config", C.googleAds);
+    addScript("https://www.googletagmanager.com/gtag/js?id=" + GTAG);
   }
   if (C.vercelAnalytics) { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; addScript("/_vercel/insights/script.js", true); }
   if (allowed()) startClarity();
   const grant = yes => {
     consent = yes ? "yes" : "no"; store.set("dp-consent", consent);
     const g = yes ? "granted" : "denied";
-    if (C.ga4) gtag("consent", "update", { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    if (GTAG) gtag("consent", "update", { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
     if (yes) startClarity();
   };
-  if (EU && !consent && (C.ga4 || C.clarity)) {
+  if (EU && !consent && (GTAG || C.clarity)) {
     const logo = document.querySelector(".logo");
     const home = logo ? logo.getAttribute("href") : "./";
     const bar = document.createElement("div");
@@ -140,11 +142,15 @@
     bar.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (!b) return; grant(b.dataset.pv === "1"); bar.remove(); });
     document.body.appendChild(bar);
   }
+  /* Google Ads "Contact" conversion: once per page, when someone sends an enquiry or taps WhatsApp, email or phone */
+  const LEAD_EVENTS = ["generate_lead", "whatsapp_click", "email_click", "phone_click", "offer_claim"];
+  let adsLeadSent = false;
   const track = (name, params = {}) => {
     const p = Object.assign({ page_path: location.pathname, language: AR ? "ar" : "en", site_region: REGION }, params);
     if (C.ga4) gtag("event", name, p);
     if (clarityOn && window.clarity) window.clarity("event", name);
     if (window.va) window.va("event", { name: name });
+    if (C.googleAdsLead && !adsLeadSent && LEAD_EVENTS.includes(name)) { adsLeadSent = true; gtag("event", "conversion", { send_to: C.googleAdsLead, value: 1.0, currency: "AED" }); }
   };
   window.dpTrack = track;
 
@@ -191,6 +197,7 @@
     const h = a.getAttribute("href") || "";
     if (a.hasAttribute("data-wa-direct")) track("whatsapp_click", { link_location: a.closest(".wa-float") ? "float" : a.closest(".mbar") ? "mobile_bar" : a.closest("footer") ? "footer" : "page" });
     else if (h.startsWith("mailto:")) track("email_click");
+    else if (h.startsWith("tel:")) track("phone_click");
     else if (a.hasAttribute("data-lang-toggle")) track("language_switch", { to_language: AR ? "en" : "ar" });
     else if (a.matches("[data-wa]")) track("whatsapp_click", { link_location: "after_form" });
   });

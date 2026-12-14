@@ -13,6 +13,8 @@ window.DESK_PINK = {
 
   // Analytics. Paste an ID to switch a tool on; leave empty to keep it off.
   ga4: "G-GNCS9GFHF6",              // Google Analytics 4 measurement ID, like "G-XXXXXXXXXX"
+  googleAds: "AW-18632792282",     // Google Ads tag ID, like "AW-1234567890". Loads on every page with Analytics.
+  googleAdsLead: "AW-18632792282/FKnNCN-O5csdENqx57RF", // Google Ads "Contact" conversion. Counted once per page when someone sends an enquiry or taps WhatsApp or email.
   clarity: "zoz5yayzy0",          // Microsoft Clarity project ID, like "abcd1234ef"
   vercelAnalytics: true    // true once Web Analytics is enabled for this project in Vercel
 };

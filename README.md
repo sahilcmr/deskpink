@@ -23,6 +23,8 @@ Each of these pages has a large green WhatsApp button under the short answer and
 
 **Tracking:** set the IDs in `assets/js/config.js`:
 - `ga4`: Google Analytics 4 measurement ID (`G-...`)
+- `googleAds`: Google Ads tag ID (`AW-...`); it rides on the same Google tag as Analytics, on every page
+- `googleAdsLead`: the Google Ads "Contact" conversion (`AW-.../...`); counted once per page when someone sends an enquiry, taps WhatsApp, email or phone, or claims the offer
 - `clarity`: Microsoft Clarity project ID
 - `vercelAnalytics`: `true` once Web Analytics is switched on in Vercel
 
