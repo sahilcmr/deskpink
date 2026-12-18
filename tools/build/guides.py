@@ -497,7 +497,7 @@ LANDINGS = {
 
 def build_landing(code):
     L_ = LANDINGS[code]; path, base = L_["path"], "../"
-    from gen import icon, hero as home_hero, proof as home_proof
+    from gen import icon, hero as home_hero, proof as home_proof, phone_field
     MAILI, CHATI = icon("mail", 18, "currentColor", 1.6), icon("chat", 18, "currentColor", 1.6)
     desc = ("Every activity on a Saudi CR that needs a licence must be licensed within 90 days, and Balady needs an Ejar-registered office. "
             "Check in 10 seconds, then get an Ejar office in your company's name, fully online.")
@@ -513,6 +513,7 @@ def build_landing(code):
   <div class="chk-q"><p><b>2</b><span>Balady licence for each activity on your CR</span></p>{seg("balady")}</div>
   <div class="chk-q chk-date"><label for="{code}-date"><b>3</b><span>Date the activity was added to your CR <i>(optional)</i></span></label><input id="{code}-date" type="date" data-f="activityDate" data-uk-date></div>
   <div class="chk-res" data-chk-res hidden aria-live="polite"></div>
+  {phone_field(code, {"uk": "+44", "ae": "+971"}.get(code, "+966"))}
   <div class="chk-cta">{ctas}</div>
   <div class="chk-mail" data-chk-mailrow hidden>
     <div class="field"><label for="{code}-email">Work email</label><input id="{code}-email" type="email" data-f="email" autocomplete="email" placeholder="you@company.com"><div class="err">Add a valid email.</div></div>

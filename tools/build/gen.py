@@ -117,7 +117,20 @@ def header(region, base, links, page=""):
 </header>
 <main>'''
 
-def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your company details.", sub="We’ll respond within 24 hours."):
+CC = [("+966", "Saudi Arabia"), ("+971", "UAE"), ("+973", "Bahrain"), ("+965", "Kuwait"), ("+968", "Oman"), ("+974", "Qatar"), ("+962", "Jordan"), ("+20", "Egypt"),
+      ("+44", "UK"), ("+1", "US and Canada"), ("+91", "India"), ("+92", "Pakistan"), ("+", "Other")]
+
+def cc_options(cc="+966"):
+    return "".join(f'<option value="{c}"{" selected" if c == cc else ""}>{c} {n}</option>' for c, n in CC)
+
+def phone_field(fid, cc="+966", label="Mobile number (WhatsApp)"):
+    """Required number with its country code. site.js checks it and adds it to every enquiry."""
+    return (f'<div class="field" data-phone-field><label for="{fid}-phone">{label}</label>'
+            f'<div class="phone"><select data-cc aria-label="Country code" autocomplete="tel-country-code">{cc_options(cc)}</select>'
+            f'<input id="{fid}-phone" type="tel" data-phone autocomplete="tel-national" inputmode="tel" placeholder="5X XXX XXXX" required></div>'
+            f'<div class="err">Add your mobile number with the country code.</div></div>')
+
+def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your company details.", sub="We’ll respond within 24 hours.", cc="+966"):
     return f'''
 <form class="lead-form {layout}" id="{fid}" data-form novalidate>
   <div class="fh"><div><h3>{title}</h3><p>{sub}</p></div><div class="badge24" aria-hidden="true"><b>24h</b><span>reply</span></div></div>
@@ -128,6 +141,7 @@ def lead_form(fid, layout, id_label, id_ph, chips=None, title="Share your compan
     <div class="combo-list" id="{fid}-list" role="listbox" aria-label="Business activities"></div>
     <div class="err">Choose or type your company’s activity.</div>
   </div>
+  {phone_field(fid, cc)}
   <div class="picked" aria-live="polite"><span data-picked></span><button type="button" data-unpick aria-label="Remove">&times;</button></div>
   <button class="btn pink submit" type="submit">Start now {ARROW}</button>
   <p class="fine">{CHAT}<span>Opens WhatsApp with your details ready. Nothing to pay yet.</span></p>
@@ -348,6 +362,7 @@ sa += f'''
         <p class="src">An estimate based on Articles 11 and 15 of the Commercial Register Law. Check your exact date with the Ministry of Commerce.</p>
         <div class="remind" data-remind hidden>
           <p>Email me a reminder 30 days before my confirmation is due.</p>
+          {phone_field("remind")}
           <div class="remind-row"><input type="email" data-remind-email autocomplete="email" placeholder="you@company.com" aria-label="Your email"><button type="button" class="btn ghost sm" data-remind-send>Remind me</button></div>
           <p class="remind-msg" aria-live="polite"></p>
         </div>
@@ -509,14 +524,14 @@ def ksa_band(base):
   </div>
 </section>'''
 
-def final(fid, id_label, id_ph, base, title_a, title_b, num="02"):
+def final(fid, id_label, id_ph, base, title_a, title_b, num="02", cc="+966"):
     return f'''<section class="section" id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="final rv">
       <div class="dots-bg" aria-hidden="true">{dots_bg}</div>
       <div style="position:relative"><div class="kicker"><b>{num}</b>Get started</div><h2>{title_a}<br><span class="soft">{title_b}</span></h2>
         <p class="lead">Send your details now. We’ll respond within 24 hours.</p>{contacts("x")}</div>
-      {lead_form(fid, "stack", id_label, id_ph)}
+      {lead_form(fid, "stack", id_label, id_ph, cc=cc)}
     </div>
   </div>
 </section>'''
@@ -527,7 +542,7 @@ uae = head("uae", "../", "Business Address in the UAE | Desk Pink UAE",
 uae += header("uae", "../", [("What you need", "#needs"), ("Saudi Arabia", "../"), ("Contact", "#contact")], "uae/")
 uae_hero = hero("Desk Pink UAE", "Business address", "in the UAE.",
     "Tell us what your company needs in the UAE. We’ll respond within 24 hours.", "",
-    lead_form("start", "stack hero-form", "Trade licence number", "e.g. 1234567"),
+    lead_form("start", "stack hero-form", "Trade licence number", "e.g. 1234567", cc="+971"),
     "../assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge", "50% 32%", "United Arab Emirates")
 uae += f'''
 {uae_hero}
@@ -538,7 +553,7 @@ uae += f'''
   </div>
 </section>
 {ksa_band("../")}
-{final("start-2", "Trade licence number", "e.g. 1234567", "../", "Start with", "Desk Pink UAE.")}
+{final("start-2", "Trade licence number", "e.g. 1234567", "../", "Start with", "Desk Pink UAE.", cc="+971")}
 '''
 uae += footer("uae", "../")
 open(f"{OUT}/uae/index.html", "w").write(uae)
@@ -600,8 +615,7 @@ def brief_form():
     chips = "".join(f'<button type="button" class="svc-chip" data-need="{c}" aria-pressed="false">{c}</button>' for _, _, _, cs in SVC for c in cs)
     chips += '<button type="button" class="svc-chip" data-need="Other business solutions" aria-pressed="false">Something else</button>'
     seg = lambda name, opts, on=None: f'<div class="seg" data-seg="{name}" role="radiogroup">' + "".join(f'<button type="button" role="radio" aria-checked="{"true" if o == on else "false"}" class="{"on" if o == on else ""}" data-v="{o}">{o}</button>' for o in opts) + '</div>'
-    codes = [("+966", "Saudi Arabia"), ("+971", "UAE"), ("+973", "Bahrain"), ("+965", "Kuwait"), ("+968", "Oman"), ("+974", "Qatar"), ("+20", "Egypt"), ("+44", "UK"), ("+1", "US and Canada"), ("+91", "India"), ("+", "Other")]
-    code_opts = "".join(f'<option value="{c}">{c} {n}</option>' for c, n in codes)
+    code_opts = cc_options()
     return f'''
 <form class="brief hero-form" id="start" data-brief novalidate>
   <div class="bh"><div><h3>Start your project brief.</h3><p>Three quick steps. We reply within 24 hours.</p></div>
@@ -622,9 +636,9 @@ def brief_form():
   <div class="bstep" data-step="3">
     <div class="two"><div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" placeholder="Full name"></div>
     <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></div></div>
-    <div class="field"><label for="b-phone">Phone</label><div class="phone"><select name="cc" aria-label="Country code" autocomplete="tel-country-code">{code_opts}</select><input id="b-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="5X XXX XXXX"></div></div>
+    <div class="field" data-phone-field><label for="b-phone">Mobile number (WhatsApp)</label><div class="phone"><select name="cc" data-cc aria-label="Country code" autocomplete="tel-country-code">{code_opts}</select><input id="b-phone" name="phone" data-phone type="tel" autocomplete="tel-national" inputmode="tel" placeholder="5X XXX XXXX" required></div></div>
     <div class="field"><label>Best way to reach you</label>{seg("contact", ["WhatsApp", "Email", "Phone call"], "WhatsApp")}</div>
-    <p class="berr" data-err="3">Add your name, a valid email and a phone number.</p>
+    <p class="berr" data-err="3">Add your name, a valid email and your mobile number with the country code.</p>
   </div>
   <div class="bnav">
     <button type="button" class="btn ghost" data-prev hidden>Back</button>

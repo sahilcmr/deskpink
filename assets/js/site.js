@@ -32,6 +32,7 @@
     pkgWord: "الباقة", paidY: "مدفوع سنوياً", paidQ: "مدفوع ربع سنوي", perY: "في السنة، تُدفع عند التوقيع", perQ: "في الربع، الأول عند التوقيع", perMonth: n => `${n} ر.س شهرياً`,
     ofN: (n, m) => `${n} من ${m}`, tapAdd: "اضغط للإضافة", added: "أُضيف إلى رسالتك",
     bHello: "السلام عليكم ديسك بينك، هذا ملخص مشروعي.", bServices: "الخدمات", bCompany: "الشركة", bStart: "موعد البدء", bBudget: "الميزانية", bNotes: "ملاحظات",
+    lPhone: "الجوال", pBad: "أضف رقم جوالك مع رمز الدولة.",
     bName: "الاسم", bEmail: "البريد الإلكتروني", bPhone: "الجوال", bReach: "أفضل طريقة للتواصل معي", bWa: "واتساب",
     bDoneH: "تم استلام ملخصك. شكراً لك.", bDoneP: c => `سنتواصل معك عبر ${c} خلال 24 ساعة.`, bChat: "تحدث معنا على واتساب الآن",
     future: "هذا التاريخ في المستقبل. أضف تاريخ تسجيل سجلك التجاري.", dueToday: "مستحق اليوم",
@@ -85,7 +86,8 @@
     pkgWord: "Package", paidY: "paid yearly", paidQ: "paid quarterly", perY: "a year, paid on signing", perQ: "a quarter, the first on signing", perMonth: n => `SAR ${n} a month`,
     ofN: (n, m) => `${n} of ${m}`, tapAdd: "Tap to add", added: "Added to your message",
     bHello: "Hello Desk Pink, here's my project brief.", bServices: "Services", bCompany: "Company", bStart: "Start", bBudget: "Budget", bNotes: "Notes",
-    bName: "Name", bEmail: "Email", bPhone: "Phone", bReach: "Best way to reach me", bWa: "WhatsApp",
+    lPhone: "Mobile", pBad: "Add your mobile number with the country code.",
+    bName: "Name", bEmail: "Email", bPhone: "Mobile", bReach: "Best way to reach me", bWa: "WhatsApp",
     bDoneH: "Brief received. Thank you.", bDoneP: c => `We’ll contact you by ${c.toLowerCase()} within 24 hours.`, bChat: "Chat on WhatsApp now",
     future: "That date is in the future. Add the date your CR was registered.", dueToday: "Due today",
     days: n => `${fmtN(n)} days`, dayWord: n => n === 1 ? "day" : "days", capSuffix: "until your CR confirmation",
@@ -200,6 +202,40 @@
   } catch (e) {}
   const srcTag = () => { try { return sessionStorage.getItem("dp-src") || ""; } catch (e) { return ""; } };
   const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); if (offerOn()) L.push(T.oLine(REF, offerUntil())); L.push(`${T.lRef}: ${REF}`); return L; };
+
+  /* Mobile number with its country code: required on every form, shared between the forms on a page */
+  const TZ_CC = { "Asia/Riyadh": "+966", "Asia/Dubai": "+971", "Asia/Bahrain": "+973", "Asia/Kuwait": "+965", "Asia/Muscat": "+968", "Asia/Qatar": "+974",
+    "Asia/Amman": "+962", "Africa/Cairo": "+20", "Europe/London": "+44", "Asia/Kolkata": "+91", "Asia/Calcutta": "+91", "Asia/Karachi": "+92" };
+  const phoneOf = scope => {
+    const f = scope && $("[data-phone-field]", scope);
+    if (!f) return { ok: true, value: "", field: null };
+    const cc = ($("[data-cc]", f) || {}).value || "+", raw = ($("[data-phone]", f) || {}).value || "";
+    let d = raw.trim().replace(/[^\d+]/g, "");
+    if (d.startsWith("00")) d = "+" + d.slice(2);
+    const full = d.startsWith("+") ? d : cc === "+" ? "" : cc + d.replace(/^0+/, "");
+    const ok = /^\+[1-9]\d{7,14}$/.test(full) && !(full.startsWith("+966") && full.length !== 13) && !(full.startsWith("+971") && (full.length < 12 || full.length > 13));
+    return { ok, value: ok ? full : "", field: f };
+  };
+  const checkPhone = (scope, focus = true) => {
+    const p = phoneOf(scope);
+    if (p.field) { p.field.classList.toggle("bad", !p.ok); if (!p.ok && focus) $("[data-phone]", p.field).focus(); }
+    return p;
+  };
+  (() => {
+    const fields = $$("[data-phone-field]");
+    if (!fields.length) return;
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    const guess = TZ_CC[tz] || (tz.startsWith("America/") ? "+1" : "");
+    fields.forEach(f => {
+      const sel = $("[data-cc]", f), inp = $("[data-phone]", f);
+      if (!sel || !inp) return;
+      if (guess && [...sel.options].some(o => o.value === guess)) sel.value = guess;
+      const ph = () => { inp.placeholder = sel.value === "+966" || sel.value === "+971" ? "5X XXX XXXX" : sel.value === "+" ? "+44 7700 900123" : (AR ? "رقم الجوال" : "Mobile number"); };
+      ph();
+      sel.addEventListener("change", () => { ph(); f.classList.remove("bad"); fields.forEach(o => { const s2 = $("[data-cc]", o); if (s2 && s2 !== sel) s2.value = sel.value; }); });
+      inp.addEventListener("input", () => { f.classList.remove("bad"); fields.forEach(o => { const i2 = $("[data-phone]", o); if (i2 && i2 !== inp) i2.value = inp.value; }); });
+    });
+  })();
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
     const h = a.getAttribute("href") || "";
@@ -318,6 +354,7 @@
     const hello = TOPIC === "solutions" ? T.helloSol : T.hello;
     const act = state.code ? `${state.activity} (ISIC ${state.code})` : state.activity;
     const L = [hello, "", `${T.lRegion}: ${REGION_NAME}`, `${idLabel(form)}: ${state.cr}`, `${T.lActivity}: ${act}`];
+    const ph = phoneOf(form).value; if (ph) L.push(`${T.lPhone}: ${ph}`);
     if (state.pkg) L.push(`${T.lPackage}: ${state.pkg}`);
     if (state.docs.length) L.push(`${T.lDocs}: ${T.docsOf(state.docs.length, 5)}`);
     if (state.need.length) L.push(`${T.lLooking}: ${state.need.join(AR ? "، " : ", ")}`);
@@ -356,7 +393,9 @@
     const actOk = act.value.trim().length >= 2;
     cr.closest(".field").classList.toggle("bad", !crOk);
     act.closest(".field").classList.toggle("bad", !actOk);
-    if (!crOk) { cr.focus(); ok = false; } else if (!actOk) { act.focus(); ok = false; }
+    const ph = checkPhone(form, false);
+    if (!crOk) { cr.focus(); ok = false; } else if (!actOk) { act.focus(); ok = false; } else if (!ph.ok) { $("[data-phone]", ph.field).focus(); ok = false; }
+    if (!ph.ok) ok = false;
     return ok;
   };
 
@@ -375,10 +414,10 @@
       const wa = waUrl(text);
       window.open(wa, "_blank", "noopener");
       track("generate_lead", { form_id: form.id, method: "whatsapp", activity_code: state.code || "other", package_name: state.pkg || "" });
-      sendLead({ channel: "whatsapp", cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
+      sendLead({ channel: "whatsapp", phone: phoneOf(form).value, cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
       if (C.formEndpoint) {
         fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ language: AR ? "ar" : "en", region: REGION_NAME, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
+          body: JSON.stringify({ language: AR ? "ar" : "en", region: REGION_NAME, phone: phoneOf(form).value, id_number: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, looking_for: state.need.join(", "), message: text }) }).catch(() => {});
       }
       $$("[data-wa]", form).forEach(a => a.href = wa);
       $$("[data-mail]", form).forEach(a => a.href = mailUrl(text));
@@ -482,7 +521,7 @@
     })));
     const okStep = n => n === 1 ? state.need.length > 0
       : n === 2 ? val("company").length >= 2 && !!seg("timeline")
-      : val("name").length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) && val("phone").replace(/\D/g, "").length >= 7;
+      : val("name").length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) && checkPhone(brief, false).ok;
     const show = n => {
       step = n;
       steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
@@ -502,7 +541,7 @@
       e.preventDefault();
       if (!okStep(3)) { $('[data-err="3"]', brief).classList.add("show"); return; }
       const d = { services: state.need.join(", "), company: val("company"), timeline: seg("timeline"), budget: val("budget"), notes: val("notes"),
-                  name: val("name"), email: val("email"), phone: `${val("cc")} ${val("phone")}`.trim(), contact: seg("contact") || T.bWa };
+                  name: val("name"), email: val("email"), phone: phoneOf(brief).value, contact: seg("contact") || T.bWa };
       const text = [T.bHello, "", `${T.bServices}: ${d.services}`, `${T.bCompany}: ${d.company}`, `${T.bStart}: ${d.timeline}`, `${T.bBudget}: ${d.budget}`]
         .concat(d.notes ? [`${T.bNotes}: ${d.notes}`] : [])
         .concat(["", `${T.bName}: ${d.name}`, `${T.bEmail}: ${d.email}`, `${T.bPhone}: ${d.phone}`, `${T.bReach}: ${d.contact}`]).concat(trailer()).join("\n");
@@ -674,7 +713,7 @@
       if (!EMAIL_RE.test(email)) { inp.closest(".field").classList.add("bad"); inp.focus(); return; }
       btn.disabled = true; msg.textContent = T.mSending;
       const text = message(form);
-      const ok = await sendLead({ channel: "email", email, cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
+      const ok = await sendLead({ channel: "email", email, phone: phoneOf(form).value, cr: state.cr, activity: state.activity, package: state.pkg, documents_ready: state.docs.length, message: text });
       track("generate_lead", { form_id: form.id, method: "email", activity_code: state.code || "other", package_name: state.pkg || "" });
       btn.disabled = false;
       if (ok) { msg.textContent = T.mOk; row.classList.add("ok"); }
@@ -760,10 +799,11 @@
     const ri = $("[data-remind-email]", remind), rb = $("[data-remind-send]", remind), rm = $(".remind-msg", remind);
     rb.addEventListener("click", async () => {
       const email = ri.value.trim();
+      if (!checkPhone(remind).ok) { rm.textContent = T.pBad; return; }
       if (!EMAIL_RE.test(email)) { rm.textContent = T.mBad; ri.focus(); return; }
       rb.disabled = true; rm.textContent = T.mSending;
       const before = new Date(due); before.setDate(before.getDate() - 30);
-      const ok = await sendLead({ channel: "reminder", email, crDate: crDate.value, due: due.toISOString().slice(0, 10), remindOn: before.toISOString().slice(0, 10) });
+      const ok = await sendLead({ channel: "reminder", email, phone: phoneOf(remind).value, crDate: crDate.value, due: due.toISOString().slice(0, 10), remindOn: before.toISOString().slice(0, 10) });
       rb.disabled = false; rm.textContent = ok ? T.rOk(fmtD(due)) : T.rFail;
       if (ok) track("reminder_signup", { tool: "cr_confirmation" });
     });
@@ -802,6 +842,7 @@
     const text = (extra = []) => {
       const L = [T.chkHello(WHERE), "", `${T.chkEjar}: ${lab("ejar")}`, `${T.chkBalady}: ${lab("balady")}`, `${T.chkDate}: ${D ? fmtD(D.reg) : T.chkNone}`];
       if (D) L.push(`${T.ukDue}: ${fmtD(D.due)} (${leftLong()})`);
+      const ph = phoneOf(ukForm).value; if (ph) L.push(`${T.lPhone}: ${ph}`);
       return L.concat(extra, trailer()).join("\n");
     };
     const refresh = () => {
@@ -838,8 +879,9 @@
       reveal("check"); refresh();
     }));
     $$("[data-a]", ukForm).forEach(x => x.setAttribute("aria-pressed", "false"));
-    const payload = () => ({ ejar: lab("ejar"), balady: lab("balady"), activityDate: D ? iso(D.reg) : "", due: D ? iso(D.due) : "", confirmationDue: D ? iso(D.conf) : "", suspensionAfter: D ? iso(D.susp) : "", market });
-    waBtn && waBtn.addEventListener("click", () => {
+    const payload = () => ({ phone: phoneOf(ukForm).value, ejar: lab("ejar"), balady: lab("balady"), activityDate: D ? iso(D.reg) : "", due: D ? iso(D.due) : "", confirmationDue: D ? iso(D.conf) : "", suspensionAfter: D ? iso(D.susp) : "", market });
+    waBtn && waBtn.addEventListener("click", e => {
+      if (!checkPhone(ukForm).ok) { e.preventDefault(); return; }
       waBtn.href = waUrl(text());
       sendLead(Object.assign({ channel: "whatsapp", message: text() }, payload()));
       track("whatsapp_click", { link_location: "check_card" });
@@ -859,6 +901,7 @@
     ukForm.addEventListener("submit", async e => {
       e.preventDefault();
       if (mailRow && mailRow.hidden) { openMail(); return; }
+      if (!checkPhone(ukForm).ok) return;
       const email = f("email").value.trim();
       if (!EMAIL_RE.test(email)) { f("email").closest(".field").classList.add("bad"); f("email").focus(); return; }
       if (f("website").value) return;
