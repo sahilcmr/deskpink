@@ -11,6 +11,9 @@ window.DESK_PINK = {
   // a copy of every enquiry. Leave empty to use WhatsApp only.
   formEndpoint: "",
 
+  // Where website enquiries go: the Desk Pink CRM. Each one becomes a lead with a planned next move.
+  leadEndpoint: "https://crm.deskpink.com/api/intake",
+
   // Analytics. Paste an ID to switch a tool on; leave empty to keep it off.
   ga4: "G-GNCS9GFHF6",              // Google Analytics 4 measurement ID, like "G-XXXXXXXXXX"
   googleAds: "AW-18632792282",     // Google Ads tag ID, like "AW-1234567890". Loads on every page with Analytics.
