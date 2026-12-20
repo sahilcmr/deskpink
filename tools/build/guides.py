@@ -207,10 +207,10 @@ def first_sentence(a):
     en, ar = a["a"]
     return P((cut(en), cut(ar)))
 
-def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90."), md=True, wa_first=False):
+def page_shell(path, title, desc, og, graph, has_ar, content, base, final_title=("Get your Ejar address", "before day 90."), md=True, wa_first=False, dates=(PUBLISHED, MODIFIED)):
     pairs = [("en", path), ("ar", "ar/" + path), ("x-default", path)] if has_ar else []
     ld = {"@context": "https://schema.org", "@graph": graph}
-    meta = f'\n<meta property="article:published_time" content="{PUBLISHED}">\n<meta property="article:modified_time" content="{MODIFIED}">'
+    meta = f'\n<meta property="article:published_time" content="{dates[0]}">\n<meta property="article:modified_time" content="{dates[1]}">'
     if md: meta += f'\n<link rel="alternate" type="text/markdown" href="{md_url(path)}">'
     html = head("sa", base, title, desc, path, ld, pairs=pairs, og=f"assets/og/{og}.jpg", ogtype="article", extra_meta=meta)
     html += header("sa", base, nav(base), path if has_ar else "")
@@ -289,12 +289,24 @@ def trim(t, n=158):
     cut = t[:n].rsplit(" ", 1)[0].rstrip(",;:،")
     return cut + "…"
 
+MONTHS = (("January", "يناير"), ("February", "فبراير"), ("March", "مارس"), ("April", "أبريل"), ("May", "مايو"), ("June", "يونيو"),
+          ("July", "يوليو"), ("August", "أغسطس"), ("September", "سبتمبر"), ("October", "أكتوبر"), ("November", "نوفمبر"), ("December", "ديسمبر"))
+
+def answer_updated(a):
+    """The "Updated ..." line for an answer: its own date if it has one, else the site-wide date."""
+    if not a.get("date"): return UPDATED
+    y, m, d = (int(x) for x in a["date"].split("-"))
+    return (f"Updated {d} {MONTHS[m - 1][0]} {y}", f"آخر تحديث: {d} {MONTHS[m - 1][1]} {y}")
+
 def build_answer(a):
     path = f"answers/{a['slug']}/"; base = base_of(path)
     q = P(a["q"]); ans = P(a["a"])
     lab, _ = CLUSTER[a["c"]]
     crumbs = [("Home", ""), ("Answers", "answers/"), (q, None)]
     t = a.get("t", a["q"])  # a shorter title for search results, where the question is long
+    pub = mod = a.get("date") or None  # answers added after the first batch carry their own date
+    pub, mod = (pub or PUBLISHED), (mod or MODIFIED)
+    upd = answer_updated(a)
     title = P((t[0] + " | Desk Pink", t[1] + " | ديسك بينك"))
     desc = P((trim(a["a"][0]), trim(a["a"][1])))
     body = ""
@@ -310,7 +322,7 @@ def build_answer(a):
 <span class="eyebrow">{P(lab)}</span>
 <h1 class="q">{q}</h1>
 <div class="answer"><span class="answer-k">Short answer</span><p>{ans}</p></div>
-<p class="meta"><span>{P(UPDATED)}</span><span aria-hidden="true">·</span><span>Desk Pink</span></p>
+<p class="meta"><span>{P(upd)}</span><span aria-hidden="true">·</span><span>Desk Pink</span></p>
 </div></section>
 <section class="doc"><div class="wrap doc-grid">
 <article class="prose">{facts_html(a["facts"])}{body}
@@ -323,17 +335,17 @@ def build_answer(a):
     url = SITE + path
     graph = [
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "en",
-         "datePublished": PUBLISHED, "dateModified": MODIFIED, "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
+         "datePublished": pub, "dateModified": mod, "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
          "about": {"@id": SITE + "#balady-ready-office"}, "publisher": {"@id": SITE + "#org"},
          "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".doc-hero h1", ".answer p"]}},
-        {"@type": "Article", "@id": url + "#article", "headline": q, "description": desc, "datePublished": PUBLISHED, "dateModified": MODIFIED,
+        {"@type": "Article", "@id": url + "#article", "headline": q, "description": desc, "datePublished": pub, "dateModified": mod,
          "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}, "mainEntityOfPage": url, "inLanguage": "en",
          "image": SITE + f"assets/og/answers-{a['c']}.jpg", "isAccessibleForFree": True, "articleSection": P(lab),
          "citation": [S[k][1] for k in a["src"]]},
-        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "dateCreated": PUBLISHED,
-            "acceptedAnswer": {"@type": "Answer", "text": ans, "dateCreated": PUBLISHED, "url": url, "author": {"@id": SITE + "#org"}}}]},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "dateCreated": pub,
+            "acceptedAnswer": {"@type": "Answer", "text": ans, "dateCreated": pub, "url": url, "author": {"@id": SITE + "#org"}}}]},
         ORG, crumbs_ld(crumbs, path)]
-    page_shell(path, title, desc, f"answers-{a['c']}", graph, True, content, base)
+    page_shell(path, title, desc, f"answers-{a['c']}", graph, True, content, base, dates=(pub, mod))
     REGISTRY.append({"path": path, "title": title, "desc": desc, "ar": True, "kind": "answer", "data": a, "prio": "0.7"})
 
 def build_answers_hub():

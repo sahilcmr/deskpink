@@ -4,6 +4,7 @@ from content_guides import L
 
 ANSWERS_4 = [
 {"slug": "can-i-get-a-balady-licence-with-a-coworking-desk", "c": "cr",
+ "date": "2026-12-12",
  "q": L("Can I get a Balady licence with a coworking desk or a virtual office?", "هل أحصل على رخصة بلدي بمكتب في مساحة عمل مشتركة أو بمكتب افتراضي؟"),
  "t": L("Coworking Desk or Virtual Office for Balady?", "مكتب مشترك أو افتراضي لرخصة بلدي؟"),
  "a": L("Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m². A hot desk, a shared desk or an address on its own is not one of them, even with an Ejar contract. What counts is the type and area of the office on the lease.",
@@ -22,6 +23,7 @@ ANSWERS_4 = [
  "cta": (L("Check your office", "تحقق من مكتبك"), "guides/balady-office-requirements/")},
 
 {"slug": "is-a-small-serviced-office-enough-for-balady", "c": "cr",
+ "date": "2026-12-12",
  "q": L("Is a 7 m² serviced office enough for a Balady licence?", "هل يكفي مكتب بمساحة 7 م² في مركز أعمال لرخصة بلدي؟"),
  "a": L("Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself needs at least 250 m² in an existing building or 450 m² in a standalone one, Monsha'at approval, and at least half its area kept for shared services. Any other office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. Ask the provider which type its office is before you sign.",
         "فقط إذا كان مكتباً مغلقاً داخل حاضنة أعمال. فاشتراطات المكاتب (1446هـ / 2024م) تسمح بمساحة 7 م² لهذا النوع، على أن تكون الحاضنة نفسها 250 م² على الأقل ضمن مبنى قائم أو 450 م² في مبنى مستقل، وبموافقة منشآت، وأن تخصص نصف مساحتها على الأقل للخدمات المشتركة. أما أي مكتب آخر في مبنى تجاري فيحتاج إلى 18 م² على الأقل، مع ضلع أقصر لا يقل عن 4 م إذا كان مجزأً من دور مفتوح. اسأل المزوّد عن نوع مكتبه قبل التوقيع."),
@@ -39,6 +41,7 @@ ANSWERS_4 = [
  "cta": (L("Check your office", "تحقق من مكتبك"), "guides/balady-office-requirements/")},
 
 {"slug": "how-to-choose-an-ejar-office-provider-in-riyadh", "c": "vo",
+ "date": "2026-12-12",
  "q": L("How do I choose an Ejar office provider in Riyadh?", "كيف أختار مزوّد مكتب بعقد إيجار في الرياض؟"),
  "a": L("Check six things before you pay. The lease is commercial and registered on Ejar in your company's name. The office type and area meet Balady's minimums: 18 m² in a commercial building, or 7 m² inside an approved business incubator. The premises documents work for the national address. The price states VAT and any Ejar or government fees. The term and renewal fit your CR plans. And the exit terms are in writing. A low monthly price that fails one of these can cost you the activity under the 90-day rule.",
         "تحقق من ستة أمور قبل الدفع: أن يكون العقد تجارياً وموثقاً على إيجار باسم شركتك، وأن يستوفي نوع المكتب ومساحته الحد الأدنى لبلدي، أي 18 م² في مبنى تجاري أو 7 م² داخل حاضنة أعمال معتمدة، وأن تصلح مستندات المقر للعنوان الوطني، وأن يوضّح السعر ضريبة القيمة المضافة وأي رسوم لإيجار أو رسوم حكومية، وأن تناسب المدة والتجديد خطط سجلك، وأن تكون شروط الإنهاء مكتوبة. فالسعر الشهري المنخفض الذي يُخفق في أحدها قد يكلفك النشاط بموجب قاعدة الـ90 يوماً."),
@@ -59,6 +62,7 @@ ANSWERS_4 = [
  "src": ["office_rules", "ejar", "aleqt_balady", "spl"]},
 
 {"slug": "what-if-a-cr-activity-needs-no-licence", "c": "ninety",
+ "date": "2026-12-12",
  "q": L("What if a CR activity doesn't need a licence?", "ماذا لو كان نشاط السجل التجاري لا يتطلب ترخيصاً؟"),
  "a": L("It is not removed for lacking a licence, but you must be able to prove that you actually practise it. The Ministry of Commerce said on 2 November 2026 that, under Article 4 of the Commercial Register Law implementing regulations, the registration of an activity can be cancelled if the required licence is not issued within 90 days, or if the trader cannot provide proof of practising an activity that needs no licence. Check each activity on the Saudi Business Center to see which group it falls in.",
         "لا يُشطب لعدم وجود ترخيص، لكن يجب أن تتمكن من إثبات ممارستك الفعلية له. فقد أوضحت وزارة التجارة في 2 نوفمبر 2026 أنه بموجب المادة الرابعة من اللائحة التنفيذية لنظام السجل التجاري يُلغى قيد النشاط إذا لم يصدر الترخيص المطلوب خلال 90 يوماً، أو إذا لم يقدّم التاجر ما يثبت ممارسته لنشاط لا يتطلب ترخيصاً. تحقق من كل نشاط في المركز السعودي للأعمال لمعرفة فئته."),

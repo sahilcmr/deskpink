@@ -1,7 +1,7 @@
 # What happens if my company's Ejar contract expires?
 
 https://www.deskpink.com/answers/what-happens-if-my-ejar-contract-expires/
-Updated 2026-12-07
+Updated 2026-12-20
 
 **Short answer:** Your Balady licence can't be renewed on that lease. Since 4 October 2020, commercial licence procedures on Balady need an Ejar contract number, and renewing a licence needs a current Ejar lease and a valid CR. So renew the lease, or register a new one, before your licence comes up for renewal. If you move to new premises, update the national address and the address on your CR as well.
 

@@ -1,7 +1,7 @@
 # What changed under Saudi Arabia's new Commercial Register Law?
 
 https://www.deskpink.com/answers/what-changed-in-the-new-commercial-register-law/
-Updated 2026-12-07
+Updated 2026-12-20
 
 **Short answer:** Four things matter most. The law has been in force since 3 April 2025, and a CR no longer has an expiry date. Instead, you confirm the CR data every 12 months, and a CR more than 90 days late is suspended with its licences. One national CR now covers all of a company's activities and branches, in place of separate branch CRs. And each licensable activity must be licensed within 90 days of being registered, or its registration can be cancelled, as the Ministry of Commerce reminded businesses on 2 November 2026.
 

@@ -4,6 +4,7 @@ from content_guides import L
 
 ANSWERS_5 = [
 {"slug": "what-changed-in-the-new-commercial-register-law", "c": "cr",
+ "date": "2026-12-20",
  "q": L("What changed under Saudi Arabia's new Commercial Register Law?", "ما الذي تغيّر في نظام السجل التجاري السعودي الجديد؟"),
  "t": L("New Saudi Commercial Register Law: What Changed", "نظام السجل التجاري الجديد: ما الذي تغيّر"),
  "a": L("Four things matter most. The law has been in force since 3 April 2025, and a CR no longer has an expiry date. Instead, you confirm the CR data every 12 months, and a CR more than 90 days late is suspended with its licences. One national CR now covers all of a company's activities and branches, in place of separate branch CRs. And each licensable activity must be licensed within 90 days of being registered, or its registration can be cancelled, as the Ministry of Commerce reminded businesses on 2 November 2026.",
@@ -23,6 +24,7 @@ ANSWERS_5 = [
  "cta": (L("Check your 90-day deadline", "احسب مهلة الـ90 يوماً"), "guides/90-day-activity-licence-rule/")},
 
 {"slug": "do-branches-need-their-own-cr", "c": "cr",
+ "date": "2026-12-20",
  "q": L("Does each branch need its own CR under the new law?", "هل يحتاج كل فرع إلى سجل تجاري مستقل في النظام الجديد؟"),
  "a": L("No. Since 3 April 2025, one national CR covers all of a company's activities and branches, so separate branch CRs are no longer needed. Companies that already had branch CRs were given a five-year grace period to bring them in line. The premises still matter, though: Balady licenses premises, so each office or shop you work from usually needs its own municipal licence and its own commercial lease registered on Ejar.",
         "لا. فمنذ 3 أبريل 2025 يغطي سجل وطني واحد جميع أنشطة الشركة وفروعها، فلم تعد سجلات الفروع المستقلة لازمة، ومُنحت الشركات التي لديها سجلات فروع مهلة خمس سنوات لتصحيح أوضاعها. لكن المقر ما زال مهماً: فبلدي ترخّص المقار، لذا يحتاج كل مكتب أو محل تعمل منه عادةً إلى رخصة بلدية خاصة به وعقد إيجار تجاري خاص به موثق على إيجار."),
@@ -38,6 +40,7 @@ ANSWERS_5 = [
  "src": ["tamimi_cr", "clyde_regs", "mc_law", "balady"]},
 
 {"slug": "what-happens-if-my-ejar-contract-expires", "c": "ejar",
+ "date": "2026-12-20",
  "q": L("What happens if my company's Ejar contract expires?", "ماذا يحدث إذا انتهى عقد إيجار شركتي؟"),
  "a": L("Your Balady licence can't be renewed on that lease. Since 4 October 2020, commercial licence procedures on Balady need an Ejar contract number, and renewing a licence needs a current Ejar lease and a valid CR. So renew the lease, or register a new one, before your licence comes up for renewal. If you move to new premises, update the national address and the address on your CR as well.",
         "لا يمكن تجديد رخصة بلدي على ذلك العقد. فمنذ 4 أكتوبر 2020 تتطلب إجراءات الرخص التجارية في بلدي رقم عقد إيجار إلكتروني، ويتطلب تجديد الرخصة عقد إيجار سارياً وسجلاً تجارياً سارياً. لذا جدّد العقد أو وثّق عقداً جديداً قبل موعد تجديد الرخصة، وإذا انتقلت إلى مقر جديد فحدّث العنوان الوطني وعنوان السجل التجاري أيضاً."),

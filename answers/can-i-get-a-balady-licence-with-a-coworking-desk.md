@@ -1,7 +1,7 @@
 # Can I get a Balady licence with a coworking desk or a virtual office?
 
 https://www.deskpink.com/answers/can-i-get-a-balady-licence-with-a-coworking-desk/
-Updated 2026-12-07
+Updated 2026-12-12
 
 **Short answer:** Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m². A hot desk, a shared desk or an address on its own is not one of them, even with an Ejar contract. What counts is the type and area of the office on the lease.
 

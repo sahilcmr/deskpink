@@ -1,7 +1,7 @@
 # Does each branch need its own CR under the new law?
 
 https://www.deskpink.com/answers/do-branches-need-their-own-cr/
-Updated 2026-12-07
+Updated 2026-12-20
 
 **Short answer:** No. Since 3 April 2025, one national CR covers all of a company's activities and branches, so separate branch CRs are no longer needed. Companies that already had branch CRs were given a five-year grace period to bring them in line. The premises still matter, though: Balady licenses premises, so each office or shop you work from usually needs its own municipal licence and its own commercial lease registered on Ejar.
 

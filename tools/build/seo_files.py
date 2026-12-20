@@ -159,7 +159,8 @@ for lang, i in LANG.items():
         t += f"\n## {X(T['Sources'], i)}\n\n" + "\n".join(f"- [{S[k][0]}]({S[k][1]})" for k in g["sources"]) + "\n"
         write_md(pre + g["path"], t); md_count += 1
     for a in ANSWERS:
-        t = f"# {X(a['q'], i)}\n\n{SITE}{pre}answers/{a['slug']}/\n{X(T['Updated'], i)}\n\n**{X(T['Short answer'], i)}:** {X(a['a'], i)}\n\n## {X(T['Key facts'], i)}\n\n"
+        upd = (f"Updated {a['date']}", f"آخر تحديث {a['date']}") if a.get("date") else T['Updated']
+        t = f"# {X(a['q'], i)}\n\n{SITE}{pre}answers/{a['slug']}/\n{X(upd, i)}\n\n**{X(T['Short answer'], i)}:** {X(a['a'], i)}\n\n## {X(T['Key facts'], i)}\n\n"
         t += "\n".join(f"- {X(k, i)}: {X(v, i)}" for k, v in a["facts"]) + "\n"
         if a.get("body"): t += "\n" + mdb(a["body"], i) + "\n"
         t += f"\n## {X(T['Price'], i)}\n\n{X(T['Offer'], i)}\n"

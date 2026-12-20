@@ -1,7 +1,7 @@
 # What if a CR activity doesn't need a licence?
 
 https://www.deskpink.com/answers/what-if-a-cr-activity-needs-no-licence/
-Updated 2026-12-07
+Updated 2026-12-12
 
 **Short answer:** It is not removed for lacking a licence, but you must be able to prove that you actually practise it. The Ministry of Commerce said on 2 November 2026 that, under Article 4 of the Commercial Register Law implementing regulations, the registration of an activity can be cancelled if the required licence is not issued within 90 days, or if the trader cannot provide proof of practising an activity that needs no licence. Check each activity on the Saudi Business Center to see which group it falls in.
 

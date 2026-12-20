@@ -1,7 +1,7 @@
 # How do I choose an Ejar office provider in Riyadh?
 
 https://www.deskpink.com/answers/how-to-choose-an-ejar-office-provider-in-riyadh/
-Updated 2026-12-07
+Updated 2026-12-12
 
 **Short answer:** Check six things before you pay. The lease is commercial and registered on Ejar in your company's name. The office type and area meet Balady's minimums: 18 m² in a commercial building, or 7 m² inside an approved business incubator. The premises documents work for the national address. The price states VAT and any Ejar or government fees. The term and renewal fit your CR plans. And the exit terms are in writing. A low monthly price that fails one of these can cost you the activity under the 90-day rule.
 

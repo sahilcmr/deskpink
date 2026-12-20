@@ -1,7 +1,7 @@
 # Is a 7 m² serviced office enough for a Balady licence?
 
 https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/
-Updated 2026-12-07
+Updated 2026-12-12
 
 **Short answer:** Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself needs at least 250 m² in an existing building or 450 m² in a standalone one, Monsha'at approval, and at least half its area kept for shared services. Any other office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. Ask the provider which type its office is before you sign.
 
