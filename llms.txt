@@ -36,7 +36,7 @@ Key facts (updated 2026-12-07):
 - [Egypt](https://www.deskpink.com/abroad/egypt/): Running a Saudi company from Egypt? Get an Ejar-registered business address in Riyadh without travelling. Arabic or English, USD 900 a month, reply within 24 hours.
 
 ## Answers (one question per page, English and Arabic)
-- [All answers](https://www.deskpink.com/answers/): Direct, dated answers to 45 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.
+- [All answers](https://www.deskpink.com/answers/): Direct, dated answers to 48 questions about Saudi Arabia's 90-day CR licensing rule, Ejar contracts, Balady, the national address, prices and setting up from abroad.
 
 ### The 90-day rule
 - [What is the 90-day rule for CR activities in Saudi Arabia?](https://www.deskpink.com/answers/what-is-the-90-day-rule/): Every activity on a Saudi Commercial Registration (CR) that needs a licence must be licensed within 90 days of being registered.
@@ -57,6 +57,7 @@ Key facts (updated 2026-12-07):
 - [Who approves the Ejar contract, and can it be done online?](https://www.deskpink.com/answers/who-approves-the-ejar-contract/): The contract is submitted on Ejar and the tenant approves it online.
 - [What documents do I need for a Balady-ready office?](https://www.deskpink.com/answers/what-documents-for-an-ejar-virtual-office/): Five documents: the CR or MISA registration certificate, the articles or memorandum of association, IDs of the signatory and of shareholders owning 25% or more, an authorisation letter or power of attorney, and a short description of the company's activity.
 - [Do I need an Ejar contract if my company owns the premises?](https://www.deskpink.com/answers/what-if-my-company-owns-the-premises/): No. If your company owns the property, a title deed is used instead of a lease for Balady and the national address.
+- [What happens if my company's Ejar contract expires?](https://www.deskpink.com/answers/what-happens-if-my-ejar-contract-expires/): Your Balady licence can't be renewed on that lease.
 
 ### CR, national address and Balady
 - [What is a Balady licence?](https://www.deskpink.com/answers/what-is-a-balady-licence/): Balady is the Ministry of Municipalities and Housing platform that issues and renews municipal licences for business premises.
@@ -68,6 +69,8 @@ Key facts (updated 2026-12-07):
 - [How soon must I update my CR after changing address?](https://www.deskpink.com/answers/update-cr-after-an-address-change/): Within 15 days of the change. The new address must be backed by a commercial lease registered on Ejar or a title deed, and the national address must be updated to match.
 - [Can I get a Balady licence with a coworking desk or a virtual office?](https://www.deskpink.com/answers/can-i-get-a-balady-licence-with-a-coworking-desk/): Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m².
 - [Is a 7 m² serviced office enough for a Balady licence?](https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/): Only if it is a closed office inside a business incubator.
+- [What changed under Saudi Arabia's new Commercial Register Law?](https://www.deskpink.com/answers/what-changed-in-the-new-commercial-register-law/): Four things matter most. The law has been in force since 3 April 2025, and a CR no longer has an expiry date.
+- [Does each branch need its own CR under the new law?](https://www.deskpink.com/answers/do-branches-need-their-own-cr/): No. Since 3 April 2025, one national CR covers all of a company's activities and branches, so separate branch CRs are no longer needed.
 
 ### Prices and costs
 - [How much does a Balady-ready office cost in Riyadh?](https://www.deskpink.com/answers/how-much-does-an-ejar-virtual-office-cost/): At Desk Pink, the Balady-Ready Office costs SAR 40,500 a year, which is SAR 3,375 a month, or SAR 10,650 a quarter.

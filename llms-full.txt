@@ -1519,3 +1519,59 @@ The Ministry's statement does not list which documents count as proof. Keep reco
 For office activities that do need a licence, that licence is usually Balady, and Balady needs a commercial lease registered on Ejar.
 
 Sources: Saudi Gazette, 2 November 2026: Commerce Ministry warns businesses of licence cancellation after 90 days (https://saudigazette.com.sa/article/665925/saudi-arabia/commerce-ministry-warns-businesses-of-license-cancellation-after-90-days); Okaz: Ministry of Commerce warning on licensing activities within 90 days (Arabic and English) (https://okaz.com.sa/economy/na/2273455); Saudi Business Center (https://business.sa/)
+
+
+## What changed under Saudi Arabia's new Commercial Register Law?
+
+URL: https://www.deskpink.com/answers/what-changed-in-the-new-commercial-register-law/
+
+Four things matter most. The law has been in force since 3 April 2025, and a CR no longer has an expiry date. Instead, you confirm the CR data every 12 months, and a CR more than 90 days late is suspended with its licences. One national CR now covers all of a company's activities and branches, in place of separate branch CRs. And each licensable activity must be licensed within 90 days of being registered, or its registration can be cancelled, as the Ministry of Commerce reminded businesses on 2 November 2026.
+
+- In force since: 3 April 2025
+- CR expiry date: None
+- Annual confirmation: Every 12 months, with 90 days' grace
+- Branches: Covered by one national CR
+- Licensable activities: Licensed within 90 days of registering them
+- Fines under the regulations: SAR 500 to SAR 10,000, by breach and legal form
+
+The implementing regulations were issued on 30 March 2025 by Ministerial Decision No. 288. Fines apply, for example, for a missed annual confirmation or wrong CR information. Companies that held separate branch CRs before the law were given a five-year grace period to bring them in line.
+
+For office activities, the licence the 90-day rule asks for is usually the Balady municipal licence, and Balady needs a commercial lease registered on Ejar.
+
+Sources: Ministry of Commerce: Commercial Register Law in force from 3 April 2025 (Arabic) (https://mc.gov.sa/ar/mediacenter/News/Pages/03-04-25-01.aspx); Okaz: Ministry of Commerce approves the Commercial Register Law implementing regulations (Arabic) (https://www.okaz.com.sa/news/local/2197065); Clyde & Co, September 2025: the Commercial Registration Law and Trade Name Law regulations (https://www.clydeco.com/en/insights/2025/09/ksa-commercial-registration-law-and-trade-name-law); Al Tamimi & Company, 11 December 2024: new Commercial Registration and Trade Name Laws take effect in 2025 (https://tamimi.com/news/new-commercial-registration-and-trade-name-laws-take-effect-in-2025); Saudi Gazette, 2 November 2026: Commerce Ministry warns businesses of licence cancellation after 90 days (https://saudigazette.com.sa/article/665925/saudi-arabia/commerce-ministry-warns-businesses-of-license-cancellation-after-90-days)
+
+
+## Does each branch need its own CR under the new law?
+
+URL: https://www.deskpink.com/answers/do-branches-need-their-own-cr/
+
+No. Since 3 April 2025, one national CR covers all of a company's activities and branches, so separate branch CRs are no longer needed. Companies that already had branch CRs were given a five-year grace period to bring them in line. The premises still matter, though: Balady licenses premises, so each office or shop you work from usually needs its own municipal licence and its own commercial lease registered on Ejar.
+
+- Branch CRs: Replaced by one national CR
+- Since: 3 April 2025
+- Existing branch CRs: Five-year grace period to bring them in line
+- Each location: Usually its own Balady licence and Ejar lease
+
+Opening an office in a second city? Add the activity to your national CR, then license the new premises within 90 days of registering the activity.
+
+Desk Pink offices are in Riyadh. For a Riyadh office, the Balady-Ready Office gives you the Ejar contract in your company's name and the premises documents, from SAR 3,375 a month, paid yearly.
+
+Sources: Al Tamimi & Company, 11 December 2024: new Commercial Registration and Trade Name Laws take effect in 2025 (https://tamimi.com/news/new-commercial-registration-and-trade-name-laws-take-effect-in-2025); Clyde & Co, September 2025: the Commercial Registration Law and Trade Name Law regulations (https://www.clydeco.com/en/insights/2025/09/ksa-commercial-registration-law-and-trade-name-law); Ministry of Commerce: Commercial Register Law in force from 3 April 2025 (Arabic) (https://mc.gov.sa/ar/mediacenter/News/Pages/03-04-25-01.aspx); Balady, the municipal services platform (https://balady.gov.sa/)
+
+
+## What happens if my company's Ejar contract expires?
+
+URL: https://www.deskpink.com/answers/what-happens-if-my-ejar-contract-expires/
+
+Your Balady licence can't be renewed on that lease. Since 4 October 2020, commercial licence procedures on Balady need an Ejar contract number, and renewing a licence needs a current Ejar lease and a valid CR. So renew the lease, or register a new one, before your licence comes up for renewal. If you move to new premises, update the national address and the address on your CR as well.
+
+- Balady needs: A current Ejar contract number
+- Ejar link since: 4 October 2020
+- Before the lease ends: Renew it, or register a new one
+- New premises: Update the national address and CR address
+
+Desk Pink's Balady-Ready Office runs for twelve months from the day the Ejar contract is registered, and renews each year unless either side gives 60 days' written notice before the year ends, so the lease and your licence don't lapse by accident.
+
+Moving out of an office whose lease is ending? Register the new Ejar contract first, so there is no gap between the two leases.
+
+Sources: Al Eqtisadiah, 11 September 2020: Balady licences need an Ejar contract number from 4 October (Arabic) (https://www.aleqt.com/2020/09/11/article_1918616.html); Balady, the municipal services platform (https://balady.gov.sa/); Ejar, the Saudi rental contracts platform (https://www.ejar.sa/)

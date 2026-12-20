@@ -34,13 +34,18 @@ FRESH_DATE = "2026-12-12"
 FRESH = {"about/", "answers/", "guides/balady-office-requirements/", "guides/90-day-activity-licence-rule/", "guides/virtual-office-vs-office-lease/",
          "answers/can-i-get-a-balady-licence-with-a-coworking-desk/", "answers/is-a-small-serviced-office-enough-for-balady/",
          "answers/how-to-choose-an-ejar-office-provider-in-riyadh/", "answers/what-if-a-cr-activity-needs-no-licence/"}
+# Pages added or changed on 20 December 2026 (three new answers, shorter titles, new quick answers on three guides).
+FRESH_DATE_2 = "2026-12-20"
+FRESH_2 = {"answers/", "answers/what-changed-in-the-new-commercial-register-law/", "answers/do-branches-need-their-own-cr/",
+           "answers/what-happens-if-my-ejar-contract-expires/", "guides/cr-annual-confirmation/", "ejar-requirement/", "guides/balady-licence/"}
+FRESH_2 |= {"answers/" + s + "/" for s in ['apostille-for-saudi-arabia', 'can-a-foreign-owned-company-get-an-ejar-contract', 'can-a-uae-company-use-ejari-in-saudi', 'can-a-virtual-office-be-used-for-cr-and-national-address', 'can-i-get-a-balady-licence-with-a-coworking-desk', 'deliveries-and-signage-at-a-virtual-office', 'do-gcc-companies-need-a-misa-licence', 'do-i-need-to-be-in-saudi-arabia', 'how-to-get-a-national-address-for-a-company', 'is-a-national-address-mandatory', 'price-in-us-dollars-and-dirhams', 'virtual-office-vs-serviced-office-vs-lease-cost', 'virtual-vs-dedicated-office', 'what-happens-after-90-days', 'what-if-my-company-owns-the-premises', 'what-is-a-misa-licence', 'what-is-the-90-day-rule', 'who-approves-the-ejar-contract']}
 rows = []
 for p, prio, has_ar in pages:
     locs = [p] + (["ar/" + p] if has_ar else [])
     for loc in locs:
         al = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{q}"/>' for h, q in alts(p, has_ar))
         pr = prio if not loc.startswith("ar/") else f"{max(float(prio) - 0.1, 0.1):.1f}"
-        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
+        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE_2 if p in FRESH_2 else FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 ALL_URLS = [SITE + loc for p, prio, has_ar in pages for loc in ([p] + (["ar/" + p] if has_ar else []))]
 json.dump(ALL_URLS, open(os.path.join(HERE, "all_urls.json"), "w"), indent=0)

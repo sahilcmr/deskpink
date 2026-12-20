@@ -29,6 +29,8 @@ S = {  # sources used across pages
     "okaz_reg": ("Okaz: Ministry of Commerce approves the Commercial Register Law implementing regulations (Arabic)", "https://www.okaz.com.sa/news/local/2197065"),
     "mc_confirm": ("Ministry of Commerce: confirm CR data within 90 days to avoid suspension", "https://mc.gov.sa/en/mediacenter/News/Pages/06-07-25-03.aspx"),
     "workin": ("workin.space: office prices in Riyadh", "https://workin.space/ar/saudi-arabia/riyadh?d=month&t=coworking"),
+    "clyde_regs": ("Clyde & Co, September 2025: the Commercial Registration Law and Trade Name Law regulations", "https://www.clydeco.com/en/insights/2025/09/ksa-commercial-registration-law-and-trade-name-law"),
+    "tamimi_cr": ("Al Tamimi & Company, 11 December 2024: new Commercial Registration and Trade Name Laws take effect in 2025", "https://tamimi.com/news/new-commercial-registration-and-trade-name-laws-take-effect-in-2025"),
     "sama_gcc": ("SAMA rulebook: GCC companies with a Saudi CR and no investment licence", "https://rulebook.sama.gov.sa/en/node/2141"),
 }
 

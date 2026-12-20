@@ -6,6 +6,7 @@ ANSWERS_1 = [
 # ---------------------------------------------------------------- the 90-day rule
 {"slug": "what-is-the-90-day-rule", "c": "ninety",
  "q": L("What is the 90-day rule for CR activities in Saudi Arabia?", "ما قاعدة الـ90 يوماً لأنشطة السجل التجاري في السعودية؟"),
+ "t": L("Saudi CR 90-Day Rule for Activities Explained", "شرح قاعدة الـ90 يوماً لأنشطة السجل التجاري"),
  "a": L("Every activity on a Saudi Commercial Registration (CR) that needs a licence must be licensed within 90 days of being registered. If it isn't, the registrar removes that activity from the CR. The rule comes from Article 4 of the Commercial Register Law implementing regulations, in force since 3 April 2025, and the Ministry of Commerce repeated the warning on 2 November 2026. For office-type activities the licence is usually the Balady municipal licence, which needs a commercial lease registered on Ejar.",
         "يجب ترخيص كل نشاط في السجل التجاري السعودي يتطلب ترخيصاً خلال 90 يوماً من قيده، وإلا شطب المسجل ذلك النشاط من السجل. تستند القاعدة إلى المادة الرابعة من اللائحة التنفيذية لنظام السجل التجاري النافذة منذ 3 أبريل 2025، وقد جددت وزارة التجارة التحذير في 2 نوفمبر 2026. وللأنشطة المكتبية يكون الترخيص عادةً الرخصة البلدية من بلدي، وهي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار."),
  "facts": [(L("Deadline", "المهلة"), L("90 days from the date the activity was registered", "90 يوماً من تاريخ قيد النشاط")),
@@ -23,6 +24,7 @@ ANSWERS_1 = [
 
 {"slug": "what-happens-after-90-days", "c": "ninety",
  "q": L("What happens if I don't license a CR activity within 90 days?", "ماذا يحدث إذا لم أرخّص نشاط السجل التجاري خلال 90 يوماً؟"),
+ "t": L("CR Activity Not Licensed in 90 Days: What Happens", "ماذا يحدث إن لم يُرخّص النشاط خلال 90 يوماً"),
  "a": L("The registrar removes that activity from your CR. The CR itself stays active with its other activities, but you lose the unlicensed activity until you register it again and license it. To avoid this, get the licence before day 90. For office activities that means the Balady municipal licence, and Balady needs a commercial lease registered on Ejar. Desk Pink's Balady-Ready Office gives your company that lease, for an office that meets Balady's minimum requirements, from SAR 3,375 a month, paid yearly.", "يشطب المسجل ذلك النشاط من سجلك التجاري. يبقى السجل نفسه قائماً بأنشطته الأخرى، لكنك تفقد النشاط غير المرخص حتى تعيد قيده وترخيصه. ولتفادي ذلك احصل على الترخيص قبل اليوم التسعين. وللأنشطة المكتبية يعني ذلك الرخصة البلدية من بلدي، وبلدي تتطلب عقد إيجار تجارياً موثقاً على منصة إيجار. ويمنح المكتب الجاهز لبلدي من ديسك بينك شركتك هذا العقد لمكتب يستوفي الحد الأدنى لاشتراطات بلدي، بدءاً من 3,375 ر.س شهرياً تُدفع سنوياً."),
  "facts": [(L("What is removed", "ما يُشطب"), L("The unlicensed activity only", "النشاط غير المرخص فقط")),
            (L("What stays", "ما يبقى"), L("The CR and its other activities", "السجل التجاري وأنشطته الأخرى")),
@@ -156,6 +158,7 @@ ANSWERS_1 = [
 
 {"slug": "who-approves-the-ejar-contract", "c": "ejar",
  "q": L("Who approves the Ejar contract, and can it be done online?", "من يوافق على عقد الإيجار، وهل يتم ذلك إلكترونياً؟"),
+ "t": L("Who Approves an Ejar Contract, and Is It Online?", "من يوافق على عقد إيجار؟ وهل يتم إلكترونياً"),
  "a": L("The contract is submitted on Ejar and the tenant approves it online. With Desk Pink, we submit the commercial lease, confirm who approves it for your company, and it is registered once your company approves it. No visit to Saudi Arabia is needed, and documents travel by WhatsApp or email.",
         "يُرفع العقد على منصة إيجار ويوافق عليه المستأجر إلكترونياً. ومع ديسك بينك نرفع عقد الإيجار التجاري ونؤكد من يوافق عليه نيابة عن شركتك، ويُوثَّق فور موافقة شركتك. لا حاجة لزيارة السعودية، وتُرسل المستندات عبر واتساب أو البريد الإلكتروني."),
  "facts": [(L("Who submits", "من يرفع العقد"), L("Desk Pink, for the premises", "ديسك بينك عن المقر")),
@@ -183,6 +186,7 @@ ANSWERS_1 = [
 
 {"slug": "what-if-my-company-owns-the-premises", "c": "ejar",
  "q": L("Do I need an Ejar contract if my company owns the premises?", "هل أحتاج عقد إيجار إذا كانت شركتي تملك المقر؟"),
+ "t": L("Company Owns the Premises: Is Ejar Still Needed?", "الشركة تملك المقر: هل تحتاج إلى إيجار؟"),
  "a": L("No. If your company owns the property, a title deed is used instead of a lease for Balady and the national address. Ejar is for rented premises. If you rent, even from a related company or a shareholder, the lease must be a commercial contract registered on Ejar.",
         "لا. إذا كانت شركتك تملك العقار فيُستخدم صك الملكية بدلاً من عقد الإيجار لبلدي والعنوان الوطني، فمنصة إيجار مخصصة للمقار المستأجرة. أما إذا كنت تستأجر، ولو من شركة شقيقة أو من أحد الشركاء، فيجب أن يكون العقد تجارياً وموثقاً على إيجار."),
  "facts": [(L("Owned premises", "مقر مملوك"), L("Title deed", "صك الملكية")),

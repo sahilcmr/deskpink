@@ -3,7 +3,7 @@
 https://www.deskpink.com/answers/
 Updated 2026-12-07
 
-45 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
+48 questions founders ask about the 90-day rule, Ejar contracts, Balady, the national address and running a Saudi company from abroad. Each answer is short, dated and backed by official sources.
 
 ## The 90-day rule
 
@@ -57,6 +57,9 @@ Five documents: the CR or MISA registration certificate, the articles or memoran
 **[Do I need an Ejar contract if my company owns the premises?](https://www.deskpink.com/answers/what-if-my-company-owns-the-premises/)**
 No. If your company owns the property, a title deed is used instead of a lease for Balady and the national address. Ejar is for rented premises. If you rent, even from a related company or a shareholder, the lease must be a commercial contract registered on Ejar.
 
+**[What happens if my company's Ejar contract expires?](https://www.deskpink.com/answers/what-happens-if-my-ejar-contract-expires/)**
+Your Balady licence can't be renewed on that lease. Since 4 October 2020, commercial licence procedures on Balady need an Ejar contract number, and renewing a licence needs a current Ejar lease and a valid CR. So renew the lease, or register a new one, before your licence comes up for renewal. If you move to new premises, update the national address and the address on your CR as well.
+
 ## CR, national address and Balady
 
 **[What is a Balady licence?](https://www.deskpink.com/answers/what-is-a-balady-licence/)**
@@ -85,6 +88,12 @@ Usually not. Balady licenses premises, and the Ministry of Municipalities and Ho
 
 **[Is a 7 m² serviced office enough for a Balady licence?](https://www.deskpink.com/answers/is-a-small-serviced-office-enough-for-balady/)**
 Only if it is a closed office inside a business incubator. The Office Requirements (1446 AH / 2024) allow 7 m² for that office type, and the incubator itself needs at least 250 m² in an existing building or 450 m² in a standalone one, Monsha'at approval, and at least half its area kept for shared services. Any other office in a commercial building needs at least 18 m², with a shorter side of at least 4 m if it is partitioned from an open floor. Ask the provider which type its office is before you sign.
+
+**[What changed under Saudi Arabia's new Commercial Register Law?](https://www.deskpink.com/answers/what-changed-in-the-new-commercial-register-law/)**
+Four things matter most. The law has been in force since 3 April 2025, and a CR no longer has an expiry date. Instead, you confirm the CR data every 12 months, and a CR more than 90 days late is suspended with its licences. One national CR now covers all of a company's activities and branches, in place of separate branch CRs. And each licensable activity must be licensed within 90 days of being registered, or its registration can be cancelled, as the Ministry of Commerce reminded businesses on 2 November 2026.
+
+**[Does each branch need its own CR under the new law?](https://www.deskpink.com/answers/do-branches-need-their-own-cr/)**
+No. Since 3 April 2025, one national CR covers all of a company's activities and branches, so separate branch CRs are no longer needed. Companies that already had branch CRs were given a five-year grace period to bring them in line. The premises still matter, though: Balady licenses premises, so each office or shop you work from usually needs its own municipal licence and its own commercial lease registered on Ejar.
 
 ## Prices and costs
 

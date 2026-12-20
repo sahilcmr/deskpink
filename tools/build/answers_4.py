@@ -5,6 +5,7 @@ from content_guides import L
 ANSWERS_4 = [
 {"slug": "can-i-get-a-balady-licence-with-a-coworking-desk", "c": "cr",
  "q": L("Can I get a Balady licence with a coworking desk or a virtual office?", "هل أحصل على رخصة بلدي بمكتب في مساحة عمل مشتركة أو بمكتب افتراضي؟"),
+ "t": L("Coworking Desk or Virtual Office for Balady?", "مكتب مشترك أو افتراضي لرخصة بلدي؟"),
  "a": L("Usually not. Balady licenses premises, and the Ministry of Municipalities and Housing's Office Requirements (1446 AH / 2024) list the office types it accepts: an office in a commercial building of at least 18 m², a closed office inside a business incubator of at least 7 m², or an office run as an add-on activity or kiosk of at least 4 m². A hot desk, a shared desk or an address on its own is not one of them, even with an Ejar contract. What counts is the type and area of the office on the lease.",
         "في الغالب لا. فبلدي ترخّص المقر، وتحدد اشتراطات المكاتب الصادرة عن وزارة البلديات والإسكان (1446هـ / 2024م) أنواع المكاتب المقبولة: مكتب في مبنى تجاري لا تقل مساحته عن 18 م²، أو مكتب مغلق داخل حاضنة أعمال لا تقل مساحته عن 7 م²، أو مكتب كنشاط إضافي أو كشك لا تقل مساحته عن 4 م². أما المكتب المرن أو المكتب المشترك أو العنوان وحده فليس منها، حتى مع عقد إيجار. والمعتبر هو نوع المكتب الوارد في العقد ومساحته."),
  "facts": [(L("What Balady licenses", "ما ترخّصه بلدي"), L("The premises named on your Ejar lease", "المقر الوارد في عقد الإيجار")),

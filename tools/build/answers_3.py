@@ -33,6 +33,7 @@ ANSWERS_3 = [
 
 {"slug": "how-to-get-a-national-address-for-a-company", "c": "cr",
  "q": L("How does a company get a national address in Saudi Arabia?", "كيف تحصل الشركة على عنوان وطني في السعودية؟"),
+ "t": L("How to Get a Company National Address in Saudi", "كيف تحصل الشركة على عنوان وطني في السعودية"),
  "a": L("A company's national address is its official location in Saudi Post's (SPL) address system: building number, street, district, postal code and additional number. It must sit on premises the company can prove it uses, which means a commercial lease registered on Ejar or a title deed. The address appears on the CR, and any change must be updated on the CR within 15 days.",
         "العنوان الوطني للشركة هو موقعها الرسمي في نظام العناوين لدى البريد السعودي (سبل): رقم المبنى والشارع والحي والرمز البريدي والرقم الإضافي. ويجب أن يكون في مقر تستطيع الشركة إثبات استخدامه، أي بعقد إيجار تجاري موثق على إيجار أو بصك ملكية. ويظهر العنوان في السجل التجاري، ويجب تحديثه في السجل خلال 15 يوماً من أي تغيير."),
  "facts": [(L("Registered with", "يُسجَّل لدى"), L("Saudi Post (SPL)", "البريد السعودي (سبل)")),
@@ -46,6 +47,7 @@ ANSWERS_3 = [
 
 {"slug": "is-a-national-address-mandatory", "c": "cr",
  "q": L("Is a national address mandatory for companies in Saudi Arabia?", "هل العنوان الوطني إلزامي للشركات في السعودية؟"),
+ "t": L("Is a National Address Mandatory for Companies?", "هل العنوان الوطني إلزامي للشركات؟"),
  "a": L("Yes. Council of Ministers Resolution 252 of 3 June 2013 made the national address mandatory for citizens, residents and businesses. For a company it appears on the CR and is used across government services, so it must be backed by an Ejar-registered commercial lease or a title deed.",
         "نعم. جعل قرار مجلس الوزراء رقم 252 بتاريخ 3 يونيو 2013 العنوان الوطني إلزامياً للمواطنين والمقيمين والمنشآت. وللشركة يظهر العنوان في السجل التجاري ويُستخدم في الخدمات الحكومية، لذا يجب أن يستند إلى عقد إيجار تجاري موثق على إيجار أو إلى صك ملكية."),
  "facts": [(L("Legal basis", "السند النظامي"), L("Council of Ministers Resolution 252", "قرار مجلس الوزراء رقم 252")),
@@ -92,6 +94,7 @@ ANSWERS_3 = [
 # ---------------------------------------------------------------- foreign owners and founders abroad
 {"slug": "do-i-need-to-be-in-saudi-arabia", "c": "abroad",
  "q": L("Do I need to be in Saudi Arabia to get an Ejar business address?", "هل يلزم وجودي في السعودية للحصول على عنوان عمل موثق على إيجار؟"),
+ "t": L("Ejar Business Address Without Visiting Saudi?", "عنوان تجاري بعقد إيجار دون زيارة السعودية؟"),
  "a": L("No. With Desk Pink everything is done remotely: documents go by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online. It works the same from the UK, the UAE, the US, India, Pakistan, Egypt or anywhere else. We reply within 24 hours, in English or Arabic.",
         "لا. مع ديسك بينك يتم كل شيء عن بُعد: تُرسل المستندات عبر واتساب أو البريد الإلكتروني، وتُوقَّع الاتفاقية وتُدفع إلكترونياً، ويُعتمد عقد الإيجار إلكترونياً. وتسير العملية بالطريقة نفسها من المملكة المتحدة أو الإمارات أو الولايات المتحدة أو الهند أو باكستان أو مصر أو أي مكان آخر. ونرد خلال 24 ساعة بالعربية أو الإنجليزية."),
  "facts": [(L("Travel needed", "هل يلزم السفر"), L("No", "لا")),
@@ -104,6 +107,7 @@ ANSWERS_3 = [
 
 {"slug": "can-a-foreign-owned-company-get-an-ejar-contract", "c": "abroad",
  "q": L("Can a foreign-owned company get an Ejar contract in Saudi Arabia?", "هل يمكن لشركة مملوكة لأجانب الحصول على عقد إيجار في السعودية؟"),
+ "t": L("Can a Foreign-Owned Company Get an Ejar Contract?", "هل تحصل الشركة الأجنبية على عقد إيجار؟"),
  "a": L("Yes. Foreign-owned companies normally get a MISA investment licence before the CR, then need a Saudi business address backed by a commercial lease registered on Ejar to finish the CR, national address and Balady steps. Desk Pink provides that lease in Riyadh for SAR 40,500 a year, about USD 900 a month, plus VAT.",
         "نعم. تحصل الشركات المملوكة لأجانب عادةً على ترخيص استثماري من وزارة الاستثمار (ميسا) قبل السجل التجاري، ثم تحتاج إلى عنوان عمل سعودي يستند إلى عقد إيجار تجاري موثق على إيجار لإكمال خطوات السجل والعنوان الوطني وبلدي. وتوفر ديسك بينك هذا العقد في الرياض بتكلفة 40,500 ر.س سنوياً، أي نحو 900 دولار شهرياً، مع الضريبة."),
  "facts": [(L("Usual order", "الترتيب المعتاد"), L("MISA licence, then CR, then address and Balady", "ترخيص ميسا، ثم السجل، ثم العنوان وبلدي")),
@@ -115,6 +119,7 @@ ANSWERS_3 = [
 
 {"slug": "what-is-a-misa-licence", "c": "abroad",
  "q": L("What is a MISA licence, and does it need an Ejar address?", "ما ترخيص ميسا، وهل يحتاج عنواناً موثقاً على إيجار؟"),
+ "t": L("MISA Licence: What It Is and the Ejar Address", "ترخيص ميسا وعنوان عقد الإيجار"),
  "a": L("MISA, the Ministry of Investment, issues the investment licence that foreign-owned companies need before their CR. The licence does not replace a business address: to complete the CR, national address and Balady steps, the company needs premises backed by a commercial Ejar lease. Keep the MISA licence valid, because company CR services such as lifting a suspension need at least 30 days left on it.",
         "تُصدر وزارة الاستثمار (ميسا) الترخيص الاستثماري الذي تحتاجه الشركات المملوكة لأجانب قبل السجل التجاري. ولا يغني الترخيص عن عنوان العمل، فلإكمال خطوات السجل والعنوان الوطني وبلدي تحتاج الشركة إلى مقر يستند إلى عقد إيجار تجاري موثق. وحافظ على سريان ترخيص ميسا، لأن خدمات السجل مثل رفع التعليق تتطلب ألا تقل مدته المتبقية عن 30 يوماً."),
  "facts": [(L("Issued by", "تصدره"), L("Ministry of Investment (MISA)", "وزارة الاستثمار (ميسا)")),
@@ -125,6 +130,7 @@ ANSWERS_3 = [
 
 {"slug": "do-gcc-companies-need-a-misa-licence", "c": "abroad",
  "q": L("Do GCC-owned companies need a MISA licence in Saudi Arabia?", "هل تحتاج الشركات المملوكة لمواطني الخليج إلى ترخيص ميسا في السعودية؟"),
+ "t": L("Do GCC-Owned Companies Need a MISA Licence?", "هل تحتاج الشركات الخليجية إلى ترخيص ميسا؟"),
  "a": L("Usually not. Citizens of GCC countries can generally register a CR directly with the Ministry of Commerce without a MISA investment licence. The address rules are the same, though: the company still needs a commercial lease registered on Ejar for the Balady licence and the national address.",
         "في الغالب لا. يستطيع مواطنو دول مجلس التعاون الخليجي عادةً قيد سجل تجاري مباشرة لدى وزارة التجارة دون ترخيص استثماري من ميسا. لكن قواعد العنوان واحدة، فتحتاج الشركة إلى عقد إيجار تجاري موثق على إيجار لرخصة بلدي والعنوان الوطني."),
  "facts": [(L("MISA licence", "ترخيص ميسا"), L("Usually not needed for GCC citizens", "لا يُطلب عادةً لمواطني الخليج")),
@@ -135,6 +141,7 @@ ANSWERS_3 = [
 
 {"slug": "apostille-for-saudi-arabia", "c": "abroad",
  "q": L("Do documents from the UK, US, India or Pakistan need an apostille for Saudi Arabia?", "هل تحتاج مستندات المملكة المتحدة أو الولايات المتحدة أو الهند أو باكستان إلى أبوستيل للسعودية؟"),
+ "t": L("Apostille for Saudi Arabia: UK, US, India, Pakistan", "الأبوستيل للسعودية: بريطانيا وأمريكا والهند وباكستان"),
  "a": L("They can be apostilled instead of going through embassy legalisation. Saudi Arabia has been a party to the Apostille Convention since 7 December 2022, and the UK, the US, India and Pakistan are parties too, Pakistan since 9 March 2023. Documents from countries that are not parties, such as the UAE and Egypt, still go through consular legalisation.",
         "يمكن تصديقها بالأبوستيل بدلاً من التصديق عبر السفارة. فالسعودية طرف في اتفاقية الأبوستيل منذ 7 ديسمبر 2022، والمملكة المتحدة والولايات المتحدة والهند وباكستان أطراف فيها كذلك، وباكستان منذ 9 مارس 2023. أما مستندات الدول غير الأطراف، مثل الإمارات ومصر، فما زالت تمر بالتصديق القنصلي."),
  "facts": [(L("Saudi Arabia joined", "انضمام السعودية"), L("7 December 2022", "7 ديسمبر 2022")),
@@ -147,6 +154,7 @@ ANSWERS_3 = [
 
 {"slug": "can-a-uae-company-use-ejari-in-saudi", "c": "abroad",
  "q": L("Can a UAE company use its Dubai office or Ejari for its Saudi CR?", "هل يمكن لشركة إماراتية استخدام مكتبها في دبي أو عقد إيجاري لسجلها التجاري السعودي؟"),
+ "t": L("Can a UAE Company Use Ejari for a Saudi CR?", "هل تستخدم شركة إماراتية إيجاري لسجلها السعودي؟"),
  "a": L("No. Saudi government systems accept a commercial lease registered on Ejar, Saudi Arabia's platform, or a Saudi title deed. A Dubai Ejari certificate or a UAE office lease does not count. A UAE company can get a Riyadh Ejar address from Desk Pink without leasing an office, for about AED 3,305 a month, paid yearly, plus VAT.",
         "لا. تقبل الأنظمة الحكومية السعودية عقد إيجار تجارياً موثقاً على منصة إيجار السعودية أو صك ملكية سعودياً، ولا يُعتدّ بشهادة إيجاري في دبي أو بعقد مكتب في الإمارات. ويمكن للشركة الإماراتية الحصول على عنوان موثق على إيجار في الرياض من ديسك بينك دون استئجار مكتب، بنحو 3,305 دراهم شهرياً تُدفع سنوياً، مع الضريبة."),
  "facts": [(L("Ejari in Saudi Arabia", "إيجاري في السعودية"), L("Not accepted", "غير مقبول")),

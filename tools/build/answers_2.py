@@ -19,6 +19,7 @@ ANSWERS_2 = [
 
 {"slug": "virtual-office-vs-serviced-office-vs-lease-cost", "c": "cost",
  "q": L("Balady-ready office, serviced office or lease: what does each cost in Riyadh?", "مكتب جاهز لبلدي أم مكتب مخدوم أم استئجار: كم تكلفة كل خيار في الرياض؟"),
+ "t": L("Balady-Ready, Serviced or Leased Office: Riyadh Costs", "تكلفة المكتب في الرياض: جاهز لبلدي أو خدمي أو مستأجر"),
  "a": L("Public listings for offices in north Riyadh start at about SAR 15,000 a year, before fit-out, furniture and utilities. A serviced private office for 1 to 2 people has a median of about SAR 5,094 a month. Desk Pink's Balady-Ready Office costs SAR 40,500 a year with nothing to fit out. If nobody needs to sit in the office every day, it is usually the lowest-effort way to get an Ejar contract for an office that meets Balady's minimum requirements.", "تبدأ إعلانات المكاتب في شمال الرياض من نحو 15,000 ر.س سنوياً قبل التجهيز والأثاث والخدمات. ويبلغ الوسيط لمكتب خاص مخدوم لشخص أو شخصين نحو 5,094 ر.س شهرياً. أما المكتب الجاهز لبلدي من ديسك بينك فتكلفته 40,500 ر.س سنوياً دون أي تجهيز. وإذا لم يكن أحد بحاجة إلى الجلوس في المكتب يومياً، فهو عادةً أقل الطرق جهداً للحصول على عقد إيجار لمكتب يستوفي الحد الأدنى لاشتراطات بلدي."),
  "facts": [(L("Lease your own office", "استئجار مكتب خاص"), L("Listings from about SAR 15,000 a year, plus fit-out, furniture and utilities", "إعلانات من نحو 15,000 ر.س سنوياً، إضافة إلى التجهيز والأثاث والخدمات")),
            (L("Serviced private office", "مكتب خاص مخدوم"), L("Median about SAR 5,094 a month for 1 to 2 people", "الوسيط نحو 5,094 ر.س شهرياً لشخص أو شخصين")),
@@ -56,6 +57,7 @@ ANSWERS_2 = [
 
 {"slug": "price-in-us-dollars-and-dirhams", "c": "cost",
  "q": L("How much is a Balady-ready office in Riyadh in US dollars or UAE dirhams?", "كم سعر المكتب الجاهز لبلدي في الرياض بالدولار الأمريكي أو الدرهم الإماراتي؟"),
+ "t": L("Balady-Ready Office Price in US Dollars and Dirhams", "سعر المكتب الجاهز لبلدي بالدولار والدرهم"),
  "a": L("Desk Pink's Balady-Ready Office is about USD 900 a month (USD 10,800 a year) or AED 3,305 a month (AED 39,663 a year), excluding VAT. We invoice in Saudi riyals: SAR 40,500 a year. The dollar and dirham figures follow the fixed pegs of 3.75 riyals and 3.6725 dirhams to the US dollar.",
         "يبلغ سعر المكتب الجاهز لبلدي من ديسك بينك نحو 900 دولار أمريكي شهرياً (10,800 دولار سنوياً) أو 3,305 دراهم شهرياً (39,663 درهماً سنوياً)، دون الضريبة. ونصدر الفواتير بالريال السعودي: 40,500 ر.س سنوياً. وتتبع أرقام الدولار والدرهم سعري الربط الثابتين 3.75 ريال و3.6725 درهم للدولار."),
  "facts": [(L("Saudi riyals", "بالريال السعودي"), L("SAR 40,500 a year", "40,500 ر.س سنوياً")),
@@ -102,6 +104,7 @@ ANSWERS_2 = [
 
 {"slug": "can-a-virtual-office-be-used-for-cr-and-national-address", "c": "vo",
  "q": L("Can I use a virtual office for my CR and national address in Saudi Arabia?", "هل يمكنني استخدام مكتب افتراضي لسجلي التجاري وعنواني الوطني في السعودية؟"),
+ "t": L("Virtual Office for a Saudi CR and National Address?", "مكتب افتراضي للسجل التجاري والعنوان الوطني؟"),
  "a": L("Only if it comes with a commercial lease registered on Ejar in your company's name, and for the Balady licence the office must also meet Balady's minimum office requirements. An address on paper is not enough. Desk Pink's Balady-Ready Office is a real office that meets them, and we provide the Ejar contract and the premises documents your licensing provider uses for the Balady licence and the national address, which then appears on your CR.", "فقط إذا جاء بعقد إيجار تجاري موثق على إيجار باسم شركتك، ولرخصة بلدي يجب أيضاً أن يستوفي المكتب الحد الأدنى لاشتراطات مكاتب بلدي، فالعنوان على الورق لا يكفي. والمكتب الجاهز لبلدي من ديسك بينك مكتب حقيقي يستوفيها، ونوفر عقد الإيجار ومستندات المقر التي يستخدمها مزوّد الترخيص لديك لرخصة بلدي والعنوان الوطني، الذي يظهر بعد ذلك في سجلك التجاري."),
  "facts": [(L("Key condition", "الشرط الأساسي"), L("A commercial Ejar contract in your company's name", "عقد إيجار تجاري باسم شركتك")),
            (L("Desk Pink provides", "توفر ديسك بينك"), L("The contract and premises documents", "العقد ومستندات المقر")),
@@ -115,6 +118,7 @@ ANSWERS_2 = [
 
 {"slug": "deliveries-and-signage-at-a-virtual-office", "c": "vo",
  "q": L("Can I receive deliveries or put up a sign at a Desk Pink office?", "هل يمكنني استلام الشحنات أو وضع لوحة في مكتب ديسك بينك؟"),
+ "t": L("Deliveries and Signage at Your Riyadh Office", "الاستلام واللوحة في مكتبك بالرياض"),
  "a": L("No. The office is for your registered activity only: no deliveries, signage or use by other companies. If your team needs a desk for daily use, the Dedicated Office adds a dedicated office for SAR 72,900 a year, plus VAT.", "لا. فالمكتب مخصص لنشاطك المسجّل فقط: دون استلام شحنات أو لوحات أو استخدام من شركات أخرى. وإذا احتاج فريقك إلى مكتب للاستخدام اليومي، فالمكتب المخصّص يضيف مكتباً مخصصاً بتكلفة 72,900 ر.س سنوياً مع الضريبة."),
  "facts": [(L("Deliveries", "الشحنات"), L("Not accepted", "غير مقبولة")),
            (L("Signage", "اللوحات"), L("Not allowed", "غير مسموح")),
@@ -124,6 +128,7 @@ ANSWERS_2 = [
 
 {"slug": "virtual-vs-dedicated-office", "c": "vo",
  "q": L("What is the difference between the Balady-Ready Office and the Dedicated Office?", "ما الفرق بين المكتب الجاهز لبلدي والمكتب المخصّص؟"),
+ "t": L("Balady-Ready Office vs Dedicated Office", "المكتب الجاهز لبلدي مقابل المكتب المخصص"),
  "a": L("Both give your company an Ejar-registered commercial lease for an office in Riyadh that meets Balady's minimum requirements. The Balady-Ready Office, at SAR 40,500 a year, is for companies that don't need daily space. The Dedicated Office, at SAR 72,900 a year, adds a dedicated office for daily use. Prices exclude 15% VAT.", "يمنح كلاهما شركتك عقد إيجار تجارياً موثقاً لمكتب في الرياض يستوفي الحد الأدنى لاشتراطات بلدي. فالمكتب الجاهز لبلدي، بتكلفة 40,500 ر.س سنوياً، للشركات التي لا تحتاج مساحة يومية. أما المكتب المخصّص، بتكلفة 72,900 ر.س سنوياً، فيضيف مكتباً مخصصاً للاستخدام اليومي. الأسعار لا تشمل ضريبة القيمة المضافة 15%."),
  "facts": [(L("Balady-Ready Office", "المكتب الجاهز لبلدي"), L("Address and Ejar contract, SAR 40,500 a year", "العنوان وعقد الإيجار، 40,500 ر.س سنوياً")),
            (L("Dedicated Office", "المكتب المخصّص"), L("Adds a dedicated office for daily use, SAR 72,900 a year", "يضيف مكتباً للاستخدام اليومي، 72,900 ر.س سنوياً")),
