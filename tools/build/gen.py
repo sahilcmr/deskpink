@@ -267,7 +267,7 @@ FAQ = [
     ("Is Ejar the same as Ejari?", "No. Ejar is Saudi Arabia's rental contracts platform. Ejari is the separate tenancy registration system in Dubai. A Dubai Ejari certificate does not count in Saudi Arabia."),
     ("Do I need to be in Saudi Arabia to get it done?", "No. Documents travel by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online. We confirm who approves it for your company before you pay."),
 ]
-ABROAD_LIST = [("uk", "gb", "United Kingdom"), ("uae", "ae", "United Arab Emirates"), ("usa", "us", "United States"), ("india", "in", "India"), ("pakistan", "pk", "Pakistan"), ("egypt", "eg", "Egypt")]
+ABROAD_LIST = [("uk", "gb", "United Kingdom"), ("uae", "ae", "UAE"), ("usa", "us", "United States"), ("india", "in", "India"), ("pakistan", "pk", "Pakistan"), ("egypt", "eg", "Egypt")]
 ABROAD_LINKS = "".join(f'<a href="abroad/{c}/"><img src="assets/img/flag-{f}.svg" alt="" width="28" height="28"><span>{n}</span>{ARROW}</a>' for c, f, n in ABROAD_LIST) + f'<a href="abroad/" class="all"><span>All countries</span>{ARROW}</a>'
 ORG = {"@type": "ProfessionalService", "@id": SITE + "#org", "name": "Desk Pink", "alternateName": ["Desk Pink Saudi Arabia", "DeskPink", "ديسك بينك"], "url": SITE,
        "email": EMAIL, "telephone": "+" + WA, "image": SITE + "assets/img/og-deskpink.jpg", "logo": SITE + "assets/img/dp-mark-ink.svg",
