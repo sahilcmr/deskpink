@@ -35,6 +35,7 @@ AR = {
 "Your email": "بريدك الإلكتروني",
 "Remind me": "ذكّرني",
 "Qiwa": "قوى",
+"Got the “Economic Activity License” notice? See what to do": "وصلك إشعار «رخصة النشاط الاقتصادي»؟ اعرف ما تفعله",
 "Got the “Economic Activity License” notice? Here’s what to do before the exception ends": "وصلك إشعار «رخصة النشاط الاقتصادي» في قوى؟ إليك ما تفعله قبل انتهاء المهلة",
 "Unwan Corp Company": "Unwan Corp Company",
 "Saudi Commercial Registration (Unified National Number)": "السجل التجاري السعودي (الرقم الوطني الموحد)",

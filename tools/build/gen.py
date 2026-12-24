@@ -229,11 +229,11 @@ def live_card(id_lab="Tenant CR", prem="Office, Riyadh", id_empty="Your CR numbe
 </div>'''
 
 
-def hero(eyebrow, h1a, h1b, lead, extra, form, img, alt, pos, chip, proof="", sub=""):
+def hero(eyebrow, h1a, h1b, lead, extra, form, img, alt, pos, chip, proof="", sub="", top=""):
     return f'''<section class="hero">
   <div class="wrap hero-top">
     <div class="hero-text rv">
-      <span class="eyebrow">{eyebrow}</span>
+      {top}<span class="eyebrow">{eyebrow}</span>
       <h1>{h1a}<br><span class="soft">{h1b}</span></h1>
       {('<p class="subt">' + sub + '</p>') if sub else ''}
       <p class="lead">{lead}</p>
@@ -333,15 +333,14 @@ sa = head("sa", "", "Balady-Ready Office in Riyadh with Ejar Contract | Desk Pin
           "A real office in Riyadh that meets Balady’s minimum requirements, with an Ejar contract in your company’s name. From SAR 3,375 a month. We respond within 24 hours.",
           "", ld_sa)
 sa += header("sa", "", [("Office", "#virtual-office"), ("Ejar guide", "ejar-requirement/"), ("Prices", "#prices"), ("Business solutions", "solutions/"), ("Questions", "#faq")], "")
+QIWA_STRIP = f'<a class="notice-strip" href="guides/qiwa-economic-activity-license/"><span class="ns-tag">Qiwa</span><span>Got the “Economic Activity License” notice? See what to do</span>{ARROW}</a>'
 sa_hero = hero("Ejar-compliant · Balady-compliant", "Balady-ready office", "in Riyadh.",
     "A real office that meets Balady’s minimum requirements, with an Ejar contract in your company’s name.",
     '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>',
     lead_form("start", "stack hero-form", "CR or MISA number", "e.g. 7012345678"),
     "assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
-    proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]))
-QIWA_STRIP = f'<div class="wrap"><a class="notice-strip" href="guides/qiwa-economic-activity-license/"><span class="ns-tag">Qiwa</span><span>Got the “Economic Activity License” notice? Here’s what to do before the exception ends</span>{ARROW}</a></div>'
+    proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]), top=QIWA_STRIP)
 sa += f'''
-{QIWA_STRIP}
 {sa_hero}
 
 <section class="section" id="cr-law">
