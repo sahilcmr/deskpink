@@ -42,13 +42,16 @@ FRESH_2 |= {"answers/" + s + "/" for s in ['apostille-for-saudi-arabia', 'can-a-
 # Pages added or changed on 24 December 2026 (Qiwa "Economic Activity License" notice page and the pages linking to it).
 FRESH_DATE_3 = "2026-12-24"
 FRESH_3 = {"", "guides/qiwa-economic-activity-license/", "guides/balady-licence/", "guides/90-day-activity-licence-rule/"}
+# Pages changed on 25 December 2026 (business solutions rebuilt: branding, SEO, digital marketing, awareness campaigns).
+FRESH_DATE_4 = "2026-12-25"
+FRESH_4 = {"solutions/"}
 rows = []
 for p, prio, has_ar in pages:
     locs = [p] + (["ar/" + p] if has_ar else [])
     for loc in locs:
         al = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{q}"/>' for h, q in alts(p, has_ar))
         pr = prio if not loc.startswith("ar/") else f"{max(float(prio) - 0.1, 0.1):.1f}"
-        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE_3 if p in FRESH_3 else FRESH_DATE_2 if p in FRESH_2 else FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
+        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE_4 if p in FRESH_4 else FRESH_DATE_3 if p in FRESH_3 else FRESH_DATE_2 if p in FRESH_2 else FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 ALL_URLS = [SITE + loc for p, prio, has_ar in pages for loc in ([p] + (["ar/" + p] if has_ar else []))]
 json.dump(ALL_URLS, open(os.path.join(HERE, "all_urls.json"), "w"), indent=0)
@@ -85,7 +88,7 @@ for g in GUIDES:
 llms += f"- [{E(GLOSSARY['crumb'])}]({SITE}{GLOSSARY['path']}): {E(GLOSSARY['desc'])}\n"
 for r in REG:
     if r["kind"] == "qiwa": llms += f"- [Qiwa \"Economic Activity License\" notice]({SITE}{r['path']}): {r['desc']}\n"
-llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, film, digital and launches for companies in Saudi Arabia.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
+llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, Arabic and English SEO, digital marketing and Arabic-first awareness campaigns for companies in Saudi Arabia, plus film, websites, launches and branded spaces.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
 llms += f"\n## For founders abroad\n- [From abroad]({SITE}abroad/): {ABROAD['desc']}\n"
 for c in COUNTRIES:
     llms += f"- [{c['short_name']}]({SITE}abroad/{c['code']}/): {c['desc']}\n"

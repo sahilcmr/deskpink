@@ -24,6 +24,10 @@ missing = {}
 
 def norm(t): return re.sub(r"\s+", " ", t).strip()
 
+def kept(el):
+    """True inside translate="no": that text stays exactly as written (e.g. bilingual demos)."""
+    return el.get("translate") == "no" or el.find_parent(attrs={"translate": "no"}) is not None
+
 def tr(text, where):
     k = norm(text)
     if not k: return None
@@ -80,7 +84,7 @@ def build(src, page):
 
     # text nodes
     for t in list(s.find_all(string=True)):
-        if isinstance(t, (Comment, Doctype)) or t.parent.name in ("script", "style"): continue
+        if isinstance(t, (Comment, Doctype)) or t.parent.name in ("script", "style") or kept(t.parent): continue
         raw = str(t); k = norm(raw)
         if not k: continue
         a = tr(raw, where)
@@ -91,7 +95,7 @@ def build(src, page):
     # attributes
     for el in s.find_all(True):
         for a in ATTRS:
-            if el.has_attr(a) and isinstance(el[a], str):
+            if el.has_attr(a) and isinstance(el[a], str) and not kept(el):
                 v = tr(el[a], where + f" @{a}")
                 if v is not None: el[a] = v
         if el.name == "meta" and el.has_attr("content") and (el.get("name") in ("description", "twitter:title", "twitter:description") or str(el.get("property", "")) in ("og:title", "og:description")):

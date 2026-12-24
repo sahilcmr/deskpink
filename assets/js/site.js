@@ -526,7 +526,7 @@
   }
 
   /* 9. Needs (UAE and Global pages): pick what you are looking for */
-  $$("[data-need]").forEach(b => b.addEventListener("click", () => {
+  const needClick = b => () => {
     const v = b.dataset.need, i = state.need.indexOf(v);
     if (b.dataset.only) { state.need = [v]; goStart(); return; }
     i < 0 ? state.need.push(v) : state.need.splice(i, 1);
@@ -534,7 +534,15 @@
     const be = $('[data-err="1"]'); if (be && state.need.length) be.classList.remove("show");
     const h = $(".pick-hint", b); if (h) h.textContent = i < 0 ? T.added : T.tapAdd;
     forms.forEach(f => { const p = $(".picked", f); if (!p || state.pkg) return; p.classList.toggle("show", state.need.length > 0); $("[data-picked]", p).textContent = state.need.length ? `${T.lLooking}: ${state.need.join(AR ? "، " : ", ")}` : ""; });
-  }));
+    /* Business solutions: a service picked in the list also shows, picked, in the brief */
+    const bc = $("[data-brief] .bchips");
+    if (bc && i < 0 && !$$("[data-need]", bc).some(x => x.dataset.need === v)) {
+      const n = b.cloneNode(true); n.className = "svc-chip on"; n.setAttribute("aria-pressed", "true");
+      n.addEventListener("click", needClick(n)); bc.insertBefore(n, bc.lastElementChild);
+    }
+    document.dispatchEvent(new CustomEvent("dp:need"));
+  };
+  $$("[data-need]").forEach(b => b.addEventListener("click", needClick(b)));
 
 
   /* Project brief (Business solutions): services, project, contact. Sends to the form service if set, else WhatsApp */
@@ -975,6 +983,57 @@
     if (row && row.hidden && t) t.click(); else { const i = $('input[type="email"]', start); i && i.focus({ preventScroll: true }); }
     track("email_option_open", { form_id: "start", link_location: "hero" });
   }));
+
+  /* 26. Business solutions: the search demo in the hero. Your company climbs to the top in Arabic and English searches */
+  const sx = $("[data-sx-search]");
+  if (sx) {
+    const win = $(".sx-win", sx), qEl = $("[data-q]", sx), you = $(".sx-r.you", sx), others = $$(".sx-r:not(.you)", sx);
+    const yt = $("[data-you-t]", sx), yd = $("[data-you-d]", sx), ytop = $("[data-you-top]", sx), pause = $("[data-sx-pause]", sx);
+    const Q = [
+      { q: "شركة تسويق في الرياض", rtl: 1, t: "شركتك", d: "تسويق وعلامة تجارية في الرياض", top: "النتيجة الأولى" },
+      { q: "branding agency Saudi Arabia", rtl: 0, t: "Your company", d: "Branding and marketing in Saudi Arabia", top: "Top result" },
+      { q: "تصميم هوية تجارية جدة", rtl: 1, t: "شركتك", d: "تصميم الهوية التجارية في جدة", top: "النتيجة الأولى" },
+      { q: "SEO company Riyadh", rtl: 0, t: "Your company", d: "Arabic and English SEO in Riyadh", top: "Top result" },
+    ];
+    if (!reduce) {
+      let k = 0, paused = false, seen = true, timer = 0;
+      const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+      const ready = async () => { while (paused || !seen || document.hidden) await wait(250); };
+      const slots = top => { you.style.setProperty("--s", top ? 0 : 3); others.forEach((o, i) => o.style.setProperty("--s", top ? i + 1 : i)); you.classList.toggle("top", top); };
+      const loop = async () => {
+        for (;;) {
+          const it = Q[k % Q.length]; k++;
+          slots(false); qEl.textContent = "";
+          await wait(700);
+          win.dir = it.rtl ? "rtl" : "ltr"; yt.textContent = it.t; yd.textContent = it.d; ytop.textContent = it.top;
+          for (const ch of it.q) { await ready(); qEl.textContent += ch; await wait(it.rtl ? 70 : 55); }
+          await wait(450); await ready();
+          slots(true);
+          await wait(3200); await ready();
+          for (let n = it.q.length; n > 0; n -= 3) { qEl.textContent = it.q.slice(0, n - 3); await wait(28); }
+        }
+      };
+      pause.hidden = false;
+      pause.addEventListener("click", () => { paused = !paused; pause.textContent = paused ? (AR ? "تشغيل" : "Play") : (AR ? "إيقاف مؤقت" : "Pause"); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; })).observe(sx);
+      loop();
+    }
+  }
+  /* Business solutions: a small tray counts the services picked and jumps to the brief */
+  const tray = $("[data-sx-tray]");
+  if (tray) {
+    let briefOn = false;
+    const tn = $("[data-tray-n]", tray), tt = $("[data-tray-t]", tray);
+    const paint = () => {
+      const n = state.need.length;
+      tn.textContent = n;
+      tt.textContent = AR ? (n === 1 ? "خدمة أُضيفت إلى ملخصك" : "خدمات أُضيفت إلى ملخصك") : (n === 1 ? "service added to your brief" : "services added to your brief");
+      tray.hidden = !n || briefOn;
+    };
+    document.addEventListener("dp:need", paint);
+    const bf = $("[data-brief]");
+    if (bf && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { briefOn = e.isIntersecting; paint(); }), { rootMargin: "0px 0px -20% 0px" }).observe(bf);
+  }
 
   live(); onScroll();
 })();
