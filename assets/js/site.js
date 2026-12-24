@@ -202,6 +202,33 @@
     if (ai && !sessionStorage.getItem("dp-ai")) { sessionStorage.setItem("dp-ai", ai[0]); track("ai_referral", { ai_engine: ai[0], referrer_host: ref || us }); }
   } catch (e) {}
   const srcTag = () => { try { return sessionStorage.getItem("dp-src") || ""; } catch (e) { return ""; } };
+  /* First visit (kept 90 days) and the pages seen in this visit, so a WhatsApp tap can say where the person came from */
+  let FIRST = {}, TRAIL = [];
+  try {
+    let rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (rh === location.hostname) rh = "";
+    const f0 = JSON.parse(ls.get("dp_first") || "{}");
+    FIRST = f0.ts && Date.now() - f0.ts < 90 * 864e5 ? f0 : { ts: Date.now(), from: rh || "direct", landing: location.pathname + location.search.slice(0, 120), src: srcTag() };
+    ls.set("dp_first", JSON.stringify(FIRST));
+    TRAIL = JSON.parse(sessionStorage.getItem("dp-trail") || "[]");
+    if (!sessionStorage.getItem("dp-visit-from")) sessionStorage.setItem("dp-visit-from", rh || "direct");
+    if (TRAIL[TRAIL.length - 1] !== location.pathname) TRAIL.push(location.pathname);
+    TRAIL = TRAIL.slice(-12); sessionStorage.setItem("dp-trail", JSON.stringify(TRAIL));
+  } catch (e) {}
+  const VISIT_START = (() => { try { let t = +sessionStorage.getItem("dp-visit-ts"); if (!t) { t = Date.now(); sessionStorage.setItem("dp-visit-ts", String(t)); } return t; } catch (e) { return Date.now(); } })();
+  /* A WhatsApp tap emails sales@ the details (no form needed), at most once a minute per page */
+  const logTap = where => {
+    try {
+      const k = "dp-tap:" + location.pathname, last = +sessionStorage.getItem(k);
+      if (last && Date.now() - last < 60000) return;
+      sessionStorage.setItem(k, String(Date.now()));
+      let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({
+        channel: "wa_tap", where, page: location.pathname, ref: REF, offer: offerOn() ? REF : "", language: AR ? "ar" : "en", region: REGION_NAME,
+        visitFrom: (sessionStorage.getItem("dp-visit-from") || ""), src: srcTag(), first: FIRST, trail: TRAIL, attr: ATTR, tz,
+        secs: Math.round((Date.now() - VISIT_START) / 1000), screen: `${screen.width}x${screen.height}` }) }).catch(() => {});
+    } catch (e) {}
+  };
   const trailer = () => { const L = ["", `${T.lPage}: ${location.host}${location.pathname}`]; const s = srcTag(); if (s) L.push(`${T.lSource}: ${s}`); if (offerOn()) L.push(T.oLine(REF, offerUntil())); L.push(`${T.lRef}: ${REF}`); return L; };
 
   /* Mobile number with its country code: required on every form, shared between the forms on a page */
@@ -240,11 +267,12 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
     const h = a.getAttribute("href") || "";
-    if (a.hasAttribute("data-wa-direct")) track("whatsapp_click", { link_location: a.closest(".wa-float") ? "float" : a.closest(".mbar") ? "mobile_bar" : a.closest("footer") ? "footer" : "page" });
+    if (a.hasAttribute("data-wa-direct")) { const where = a.closest(".wa-float") ? "float" : a.closest(".mbar") ? "mobile_bar" : a.closest("footer") ? "footer" : "page"; track("whatsapp_click", { link_location: where }); logTap(where === "float" ? "floating WhatsApp button" : where === "mobile_bar" ? "WhatsApp in the mobile bar" : where === "footer" ? "WhatsApp link in the footer" : "WhatsApp button on the page"); }
     else if (h.startsWith("mailto:")) track("email_click");
     else if (h.startsWith("tel:")) track("phone_click");
     else if (a.hasAttribute("data-lang-toggle")) track("language_switch", { to_language: AR ? "en" : "ar" });
     else if (a.matches("[data-wa]")) track("whatsapp_click", { link_location: "after_form" });
+    else if (/^https:\/\/wa\.me\//.test(h) && !a.closest("form")) { track("whatsapp_click", { link_location: "link" }); logTap("WhatsApp link in the text"); }
   });
   const fmtD = d => d.toLocaleDateString(document.documentElement.lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 

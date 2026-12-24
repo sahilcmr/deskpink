@@ -394,6 +394,8 @@ PRIVACY = {
                     "نستخدم Google Analytics وMicrosoft Clarity وVercel Web Analytics لعدّ الزيارات ومعرفة الصفحات المفيدة واكتشاف ما يصعب استخدامه، وقد يسجّل Clarity النقرات والتمرير دون هوية. وقد تضع هذه الأدوات ملفات تعريف ارتباط.")),
             ("p", L("We run Google Ads. When you arrive from an ad, we keep the ad's click reference with your enquiry so we know which ads help people, and Google Ads may set cookies to measure this.",
                     "نعلن عبر إعلانات Google، وعندما تصل من إعلان نحتفظ بمرجع النقرة مع استفسارك لنعرف الإعلانات المفيدة، وقد تضع إعلانات Google ملفات تعريف ارتباط لقياس ذلك.")),
+            ("p", L("When you tap a WhatsApp button, we note the page, where your visit came from, your approximate city and your type of device, and send that to our sales inbox so we can answer you properly. We don't have your phone number until you message us.",
+                    "عند الضغط على زر واتساب، نسجّل الصفحة ومصدر زيارتك ومدينتك التقريبية ونوع جهازك، ونرسلها إلى بريد المبيعات لدينا حتى نردّ عليك بشكل أفضل. لا يصلنا رقم جوالك إلا بعد أن تراسلنا.")),
             ("p", L("Visitors in Europe are asked first. Anyone can clear cookies in their browser to reset the choice.",
                     "نسأل الزوار في أوروبا أولاً، ويمكن لأي شخص مسح ملفات تعريف الارتباط من متصفحه لإعادة الاختيار.")),
         ]},
