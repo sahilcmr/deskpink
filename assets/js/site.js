@@ -68,6 +68,7 @@
     ukDone: "Thanks. Check your inbox: we’ve emailed you a copy and we’ll reply within 24 hours.",
     ukDue: "Activity licence deadline", ukConf: "Annual CR confirmation due (estimate)", ukSusp: "Suspension risk after", ukLeft: "Days left",
     ukLate: "Past the 90 days", ukSub: c => `UK enquiry: ${c}`,
+    addDays: "Add the days", qPast: "Ended", qSoon: "Less than three weeks left. Start now: the Ejar contract and the Balady licence both take time.", qPastWarn: "The exception period has ended. Talk to us today.",
     chkA: { yes: "Yes", no: "Not yet", unsure: "Not sure" }, chkNone: "not answered",
     chkHello: w => `Hello Desk Pink, I run a Saudi company from ${w}. I’m checking our Ejar and Balady status.`,
     chkEjar: "Office lease on Ejar in our company’s name", chkBalady: "Balady licence for each activity", chkDate: "Activity added to CR",
@@ -917,6 +918,35 @@
     f("email").addEventListener("input", () => f("email").closest(".field").classList.remove("bad"));
     refresh();
   }
+
+  /* 25. Qiwa notice page: exception countdown, and "Email us" opens the form's email option */
+  const qc = $("[data-qiwa-count]");
+  if (qc) {
+    const qd = $("#q-days", qc), qs = $("#q-seen", qc), qe = $("[data-q-end]", qc), ql = $("[data-q-left]", qc), qw = $("[data-q-warn]", qc);
+    const qiso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const qtoday = new Date(); qtoday.setHours(0, 0, 0, 0);
+    qs.value = qiso(qtoday); qs.max = qiso(qtoday);
+    let qused = false;
+    const qpaint = () => {
+      const n = parseInt(qd.value, 10), v = qs.value;
+      if (isNaN(n) || n < 0 || !v) { qe.textContent = ql.textContent = T.addDays || "Add the days"; qw.hidden = true; return; }
+      const [y, m, d] = v.split("-").map(Number), end = new Date(y, m - 1, d + n), left = Math.round((end - qtoday) / 864e5);
+      qe.textContent = fmtD(end);
+      ql.textContent = left > 0 ? T.days(left) : left === 0 ? T.dueToday : (T.qPast || "Ended");
+      ql.classList.toggle("late", left < 0);
+      qw.hidden = left >= 21; qw.textContent = left < 0 ? T.qPastWarn : T.qSoon;
+      if (!qused && (qd.value !== "60" || v !== qiso(qtoday))) { qused = true; track("use_calculator", { tool: "qiwa_exception" }); }
+    };
+    qd.addEventListener("input", qpaint); qs.addEventListener("input", qpaint); qpaint();
+  }
+  $$("[data-email-cta]").forEach(a => a.addEventListener("click", e => {
+    const start = $("#start"); if (!start) return;
+    e.preventDefault();
+    start.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    const row = $(".mail-row", start), t = $("[data-mail-toggle]", start);
+    if (row && row.hidden && t) t.click(); else { const i = $('input[type="email"]', start); i && i.focus({ preventScroll: true }); }
+    track("email_option_open", { form_id: "start", link_location: "hero" });
+  }));
 
   live(); onScroll();
 })();

@@ -16,6 +16,10 @@ S = {  # sources used across pages
     "rega": ("Real Estate General Authority (REGA)", "https://rega.gov.sa/en/"),
     "balady": ("Balady, the municipal services platform", "https://balady.gov.sa/"),
     "sbc": ("Saudi Business Center", "https://business.sa/"),
+    "momah_licences": ("Ministry of Municipalities and Housing, 8 June 2026: municipal licences are mandatory before any commercial activity", "https://momah.gov.sa/en/node/15490"),
+    "qiwa": ("Qiwa, the labour platform of the Ministry of Human Resources and Social Development", "https://qiwa.sa/"),
+    "x_qiwa_notice": ("A Saudi government-services office on X, November 2026: most establishments received a Qiwa notice to issue a municipal licence (Arabic)", "https://x.com/YM020i/status/2119466724907266322"),
+    "x_qiwa_reply": ("Owners discussing the Qiwa licence notice on X, November 2026, including removing activities that did not fit (Arabic)", "https://x.com/YM020i/status/2124500396496638133"),
     "mc_law": ("Ministry of Commerce: Commercial Register Law in force from 3 April 2025 (Arabic)", "https://mc.gov.sa/ar/mediacenter/News/Pages/03-04-25-01.aspx"),
     "mc_unsuspend": ("Ministry of Commerce: lifting a company CR suspension (Arabic)", "https://mc.gov.sa/ar/eservices/Pages/ServiceDetails.aspx?sID=9"),
     "aleqt_ejar": ("Al Eqtisadiah, 23 February 2020: commercial leases must be documented on Ejar (Arabic)", "https://www.aleqt.com/2020/02/23/article_1767491.html"),
@@ -330,7 +334,7 @@ BALADY = {
          L("No. The licence holder renews it on Balady, and renewal needs a current Ejar lease and a valid CR.", "لا. يجددها صاحب الرخصة عبر بلدي، ويتطلب التجديد عقد إيجار سارياً وسجلاً تجارياً صالحاً.")),
     ],
     "sources": ["aleqt_balady", "balady", "ejar", "sbc"],
-    "related": ["guides/balady-office-requirements/", "ejar-requirement/", "guides/national-address/"],
+    "related": ["guides/qiwa-economic-activity-license/", "guides/balady-office-requirements/", "ejar-requirement/", "guides/national-address/"],
 }
 
 # ------------------------------------------------------------------------------------------
@@ -486,7 +490,7 @@ NINETY = {
          L("No. The annual confirmation is a separate yearly check of your CR data, with its own 90-day grace period before the whole CR is suspended.", "لا. التأكيد السنوي مراجعة سنوية منفصلة لبيانات السجل، ولها مهلة 90 يوماً خاصة بها قبل تعليق السجل كاملاً.")),
     ],
     "sources": ["gazette_90", "okaz_90", "okaz_reg", "balady", "ejar", "mc_confirm"],
-    "related": ["ejar-requirement/", "guides/balady-licence/", "guides/cr-annual-confirmation/", "guides/virtual-office-vs-office-lease/"],
+    "related": ["guides/qiwa-economic-activity-license/", "ejar-requirement/", "guides/balady-licence/", "guides/cr-annual-confirmation/"],
 }
 
 # ------------------------------------------------------------------------------------------

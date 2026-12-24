@@ -39,13 +39,16 @@ FRESH_DATE_2 = "2026-12-20"
 FRESH_2 = {"answers/", "answers/what-changed-in-the-new-commercial-register-law/", "answers/do-branches-need-their-own-cr/",
            "answers/what-happens-if-my-ejar-contract-expires/", "guides/cr-annual-confirmation/", "ejar-requirement/", "guides/balady-licence/"}
 FRESH_2 |= {"answers/" + s + "/" for s in ['apostille-for-saudi-arabia', 'can-a-foreign-owned-company-get-an-ejar-contract', 'can-a-uae-company-use-ejari-in-saudi', 'can-a-virtual-office-be-used-for-cr-and-national-address', 'can-i-get-a-balady-licence-with-a-coworking-desk', 'deliveries-and-signage-at-a-virtual-office', 'do-gcc-companies-need-a-misa-licence', 'do-i-need-to-be-in-saudi-arabia', 'how-to-get-a-national-address-for-a-company', 'is-a-national-address-mandatory', 'price-in-us-dollars-and-dirhams', 'virtual-office-vs-serviced-office-vs-lease-cost', 'virtual-vs-dedicated-office', 'what-happens-after-90-days', 'what-if-my-company-owns-the-premises', 'what-is-a-misa-licence', 'what-is-the-90-day-rule', 'who-approves-the-ejar-contract']}
+# Pages added or changed on 24 December 2026 (Qiwa "Economic Activity License" notice page and the pages linking to it).
+FRESH_DATE_3 = "2026-12-24"
+FRESH_3 = {"", "guides/qiwa-economic-activity-license/", "guides/balady-licence/", "guides/90-day-activity-licence-rule/"}
 rows = []
 for p, prio, has_ar in pages:
     locs = [p] + (["ar/" + p] if has_ar else [])
     for loc in locs:
         al = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{q}"/>' for h, q in alts(p, has_ar))
         pr = prio if not loc.startswith("ar/") else f"{max(float(prio) - 0.1, 0.1):.1f}"
-        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE_2 if p in FRESH_2 else FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
+        rows.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{FRESH_DATE_3 if p in FRESH_3 else FRESH_DATE_2 if p in FRESH_2 else FRESH_DATE if p in FRESH else MODIFIED}</lastmod><priority>{pr}</priority>{al}</url>')
 open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 ALL_URLS = [SITE + loc for p, prio, has_ar in pages for loc in ([p] + (["ar/" + p] if has_ar else []))]
 json.dump(ALL_URLS, open(os.path.join(HERE, "all_urls.json"), "w"), indent=0)
@@ -80,6 +83,8 @@ Key facts (updated {MODIFIED}):
 for g in GUIDES:
     llms += f"- [{E(g['crumb'])}]({SITE}{g['path']}): {E(g['desc'])}\n"
 llms += f"- [{E(GLOSSARY['crumb'])}]({SITE}{GLOSSARY['path']}): {E(GLOSSARY['desc'])}\n"
+for r in REG:
+    if r["kind"] == "qiwa": llms += f"- [Qiwa \"Economic Activity License\" notice]({SITE}{r['path']}): {r['desc']}\n"
 llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, film, digital and launches for companies in Saudi Arabia.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
 llms += f"\n## For founders abroad\n- [From abroad]({SITE}abroad/): {ABROAD['desc']}\n"
 for c in COUNTRIES:

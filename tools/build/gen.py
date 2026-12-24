@@ -339,7 +339,9 @@ sa_hero = hero("Ejar-compliant · Balady-compliant", "Balady-ready office", "in 
     lead_form("start", "stack hero-form", "CR or MISA number", "e.g. 7012345678"),
     "assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
     proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"), ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]))
+QIWA_STRIP = f'<div class="wrap"><a class="notice-strip" href="guides/qiwa-economic-activity-license/"><span class="ns-tag">Qiwa</span><span>Got the “Economic Activity License” notice? Here’s what to do before the exception ends</span>{ARROW}</a></div>'
 sa += f'''
+{QIWA_STRIP}
 {sa_hero}
 
 <section class="section" id="cr-law">

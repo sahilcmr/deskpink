@@ -170,6 +170,10 @@ def card(base, href, title, blurb, flag=None):
 
 BY_PATH = {g["path"]: g for g in GUIDES}
 BY_PATH[GLOSSARY["path"]] = GLOSSARY
+QIWA_PATH = "guides/qiwa-economic-activity-license/"
+BY_PATH[QIWA_PATH] = {"crumb": L("Qiwa licence notice", "إشعار قوى عن الرخصة البلدية"),
+                      "desc": L("Got the Qiwa “Economic Activity License” notice? What it means, how the exception countdown works and how to get the Balady licence from abroad.",
+                                "وصلك إشعار قوى «رخصة النشاط الاقتصادي»؟ ماذا يعني، وكيف تعمل مهلة الاستثناء، وكيف تحصل على رخصة بلدي وأنت خارج السعودية.")}
 
 def related_html(base, paths, title="Related guides"):
     cards = []
@@ -543,7 +547,8 @@ def build_landing(code):
     top = home_hero("Ejar-compliant · Balady-compliant", "Is your Saudi CR", "safe from the\u00a0fine?",
         "Every activity on your CR that needs a licence must be licensed within 90 days, or it is struck off. Balady only licenses an office "
         "with a lease registered on Ejar. We give you one in your company’s name, fully online.",
-        '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly</p>', card,
+        '<p class="price-line">From <b>SAR 3,375</b> a month, paid yearly · monthly payments available</p>'
+        f'<a class="qiwa-link" href="{H(base, QIWA_PATH)}">Got Qiwa’s “Economic Activity License” notice? What it means {ARROW}</a>', card,
         f"{base}assets/img/meeting-riyadh-wide.webp", "Two colleagues meeting in a Desk Pink lounge in Riyadh", "50% 32%", "Riyadh, Saudi Arabia",
         home_proof([("contract", "Ejar contract in your company’s name"), ("pin", "Meets Balady’s minimum office requirements"),
                     ("clock", "We respond within 24 hours"), ("shield", "Saudi-registered company · CR 7055719954")]))
@@ -580,7 +585,7 @@ def build_landing(code):
   <div><div class="kicker"><b>03</b>Why companies get stuck</div>
   <h2>Balady needs Ejar.<br><span class="soft">Ejar needs an office.</span></h2></div>
   <div><p class="lead">Balady will not issue a licence without a commercial lease registered on Ejar, and signing one normally means a trip to Riyadh. We hold a real office that meets Balady's minimum requirements and register the Ejar contract in your company's name, all online and in English.</p>
-  <div class="uk-price"><div><b>SAR 3,375</b> a month, paid yearly (SAR 40,500 a year, or SAR 10,650 a quarter)</div><p>A full year costs less than the maximum SAR 50,000 fine. Prices exclude 15% VAT. Government fees are separate.</p><a href="{H(base)}#prices">See both plans</a></div>
+  <div class="uk-price"><div><b>SAR 3,375</b> a month, paid yearly (SAR 40,500 a year, or SAR 10,650 a quarter). Monthly payments available.</div><p>A full year costs less than the maximum SAR 50,000 fine. Prices exclude 15% VAT. Government fees are separate.</p><a href="{H(base)}#prices">See both plans</a></div>
   <div data-offer-slot></div></div>
 </div></section>"""
     steps = """
@@ -685,9 +690,101 @@ def build_abroad():
     page_shell(path, g["title"], g["desc"], "abroad", graph, False, content, base, ("Get your Saudi address", "from anywhere."), wa_first=True)
     REGISTRY.append({"path": path, "title": g["title"], "desc": g["desc"], "ar": False, "kind": "abroad", "short": g["short"], "sections": sections, "faq": faq, "prio": "0.8"})
 
+
+# ------------------------------------------------------------------------------------------
+# Qiwa "Economic Activity License" notice (English only, for owners running Saudi companies from abroad)
+QIWA_DATE = ("24 December 2026", "2026-12-24")
+
+QIWA_NOTICE = """<figure class="qiwa-note">
+<div class="qn-head"><span class="qn-ic" aria-hidden="true">!</span><div><b>Economic Activity License</b><span>Qiwa · To-do</span></div></div>
+<blockquote><p>Dear Business Owner,<br>Your business activity requires a license from the Ministry of Municipal and Rural Affairs and Housing to operate.<br>To avoid impacting your services, please obtain the required licenses as soon as possible. Note that the remaining period of the exception is 60 days.</p></blockquote>
+<figcaption>The notice as it appears in Qiwa’s notification centre, in English. The number of days is different for each company and counts down.</figcaption></figure>"""
+
+QIWA_TOOL = """<div class="ninety" data-qiwa-count><h3>When does your exception end?</h3>
+<div class="oc-row"><div><label for="q-days">Days left in your notice</label><input type="number" id="q-days" min="0" max="365" value="60" inputmode="numeric"></div>
+<div><label for="q-seen">Date you saw that number</label><input type="date" id="q-seen"></div></div>
+<div class="ninety-out"><div><span>Exception ends around</span><b data-q-end>Add the days</b></div><div><span>Days left from today</span><b data-q-left>Add the days</b></div></div>
+<p class="ninety-warn" data-q-warn hidden></p></div>"""
+
+def build_qiwa():
+    path, base = QIWA_PATH, base_of(QIWA_PATH)
+    title = "Qiwa “Economic Activity License” Notice: What to Do | Desk Pink"
+    desc = ("Got the Qiwa notice that your business activity needs a licence from the Ministry of Municipalities and Housing? "
+            "What it means, how the exception countdown works, and how to get the Balady licence while running the company from abroad.")
+    crumbs = [("Home", ""), ("Guides", "guides/"), ("Qiwa licence notice", None)]
+    short = ("Qiwa is telling you that an activity on your CR needs a municipal licence from the Ministry of Municipalities and Housing, issued on Balady, "
+             "and how many days of the exception are left. For an office-type activity, Balady needs a lease registered on Ejar in your company’s name. "
+             "If you run the company from the UAE, the UK or Europe and have no premises in Saudi Arabia, we give you a Balady-ready office in Riyadh "
+             "with the Ejar contract, set up fully online, with monthly payments.")
+    msg = "Hello Desk Pink, I got the Qiwa “Economic Activity License” notice for my Saudi company. I need an Ejar office for the Balady licence."
+    mail_ic = gen.icon("mail", 18, "currentColor", 1.6)
+    cta = (f'<div class="wa-cta qiwa-cta" data-wa-page-msg="{msg}">'
+           f'<a class="btn wa" href="https://wa.me/{WA}?text={quote(msg)}" data-wa-direct target="_blank" rel="noopener">{WA_FLOAT}WhatsApp us</a>'
+           f'<a class="btn" href="#start" data-email-cta>{mail_ic}Email us</a>'
+           f'<p><b>Reply within 24 hours</b><span>Monthly payments available. Nothing to pay to ask.</span></p></div>')
+    facts = [("Where it appears", "Qiwa, in the notification centre, titled “Economic Activity License”"),
+             ("What it asks for", "A municipal licence for your activity, issued by the Ministry of Municipalities and Housing on Balady"),
+             ("Your deadline", "The “remaining period of the exception” in your own notice. It counts down and differs by company"),
+             ("What Balady needs for an office", "A valid CR and a lease for the office registered on Ejar, or a title deed"),
+             ("Operating without a licence", "Fines of up to SAR 50,000 and possible closure, according to the ministry")]
+    steps = ["Send us your CR number and activity on WhatsApp or by email. We reply within 24 hours.",
+             "Choose monthly, quarterly or yearly payments, then sign and pay online.",
+             "We register the Ejar contract in your company’s name. Your company approves it online.",
+             "Your licensing provider files the Balady licence with the Ejar contract and the premises documents we give you."]
+    sections = [
+        {"id": "notice", "h2": "The notice, word for word", "body": [("html", QIWA_NOTICE),
+            ("p", "The ministry has since been renamed the Ministry of Municipalities and Housing. It runs Balady, the platform where municipal licences are issued and renewed.")]},
+        {"id": "means", "h2": "What it means", "body": [("ul", [
+            "At least one activity on your CR needs a municipal licence before you can practise it. Qiwa is the labour platform, so it is where many owners see the warning first.",
+            "The “exception” is the time Qiwa gives you to get that licence. The number in your notice is how many days of it are left.",
+            "The notice warns that your services may be affected if you don’t get the licence. Saudi government-services offices report that Qiwa services such as new visas and transferring workers can be stopped for companies that don’t comply.",
+            "Separately, the Ministry of Municipalities and Housing says practising an activity without a municipal licence is a violation, with fines of up to SAR 50,000 and possible closure."]),
+            ("html", QIWA_TOOL)]},
+        {"id": "abroad", "h2": "Why companies run from abroad get stuck", "body": [
+            ("p", "Balady licenses an activity at a specific place. For an office, it needs your CR and a commercial lease for that office registered on Ejar, in your company’s name."),
+            ("p", "If you run the company from the UAE, the UK or Europe and have no premises in Saudi Arabia, there is nothing for Balady to license. Signing a lease normally means a trip to Riyadh, a landlord who will register the contract on Ejar, and an office that meets Balady’s minimum requirements. A virtual office or an address-only service will not get you the licence.")]},
+        {"id": "fix", "h2": "Three ways to clear the notice", "body": [("ol", [
+            "<b>Remove activities you don’t carry out.</b> If the activity that needs the licence isn’t part of your business, you can amend your CR through the Saudi Business Center. Some owners report the Qiwa notice disappeared after they removed activities that didn’t fit. Check with the Saudi Business Center before you rely on this.",
+            "<b>License the premises you already have.</b> If you already rent premises in Saudi Arabia, make sure the lease is registered on Ejar in your company’s name, then issue the licence on Balady.",
+            "<b>Get a Balady-ready office if you have no premises.</b> We give you a real office in Riyadh that meets Balady’s minimum office requirements, with an Ejar contract in your company’s name, set up fully online. Your licensing provider then files the Balady licence."])]},
+        {"id": "how", "h2": "How we set it up from abroad", "body": [("ol", steps),
+            ("p", "No one needs to fly to Riyadh. Documents travel by WhatsApp or email.")]},
+        {"id": "price", "h2": "Price and payment", "body": [
+            ("p", "Balady-Ready Office in Riyadh from <b>SAR 3,375 a month</b>, paid yearly (SAR 40,500 a year), or SAR 10,650 a quarter. <b>Monthly payments are available</b>: ask us for the monthly plan."),
+            ("note", "Prices exclude 15% VAT. Government fees, the Balady filing itself and any other licences your activity needs are separate."),
+            ("html", '<div data-offer-slot></div>')]},
+    ]
+    faq = [("I run my Saudi company from the UAE. Does the notice still apply?",
+            "Yes. The notice is about the activities on your Saudi CR, not where the owners live. If Qiwa shows it for your establishment, the licence is needed wherever you run the company from."),
+           ("Can I use a virtual office or an address-only service?",
+            "Usually not. Balady licenses a specific office that meets its minimum requirements, and the lease must be registered on Ejar. An address alone won’t get the licence. Our offices meet Balady’s minimum office requirements."),
+           ("Does the Ejar contract give me the Balady licence?",
+            "No. The Ejar contract is what Balady asks for. Your licensing provider files the licence on Balady, and the government fees are separate."),
+           ("What happens when the exception period ends?",
+            "The notice only says your services may be affected. Don’t wait for the last days: registering an Ejar contract and issuing a Balady licence both take time."),
+           ("Is this the same as the 90-day rule?",
+            "They are related but separate. Under the Ministry of Commerce’s 90-day rule, an activity that needs a licence is removed from your CR if it isn’t licensed within 90 days of being registered. The Qiwa notice is a warning on the labour platform, with its own countdown. The fix for an office-type activity is the same: an Ejar-registered office and a Balady licence."),
+           ("Do I need to travel to Saudi Arabia?",
+            "No. Documents travel by WhatsApp or email, the agreement is signed and paid online, and the Ejar contract is approved online.")]
+    secs = "".join(f'<section class="sec" id="{x["id"]}"><h2>{x["h2"]}</h2>{body_items(x["body"])}</section>' for x in sections)
+    hero = hero_html(base, crumbs, "Qiwa · Economic Activity License", "Got the Qiwa licence notice?", "Here’s how to clear it in time.", short, cta=cta)
+    hero = hero.replace(P(UPDATED), f"Updated {QIWA_DATE[0]}")
+    srcs = sources_html(["qiwa", "momah_licences", "x_qiwa_notice", "x_qiwa_reply", "balady", "ejar", "sbc", "gazette_90"])
+    rel = related_html(base, ["guides/90-day-activity-licence-rule/", "guides/balady-licence/", "ejar-requirement/", "abroad/"])
+    content = (hero + '\n<section class="doc"><div class="wrap doc-grid">\n<article class="prose">' + facts_html(facts) + toc_html(sections) + secs
+               + '\n<section class="sec" id="faq"><h2>Questions</h2><div class="qa">' + faq_html(faq) + '</div></section>\n'
+               + srcs + '</article>\n' + aside(base) + '\n</div></section>\n' + rel)
+    pg = {"title": title, "desc": desc, "og": "ninety"}
+    art = article_ld(pg, path); art["datePublished"] = art["dateModified"] = QIWA_DATE[1]
+    howto = {"@type": "HowTo", "@id": SITE + path + "#howto", "name": "How we set it up from abroad",
+             "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(steps)]}
+    graph = [art, ORG, crumbs_ld(crumbs, path), faq_ld(faq, path), howto]
+    page_shell(path, title, desc, "ninety", graph, False, content, base, ("Clear the Qiwa notice", "before the exception ends."), md=False, dates=(QIWA_DATE[1], QIWA_DATE[1]))
+    REGISTRY.append({"path": path, "title": title, "desc": desc, "ar": False, "kind": "qiwa", "prio": "0.9"})
+
 if __name__ == "__main__":
     for g in GUIDES: build_guide(g)
-    build_glossary(); build_guides_index(); build_privacy(); build_about(); build_abroad(); build_uk()
+    build_glossary(); build_guides_index(); build_privacy(); build_about(); build_abroad(); build_uk(); build_qiwa()
     for c in COUNTRIES: build_country(c)
     build_answers_hub()
     for a in ANSWERS: build_answer(a)
