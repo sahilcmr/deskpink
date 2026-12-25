@@ -456,14 +456,14 @@ sa += f'''
       <div>
         <div class="kicker"><b>06</b>Business solutions</div>
         <h2>Branding, SEO and marketing,<br><span class="soft">from the same team.</span></h2>
-        <p class="lead" style="margin-top:16px">Brand, Arabic and English SEO, digital marketing and awareness campaigns for your Saudi company, through one contact.</p>
+        <p class="lead" style="margin-top:16px">Brand, Arabic and English SEO, digital marketing, brand video and CRM software for your Saudi company, through one contact.</p>
         <a class="btn" href="solutions/" style="margin-top:26px">See branding, SEO and marketing {ARROW}</a>
       </div>
       <div class="biz-tiles">
         <div>{ic("pen", 24)}<b>Brand</b><span>Identity, guidelines, profiles and print</span></div>
         <div>{ic("plan", 24)}<b>SEO and digital marketing</b><span>Arabic and English search, ads and social media</span></div>
-        <div>{ic("layers", 24)}<b>Awareness campaigns</b><span>Arabic-first campaigns for Arab audiences</span></div>
-        <div>{ic("building", 24)}<b>Film, launches and spaces</b><span>Films, events and branded spaces</span></div>
+        <div>{ic("layers", 24)}<b>Software and automation</b><span>CRM, WhatsApp and sales automation</span></div>
+        <div>{ic("building", 24)}<b>Brand video and launches</b><span>Brand films, events and branded spaces</span></div>
       </div>
     </div>
   </div>
@@ -589,7 +589,7 @@ open(f"{OUT}/global/index.html", "w").write(gl)
 print("pages written")
 
 # ======================================================================================
-# Business solutions (Saudi Arabia): branding, SEO, digital marketing, awareness
+# Business solutions (Saudi Arabia): branding, SEO, digital marketing, software, brand video
 # ======================================================================================
 # (key, name, Arabic label shown on the English page, one line, chips added to the brief)
 SVC = [
@@ -597,30 +597,51 @@ SVC = [
      ["Brand identity", "Arabic name and logo", "Brand guidelines", "Company profiles and decks", "Brochures and print"]),
     ("seo", "SEO in Arabic and English", "تحسين محركات البحث", "Be the company people in Saudi Arabia find first on Google, in whichever language they search.",
      ["Arabic SEO", "English SEO", "Google Business Profile and Maps", "Technical SEO", "SEO content every month"]),
-    ("digital", "Digital marketing", "التسويق الرقمي", "Paid campaigns and social media that turn attention into enquiries.",
-     ["Google Ads", "Snapchat and TikTok ads", "Instagram, X and LinkedIn ads", "Social media", "Digital campaigns"]),
-    ("aware", "Awareness campaigns", "حملات الانتشار", "Arabic-first campaigns that introduce your brand to Arab communities across the Kingdom.",
-     ["Brand awareness campaigns", "Creator and influencer collaborations", "Outdoor and digital billboards", "Arabic PR and media", "Ramadan, Founding Day and National Day campaigns"]),
-    ("web", "Websites and software", "المواقع والبرمجيات", "Bilingual websites that read right to left and left to right, plus tools built around how you work.",
-     ["Websites", "Online stores", "AI tools and custom software"]),
-    ("film", "Film, photo and 3D", "الأفلام والتصوير", "Content made to launch, sell and explain what you do.",
-     ["Launch films", "Video content", "Photography", "3D and architectural visualisation"]),
+    ("digital", "Digital marketing", "التسويق الرقمي", "Paid ads, social media and seasonal campaigns that turn attention into enquiries.",
+     ["Google Ads", "Snapchat and TikTok ads", "Instagram, X and LinkedIn ads", "Social media", "Creator and influencer collaborations", "Ramadan, Founding Day and National Day campaigns"]),
+    ("software", "Software, CRM and automation", "البرمجيات والأتمتة", "CRM, automation, dashboards and AI tools, built around how your team sells.",
+     ["CRM set-up", "Custom CRM", "WhatsApp automation", "Sales and lead automation", "Dashboards and reports", "AI tools and assistants"]),
+    ("web", "Websites and online stores", "المواقع والمتاجر", "Bilingual websites that read right to left and left to right, built to bring enquiries.",
+     ["Websites", "Online stores", "Landing pages"]),
+    ("video", "Brand video", "فيديو العلامة التجارية", "Brand films, launch videos and short videos for social media, made for Saudi audiences.",
+     ["Brand films", "Launch videos", "Short videos for social media", "Explainer and corporate videos", "Photography"]),
     ("launch", "Launches and spaces", "الإطلاق والمساحات", "Events, activations and branded spaces, from idea to rollout.",
      ["Events and activations", "Showroom and space branding", "Interactive experiences", "Audio-visual systems"]),
 ]
-chip = lambda c, label=None: f'<button type="button" class="svc-chip" data-need="{c}" aria-pressed="false">{label or c}</button>'
+SVC_IC = {"brand": "pen", "seo": "search", "digital": "megaphone", "software": "flow", "web": "browser", "video": "play", "launch": "spark"}
+sic = lambda n, z=26: icon(n, z, "currentColor", 1.4, accent=PINK)
+SEE = {"brand": ("#brand-sample", "See a sample identity"), "software": ("#software", "See how it works")}
+chip = lambda c, label=None, key="": f'<button type="button" class="svc-chip" data-need="{c}"{f" data-key={chr(34)}{key}{chr(34)}" if key else ""} aria-pressed="false">{label or c}</button>'
 serv_html = "".join(
     f'<details class="sx-row" name="svc"{" open" if i == 0 else ""} id="svc-{k}">'
-    f'<summary><span class="sx-name">{t}</span><span class="sx-ar" lang="ar" dir="rtl" translate="no">{ar}</span><i class="sx-plus" aria-hidden="true"></i></summary>'
-    f'<div class="sx-body"><p>{d}</p><div class="svc-chips">{"".join(chip(c) for c in chips)}</div></div></details>'
+    f'<summary><span class="sx-ic" aria-hidden="true">{sic(SVC_IC[k], 28)}</span><span class="sx-name">{t}</span><span class="sx-ar" lang="ar" dir="rtl" translate="no">{ar}</span><i class="sx-plus" aria-hidden="true"></i></summary>'
+    f'<div class="sx-body"><div><p>{d}</p>{f"<a class={chr(34)}sx-see{chr(34)} href={chr(34)}{SEE[k][0]}{chr(34)}>{SEE[k][1]} {ARROW}</a>" if k in SEE else ""}</div>'
+    f'<div class="svc-chips">{"".join(chip(c, key=k) for c in chips)}</div></div></details>'
     for i, (k, t, ar, d, chips) in enumerate(SVC))
 serv_html += f'<div class="sx-more"><span>Need something else for your business?</span>{chip("Other business solutions")}</div>'
+
+# One quick follow-up per service in the brief, shown only when that service is picked (multi = several answers allowed)
+FOLLOW = [
+    ("brand", "Brand", "Is this a new brand or a refresh?", ["New brand", "Refresh our brand", "Arabic version of our brand"], False),
+    ("seo", "SEO", "Do you have a website now?", ["Yes, Arabic and English", "Yes, English only", "Not yet"], False),
+    ("digital", "Marketing", "Where are your customers?", ["Google", "Instagram", "Snapchat", "TikTok", "LinkedIn", "X"], True),
+    ("software", "Software", "How do you track leads today?", ["Spreadsheets", "A CRM", "WhatsApp only", "Nothing yet"], False),
+    ("web", "Website", "Which languages?", ["Arabic and English", "English only", "Arabic only"], False),
+    ("video", "Video", "Where will the video be used?", ["Website", "Social media", "Ads", "Events and screens"], True),
+    ("launch", "Launch", "What are you launching?", ["An event", "A showroom or office", "A product", "Not sure yet"], False),
+]
+follow_html = "".join(
+    f'<div class="bfu" data-for="{k}" hidden><p class="bq2"><b data-fu-l>{lab}</b> {q}</p>'
+    f'<div class="bfu-o" data-fu data-multi="{1 if multi else 0}" role="group" aria-label="{q}">'
+    + "".join(f'<button type="button" class="bopt" data-v="{o}" aria-pressed="false">{o}</button>' for o in opts) + '</div></div>'
+    for k, lab, q, opts, multi in FOLLOW)
 
 how = [("Brief", "Tell us about your company, your customers and your goals."),
        ("Scope and quote", "You get a clear scope and quote before any work starts."),
        ("Make and launch", "Our specialists design, produce and launch it with you."),
        ("Measure and grow", "Monthly reports show searches, visits and enquiries, and what we’ll improve next.")]
-how_html = "".join(f'<li><span class="n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(how))
+HOW_IC = ["chat", "document", "spark", "chart"]
+how_html = "".join(f'<li><span class="nrow"><span class="n">{i + 1}</span><span class="sx-ic" aria-hidden="true">{sic(HOW_IC[i])}</span></span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(how))
 
 CITIES = [("Riyadh", "الرياض"), ("Jeddah", "جدة"), ("Dammam", "الدمام"), ("Makkah", "مكة"), ("Madinah", "المدينة"),
           ("Khobar", "الخبر"), ("Taif", "الطائف"), ("Abha", "أبها"), ("Tabuk", "تبوك"), ("AlUla", "العلا")]
@@ -634,10 +655,12 @@ SOL_FAQ = [
      "Yes. Websites, SEO content, ads and campaigns are made in Arabic and English. The Arabic is planned for Saudi audiences from the start, not translated at the end."),
     ("How long does SEO take in Saudi Arabia?",
      "Search rankings usually build over three to six months. A Google Business Profile and paid search can bring enquiries sooner, so most plans start with both."),
+    ("Can you build a CRM for our company?",
+     "Yes. We set up an existing CRM or build one around how you sell, connect your website and WhatsApp to it, and automate follow-ups, reminders and reports."),
     ("Which platforms do you run campaigns on?",
      "Google, Snapchat, TikTok, Instagram, X, YouTube and LinkedIn, plus outdoor screens, events and creator collaborations where they fit your audience."),
     ("How is pricing worked out?",
-     "Every project is scoped first, and you get a clear quote before any work starts. SEO, social media and campaigns can run as monthly plans."),
+     "Every project is scoped first, and you get a clear quote before any work starts. SEO, social media, campaigns and software support can run as monthly plans."),
     ("Can I add a Riyadh office too?",
      "Yes. Desk Pink also provides Ejar-registered, Balady-ready offices in Riyadh, so your address and your brand can be handled by the same contact."),
 ]
@@ -646,19 +669,72 @@ sol_faq_html = "".join(f'<details name="faq"{" open" if i == 0 else ""}><summary
 SEARCH_IC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'
 skel = lambda s: f'<li class="sx-r" style="--s:{s}"><i class="fav"></i><span class="ln"><b></b><s></s><s class="w2"></s></span></li>'
 
+# --- Sample identity (a made-up coffee roaster), shown English-first or Arabic-first ---
+MARK = ('<svg class="bc-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.6"/>'
+        '<path d="M9 38c8-6 14-6 22 0s14 6 24-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path d="M13 47c7-4 12-4 19 0s12 4 19-1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+        '<circle cx="40" cy="22" r="5.5" fill="currentColor"/></svg>')
+pair = lambda en, ar, cls="", tag="span": f'<{tag} class="pair {cls}"><span class="l-en">{en}</span><span class="l-ar" lang="ar" dir="rtl">{ar}</span></{tag}>'
+SWATCHES = [("#2A1D1A", "Roast", "تحميص"), ("#EAD9C0", "Dune", "كثبان"), ("#D99A1E", "Saffron", "زعفران"), ("#3F5B45", "Palm", "نخيل")]
+brand_sample = f'''
+  <div class="sx-bento" data-bento data-lead="en" translate="no">
+    <div class="bc bc-logo">{MARK}
+      <div class="bc-lock"><span class="w-en">Rimal</span><span class="w-ar" lang="ar">رمال</span></div>
+      {pair("Specialty coffee roasters, Riyadh", "محمصة قهوة مختصة، الرياض", "bc-tag", "p")}
+    </div>
+    <div class="bc bc-pal">{"".join(f'<div class="sw" style="--c:{h}">{pair(e, a, "", "b")}<small>{h}</small></div>' for h, e, a in SWATCHES)}</div>
+    <div class="bc bc-type"><div class="ty"><span class="ty-en">Aa</span><span class="ty-ar" lang="ar">أب</span></div>
+      {pair("Funnel Display with Noto Kufi Arabic", "نوتو كوفي العربي مع فانل ديسبلاي", "", "small")}</div>
+    <div class="bc bc-board"><div class="bb">{pair("Mornings,<br>slow roasted.", "صباحك<br>محمّص على مهل.", "bb-h", "p")}{MARK}</div>
+      {pair("Billboard, Olaya Street", "لوحة إعلانية، شارع العليا", "", "small")}</div>
+    <div class="bc bc-bag"><div class="bag"><i class="fold"></i>{MARK}{pair("<b>Ethiopia</b>Light roast", "<b>إثيوبيا</b>تحميص فاتح", "bag-t", "p")}</div></div>
+    <div class="bc bc-card"><div class="card c-front">{MARK}<span>Rimal</span><span lang="ar">رمال</span></div>
+      <div class="card c-back">{pair("<b>Head roaster</b>Olaya, Riyadh", "<b>رئيس المحمصة</b>العليا، الرياض", "", "p")}<span class="mini">{MARK}</span></div></div>
+    <div class="bc bc-app"><div class="app">{MARK}</div>{pair("App icon", "أيقونة التطبيق", "", "small")}</div>
+  </div>'''
+
+# --- Software: a pipeline where one enquiry is handled automatically ---
+CRM_LOG = [("10:02", "New enquiry from your website"), ("10:02", "Deal created and assigned to sales"), ("10:02", "Owner emailed with the details"),
+           ("10:03", "WhatsApp welcome message sent"), ("10:03", "Follow-up reminder set for tomorrow"), ("Day 2", "Quote sent"), ("Day 4", "Deal won")]
+CAPS = [("CRM, set up or built for you", "Leads, deals and follow-ups in one place, in Arabic and English."),
+        ("WhatsApp and email automation", "Every enquiry answered, routed and logged without copy and paste."),
+        ("Sales automation", "Reminders, quotes and next steps that happen on time."),
+        ("Dashboards and reports", "Sales, marketing and team numbers on one screen."),
+        ("AI tools", "Assistants that draft replies, sort leads and summarise calls."),
+        ("Connected to your tools", "Website, forms, WhatsApp, email and accounting, working together.")]
+crm_cols = [("New", 2), ("Contacted", 1), ("Quote sent", 2), ("Won", 1)]
+crm_html = f'''
+  <div class="sx-app" data-crm>
+    <div class="sx-app-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Sales pipeline</b>
+      <button type="button" class="sx-run" data-crm-run>Watch an enquiry come in</button></div>
+    <div class="sx-app-body">
+      <div class="sx-board" aria-hidden="true">
+        {"".join(f'<div class="col"><p>{t}</p><i class="slot"></i>{"<span class=sk></span>" * n}</div>' for t, n in crm_cols)}
+        <div class="deal" data-deal style="--col:0"><b>Website enquiry</b><span>Brand and website</span><em data-deal-tag>New</em></div>
+      </div>
+      <ol class="sx-log" data-log aria-live="polite">
+        <li class="hint" data-log-hint>Press the button to see one enquiry handled from start to finish.</li>
+        {"".join(f'<li data-l hidden><i aria-hidden="true">{sic(n, 18)}</i><span>{x}</span><time>{t}</time></li>' for (t, x), n in zip(CRM_LOG, ["globe", "users", "mail", "chat", "bell", "document", "check"]))}
+      </ol>
+    </div>
+  </div>
+  <div class="sx-caps">{"".join(f'<div><span class="sx-ic" aria-hidden="true">{sic(n)}</span><h3>{t}</h3><p>{d}</p></div>' for (t, d), n in zip(CAPS, ["users", "chat", "bell", "chart", "ai", "link"]))}</div>'''
+
 
 def brief_form():
-    chips = "".join(chip(t) for _, t, _, _, _ in SVC) + chip("Other business solutions", "Something else")
+    tile = lambda need, label, ico, key="": chip(need, f'{sic(ico, 24)}<span>{label}</span>', key).replace('class="svc-chip"', 'class="svc-chip tile"')
+    chips = "".join(tile(t, t, SVC_IC[k], k) for k, t, _, _, _ in SVC) + tile("Other business solutions", "Something else", "plus")
     seg = lambda name, opts, on=None: f'<div class="seg" data-seg="{name}" role="radiogroup">' + "".join(f'<button type="button" role="radio" aria-checked="{"true" if o == on else "false"}" class="{"on" if o == on else ""}" data-v="{o}">{o}</button>' for o in opts) + '</div>'
     code_opts = cc_options()
     return f'''
 <form class="brief hero-form" id="start" data-brief novalidate>
-  <div class="bh"><div><h3>Start your project brief.</h3><p>Three quick steps. We reply within 24 hours.</p></div>
+  <div class="bh"><div><h3>Your project brief</h3><p>Three quick steps. We reply within 24 hours.</p></div>
     <div class="bprog" aria-live="polite"><span data-stepn>1 of 3</span><span class="bar"><i></i></span></div></div>
   <div class="bstep on" data-step="1">
     <p class="bq">What do you need? Choose all that apply.</p>
     <div class="bchips">{chips}</div>
-    <p class="bhint">Picked something in the services list? It’s added here too.</p>
+    <div class="bfus" data-fus>{follow_html}</div>
+    <p class="bhint" data-bhint>Pick a service and we’ll ask one quick question about it.</p>
     <p class="berr" data-err="1">Choose at least one service.</p>
   </div>
   <div class="bstep" data-step="2">
@@ -666,6 +742,7 @@ def brief_form():
     <div class="field"><label for="b-budget">Budget <span class="opt-l">optional</span></label>
       <select id="b-budget" name="budget"><option>Not sure yet</option><option>Under SAR 25,000</option><option>SAR 25,000 to 75,000</option><option>SAR 75,000 to 200,000</option><option>Over SAR 200,000</option></select></div></div>
     <div class="field"><label>When do you want to start?</label>{seg("timeline", ["As soon as possible", "Within 3 months", "Just exploring"])}</div>
+    <div class="field"><label for="b-url">Your website <span class="opt-l">optional</span></label><input id="b-url" name="url" type="url" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></div>
     <div class="field"><label for="b-notes">Anything we should know? <span class="opt-l">optional</span></label><textarea id="b-notes" name="notes" rows="1" placeholder="Goals, launch date, links"></textarea></div>
     <p class="berr" data-err="2">Add your company name and when you want to start.</p>
   </div>
@@ -684,8 +761,8 @@ def brief_form():
   <p class="fine">{CHAT}<span data-fine>No commitment. You’ll see a scope and quote first.</span></p>
   <div class="done" aria-live="polite">
     {TICK}
-    <div class="dtext"><h3 data-done-h>Your brief is ready on WhatsApp.</h3>
-    <p data-done-p>Press send there. We’ll respond within 24 hours.</p></div>
+    <div class="dtext"><h3 data-done-h>Brief received. Thank you.</h3>
+    <p data-done-p>We’ll reply within 24 hours.</p></div>
     <div class="row"><a class="btn ghost sm" data-wa target="_blank" rel="noopener">Open WhatsApp</a><a class="btn ghost sm" data-mail>Email instead</a></div>
     <button type="button" class="edit">Edit brief</button>
   </div>
@@ -693,10 +770,10 @@ def brief_form():
 
 
 SOL_TITLE = "Branding, SEO and Digital Marketing in Saudi Arabia | Desk Pink"
-SOL_DESC = "Branding, Arabic and English SEO, digital marketing and awareness campaigns that reach Arab audiences across Saudi Arabia. One contact from brief to launch."
+SOL_DESC = "Branding, Arabic and English SEO, digital marketing, brand video, and CRM and automation software for companies in Saudi Arabia. One contact from brief to launch."
 SOL_LD = {"@context": "https://schema.org", "@graph": [
-    {"@type": "Service", "@id": SITE + "solutions/#service", "name": "Branding, SEO and digital marketing in Saudi Arabia",
-     "serviceType": "Branding, SEO and digital marketing", "description": SOL_DESC, "url": SITE + "solutions/",
+    {"@type": "Service", "@id": SITE + "solutions/#service", "name": "Branding, SEO, digital marketing and software in Saudi Arabia",
+     "serviceType": "Branding, SEO, digital marketing and software", "description": SOL_DESC, "url": SITE + "solutions/",
      "provider": {"@id": SITE + "#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}, "availableLanguage": ["ar", "en"],
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Desk Pink business solutions", "itemListElement": [
          {"@type": "OfferCatalog", "name": t, "description": d,
@@ -709,15 +786,14 @@ SOL_LD = {"@context": "https://schema.org", "@graph": [
 
 sol = head("sa", "../", SOL_TITLE, SOL_DESC, "solutions/", extra_ld=SOL_LD)
 sol = sol.replace('<body data-region="sa">', '<body data-region="sa" data-topic="solutions">')
-sol += header("sa", "../", [("Office", "../"), ("Services", "#services"), ("Arabic campaigns", "#arabic"), ("Questions", "#faq")], "solutions/")
+sol += header("sa", "../", [("Office", "../"), ("Services", "#services"), ("Software", "#software"), ("Questions", "#faq")], "solutions/")
 sol += f'''
 <section class="sx-hero" id="top">
   <div class="sx-word" aria-hidden="true" lang="ar" dir="rtl" translate="no">حضور</div>
   <div class="wrap sx-hero-in">
     <div class="sx-copy">
-      <p class="sx-pre">Desk Pink business solutions</p>
-      <h1><span class="sx-l">Registered in Saudi Arabia.</span> <span class="sx-l soft">Now be found there.</span></h1>
-      <p class="sx-lead">Branding, Arabic and English SEO, digital marketing and awareness campaigns that reach Arab audiences across the Kingdom. One contact, from brief to launch.</p>
+      <h1><span class="sx-l">Registered in Saudi Arabia?</span> <span class="sx-l soft">Now be found there.</span></h1>
+      <p class="sx-lead">Branding, Arabic and English SEO, digital marketing, brand video, and CRM and automation software, made for Saudi audiences. One contact, from brief to launch.</p>
       <div class="sx-cta"><a class="btn pink" href="#start" data-go="#start">Start your project brief {ARROW}</a><a class="btn sx-ghost" href="#" data-wa-direct target="_blank" rel="noopener">{CHAT} Message us on WhatsApp</a></div>
     </div>
     <figure class="sx-search" data-sx-search>
@@ -740,6 +816,16 @@ sol += f'''
   </div>
 </section>
 
+<section class="section white-bg sx-brandcase" id="brand-sample">
+  <div class="wrap">
+    <div class="sx-h2row"><h2>One identity,<br><span class="soft">two languages.</span></h2>
+      <div><p>A brand in Saudi Arabia has to work as well in Arabic as it does in English. Switch the lead language and watch a sample identity hold together.</p>
+        <div class="sx-leadsw" role="radiogroup" aria-label="Lead language"><button type="button" role="radio" aria-checked="true" data-lead-btn="en">English first</button><button type="button" role="radio" aria-checked="false" data-lead-btn="ar" lang="ar" translate="no">العربية أولاً</button></div></div></div>
+    {brand_sample}
+    <p class="sx-note">Rimal is a sample brand, made up for this page.</p>
+  </div>
+</section>
+
 <section class="sx-reach" id="arabic">
   <div class="wrap sx-reach-head">
     <h2>Speak to Saudi Arabia in Arabic.<br><span class="soft">Not translated at the end.</span></h2>
@@ -750,13 +836,21 @@ sol += f'''
     <div class="sx-dir rtl" translate="no" lang="ar" dir="rtl">{dir_ar}</div>
   </div>
   <div class="wrap sx-pillars">
-    <div><h3>Arabic first</h3><p>Ideas, scripts and captions start in Arabic, with English alongside when you need it.</p></div>
-    <div><h3>Where people spend time</h3><p>Snapchat, TikTok, Instagram, X, YouTube and Google, plus outdoor screens, events and creators.</p></div>
-    <div><h3>Moments that matter</h3><p>Ramadan, Founding Day, National Day and the seasons when your customers are listening.</p></div>
+    <div><span class="sx-ic on-dark" aria-hidden="true">{sic("pen")}</span><h3>Arabic first</h3><p>Ideas, scripts and captions start in Arabic, with English alongside when you need it.</p></div>
+    <div><span class="sx-ic on-dark" aria-hidden="true">{sic("megaphone")}</span><h3>Where people spend time</h3><p>Snapchat, TikTok, Instagram, X, YouTube and Google, plus outdoor screens, events and creators.</p></div>
+    <div><span class="sx-ic on-dark" aria-hidden="true">{sic("calendar")}</span><h3>Moments that matter</h3><p>Ramadan, Founding Day, National Day and the seasons when your customers are listening.</p></div>
   </div>
 </section>
 
-<section class="section sx-how" id="how">
+<section class="section sx-soft" id="software">
+  <div class="wrap">
+    <div class="sx-h2row"><h2>Software that runs<br><span class="soft">your sales.</span></h2>
+      <p>CRM, WhatsApp and sales automation, dashboards and AI tools, built around how your team works. We run Desk Pink this way: every website enquiry becomes a deal in a CRM we built, and the owner is emailed straight away.</p></div>
+    {crm_html}
+  </div>
+</section>
+
+<section class="section white-bg sx-how" id="how">
   <div class="wrap">
     <div class="sx-h2row"><h2>From brief to launch,<br><span class="soft">then growth.</span></h2>
       <p>Every project is bespoke. One contact coordinates every specialist for you.</p></div>
@@ -764,27 +858,23 @@ sol += f'''
   </div>
 </section>
 
-<section class="section" style="padding-top:0;padding-bottom:clamp(64px,8vw,110px)">
-  <div class="wrap">
-    <div class="ksa-band">
-      <img src="../assets/img/kafd-riyadh-sand.webp" alt="KAFD architecture in Riyadh" loading="lazy" width="1000" height="866">
-      <div><span class="eyebrow">Balady-ready office</span><h2 style="margin-top:18px">Registered and known,<br><span class="soft">with one team.</span></h2>
-        <p>Your Ejar-registered, Balady-ready office in Riyadh and your brand, handled by the same contact.</p>
-        <a class="btn" href="../#prices">See office prices {ARROW}</a></div>
-    </div>
-  </div>
-</section>
-
 <section class="section sx-brief" id="brief">
   <div class="wrap sx-brief-in">
     <div class="sx-brief-copy">
-      <h2>Tell us what you want<br><span class="soft">to be known for.</span></h2>
-      <p class="lead">Three quick steps. We reply within 24 hours, and you see a scope and quote before any work starts.</p>
-      <ul class="sx-ticks">
-        <li>Work with us from Saudi Arabia, the UAE, the UK or Europe</li>
-        <li>Arabic and English, from one team</li>
-        <li>No commitment until you approve the quote</li>
-      </ul>
+      <h2>Build your brief<br><span class="soft">in under a minute.</span></h2>
+      <p class="lead">Pick what you need and answer a quick question or two. It goes straight to our team, and we reply within 24 hours.</p>
+      <div class="sx-sum" data-sum aria-live="polite">
+        <p class="sx-sum-h">Your brief so far</p>
+        <p class="sx-sum-empty" data-sum-empty>Pick a service and your brief starts here.</p>
+        <dl>
+          <div data-s="services" hidden><dt>Services</dt><dd></dd></div>
+          <div data-s="details" hidden><dt>Details</dt><dd></dd></div>
+          <div data-s="company" hidden><dt>Company</dt><dd></dd></div>
+          <div data-s="timeline" hidden><dt>Start</dt><dd></dd></div>
+          <div data-s="budget" hidden><dt>Budget</dt><dd></dd></div>
+        </dl>
+      </div>
+      <p class="sx-sum-fine">No commitment until you approve the quote. Work with us from Saudi Arabia, the UAE, the UK or Europe.</p>
     </div>
     {brief_form()}
   </div>

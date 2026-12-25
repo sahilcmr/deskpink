@@ -36,11 +36,27 @@ ICONS = {
  "send":      '<path d="M20.5 3.5L10.5 13.5"/><path d="M20.5 3.5l-6.5 17-3.5-7-7-3.5z"/>',
  "layers":    '<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
  "arrow":     '<path d="M4 12h16M14 6l6 6-6 6"/>',
+ "search":    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3l5.2 5.2"/>',
+ "megaphone": '<path d="M3.5 9.5h4l10-5v15l-10-5h-4z"/><path d="M7.5 14.5l1.5 6h3l-1.4-5"/><path d="M20.5 9.5v5"/>',
+ "flow":      '<path d="M3.5 4h6v6h-6zM14.5 14h6v6h-6zM14.5 4h6v6h-6z"/><path d="M9.5 7h5M6.5 10v7h8"/>',
+ "browser":   '<path d="M3 4.5h18v15H3z"/><path d="M3 9h18M6 6.8h.6M9 6.8h.6"/><path d="M6.5 12.5h5v4h-5zM14.5 12.5h3.5M14.5 16h3.5"/>',
+ "play":      '<path d="M3 5h18v14H3z"/><path d="M10 9l5 3-5 3z"/>',
+ "spark":     '<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3.4 3.4M14.6 14.6L18 18M18 6l-3.4 3.4M9.4 14.6L6 18"/>',
+ "chart":     '<path d="M3.5 3.5v17h17"/><path d="M7 14h3v6.5H7zM12 10h3v10.5h-3zM17 6h3v14.5h-3z"/>',
+ "ai":        '<path d="M6 6h12v12H6z"/><path d="M9.5 9.5h5v5h-5z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
  "plus":      '<path d="M12 5v14M5 12h14"/>',
 }
 
 # Small accent for each icon (a dot or a short mark), drawn filled in the accent colour when icon(..., accent=PINK).
 ACCENTS = {
+ "search":   '<circle cx="10.5" cy="10.5" r="1.8"/>',
+ "megaphone":'<circle cx="20.5" cy="6.6" r="1.3"/>',
+ "flow":     '<rect x="16.2" y="15.7" width="2.6" height="2.6"/>',
+ "browser":  '<rect x="8" y="13.6" width="2" height="1.8"/>',
+ "play":     '<circle cx="18" cy="8" r="1.2"/>',
+ "spark":    '<circle cx="12" cy="12" r="1.7"/>',
+ "chart":    '<circle cx="18.5" cy="3.4" r="1.4"/>',
+ "ai":       '<rect x="10.8" y="10.8" width="2.4" height="2.4"/>',
  "calendar": '<rect x="13.6" y="12.6" width="2.8" height="2.8"/>',
  "clock":    '<circle cx="12" cy="12" r="1.7"/>',
  "stamp":    '<circle cx="12" cy="13.25" r="1.35"/>',

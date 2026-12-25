@@ -88,7 +88,7 @@ for g in GUIDES:
 llms += f"- [{E(GLOSSARY['crumb'])}]({SITE}{GLOSSARY['path']}): {E(GLOSSARY['desc'])}\n"
 for r in REG:
     if r["kind"] == "qiwa": llms += f"- [Qiwa \"Economic Activity License\" notice]({SITE}{r['path']}): {r['desc']}\n"
-llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, Arabic and English SEO, digital marketing and Arabic-first awareness campaigns for companies in Saudi Arabia, plus film, websites, launches and branded spaces.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
+llms += f"\n## Service and prices\n- [Balady-ready office in Riyadh]({SITE}): plans, prices, setup steps, documents, contract terms, CR confirmation calculator.\n- [Business solutions]({SITE}solutions/): branding, Arabic and English SEO, digital marketing, brand video, websites, and CRM and automation software for companies in Saudi Arabia, plus launches and branded spaces.\n- [About Desk Pink]({SITE}about/): what Desk Pink does, who it is for, prices, what is not included and how the guides are sourced and corrected.\n"
 llms += f"\n## For founders abroad\n- [From abroad]({SITE}abroad/): {ABROAD['desc']}\n"
 for c in COUNTRIES:
     llms += f"- [{c['short_name']}]({SITE}abroad/{c['code']}/): {c['desc']}\n"

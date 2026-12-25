@@ -506,6 +506,57 @@ AR_SOL = {
 }
 for _k, _v in AR_SOL.items(): AR.setdefault(_k, _v)
 
+
+AR_SOL3 = {
+"A CRM": "نظام CRM",
+"A brand in Saudi Arabia has to work as well in Arabic as it does in English. Switch the lead language and watch a sample identity hold together.": "العلامة التجارية في السعودية يجب أن تنجح بالعربية كما تنجح بالإنجليزية. بدّل اللغة الرئيسية وشاهد كيف تبقى الهوية النموذجية متماسكة.",
+"A product": "منتج", "A showroom or office": "معرض أو مكتب", "AI tools": "أدوات الذكاء الاصطناعي", "AI tools and assistants": "أدوات ومساعدات الذكاء الاصطناعي",
+"Ads": "الإعلانات", "An event": "فعالية", "Arabic and English": "العربية والإنجليزية", "Arabic only": "العربية فقط", "Arabic version of our brand": "نسخة عربية من علامتنا",
+"Assistants that draft replies, sort leads and summarise calls.": "مساعدات تكتب مسودات الردود وتصنّف العملاء المحتملين وتلخّص المكالمات.",
+"Bilingual websites that read right to left and left to right, built to bring enquiries.": "مواقع ثنائية اللغة تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين، مصممة لجلب الاستفسارات.",
+"Brand and website": "الهوية والموقع", "Brand films": "أفلام العلامة التجارية", "Brand films, events and branded spaces": "أفلام العلامة والفعاليات والمساحات التي تحمل علامتك",
+"Brand films, launch videos and short videos for social media, made for Saudi audiences.": "أفلام للعلامة وفيديوهات إطلاق ومقاطع قصيرة لوسائل التواصل، مصممة للجمهور السعودي.",
+"Brand video": "فيديو العلامة التجارية", "Brand video and launches": "فيديو العلامة والإطلاق",
+"Brand, Arabic and English SEO, digital marketing, brand video and CRM software for your Saudi company, through one contact.": "الهوية، وتحسين محركات البحث بالعربية والإنجليزية، والتسويق الرقمي، وفيديو العلامة، وأنظمة CRM لشركتك في السعودية، عبر جهة اتصال واحدة.",
+"Branding, Arabic and English SEO, digital marketing, brand video, and CRM and automation software for companies in Saudi Arabia. One contact from brief to launch.": "هوية تجارية، وتحسين محركات البحث بالعربية والإنجليزية، وتسويق رقمي، وفيديو للعلامة، وأنظمة CRM وأتمتة للشركات في السعودية. جهة اتصال واحدة من الملخص إلى الإطلاق.",
+"Branding, Arabic and English SEO, digital marketing, brand video, and CRM and automation software, made for Saudi audiences. One contact, from brief to launch.": "هوية تجارية، وتحسين محركات البحث بالعربية والإنجليزية، وتسويق رقمي، وفيديو للعلامة، وأنظمة CRM وأتمتة، مصممة للجمهور السعودي. جهة اتصال واحدة، من الملخص إلى الإطلاق.",
+"Branding, SEO, digital marketing and software in Saudi Arabia": "الهوية التجارية وتحسين محركات البحث والتسويق الرقمي والبرمجيات في السعودية",
+"Brief received. Thank you.": "تم استلام ملخصك. شكراً لك.", "Build your brief": "ابنِ ملخصك", "in under a minute.": "في أقل من دقيقة.",
+"CRM set-up": "إعداد نظام CRM", "Custom CRM": "نظام CRM مخصص", "CRM, WhatsApp and sales automation": "CRM وواتساب وأتمتة المبيعات",
+"CRM, WhatsApp and sales automation, dashboards and AI tools, built around how your team works. We run Desk Pink this way: every website enquiry becomes a deal in a CRM we built, and the owner is emailed straight away.": "نظام CRM، وأتمتة واتساب والمبيعات، ولوحات بيانات وأدوات ذكاء اصطناعي، مبنية حول طريقة عمل فريقك. هكذا ندير ديسك بينك: كل استفسار من الموقع يصبح صفقة في نظام CRM بنيناه بأنفسنا، ويصل بريد إلى المسؤول فوراً.",
+"CRM, automation, dashboards and AI tools, built around how your team sells.": "نظام CRM وأتمتة ولوحات بيانات وأدوات ذكاء اصطناعي، مبنية حول طريقة بيع فريقك.",
+"CRM, set up or built for you": "نظام CRM نُعدّه أو نبنيه لك", "Can you build a CRM for our company?": "هل يمكنكم بناء نظام CRM لشركتنا؟",
+"Connected to your tools": "متصل بأدواتك", "Contacted": "تم التواصل", "Dashboards and reports": "لوحات البيانات والتقارير", "Day 2": "اليوم 2", "Day 4": "اليوم 4",
+"Deal created and assigned to sales": "أُنشئت الصفقة وأُسندت إلى المبيعات", "Deal won": "تم الفوز بالصفقة", "Details": "التفاصيل", "Do you have a website now?": "هل لديك موقع حالياً؟",
+"English first": "الإنجليزية أولاً", "English only": "الإنجليزية فقط", "Events and screens": "الفعاليات والشاشات",
+"Every enquiry answered, routed and logged without copy and paste.": "كل استفسار يُردّ عليه ويُوجَّه ويُسجَّل دون نسخ ولصق.",
+"Every project is scoped first, and you get a clear quote before any work starts. SEO, social media, campaigns and software support can run as monthly plans.": "نحدد نطاق كل مشروع أولاً، وتحصل على عرض سعر واضح قبل بدء أي عمل. ويمكن أن تعمل خدمات تحسين البحث ووسائل التواصل والحملات ودعم البرمجيات بخطط شهرية.",
+"Explainer and corporate videos": "الفيديوهات التوضيحية والمؤسسية", "Follow-up reminder set for tomorrow": "ضُبط تذكير بالمتابعة غداً", "Google": "Google",
+"How do you track leads today?": "كيف تتابع العملاء المحتملين اليوم؟", "Instagram": "إنستغرام", "Is this a new brand or a refresh?": "هل هي علامة جديدة أم تحديث؟",
+"Landing pages": "صفحات الهبوط", "Launch": "الإطلاق", "Launch videos": "فيديوهات الإطلاق", "Lead language": "اللغة الرئيسية",
+"Leads, deals and follow-ups in one place, in Arabic and English.": "العملاء المحتملون والصفقات والمتابعات في مكان واحد، بالعربية والإنجليزية.",
+"LinkedIn": "لينكدإن", "Marketing": "التسويق", "New": "جديد", "New brand": "علامة جديدة", "New enquiry from your website": "استفسار جديد من موقعك",
+"No commitment until you approve the quote. Work with us from Saudi Arabia, the UAE, the UK or Europe.": "لا التزام حتى توافق على عرض السعر. اعمل معنا من السعودية أو الإمارات أو المملكة المتحدة أو أوروبا.",
+"Not yet": "ليس بعد", "Nothing yet": "لا شيء بعد", "One identity,": "هوية واحدة،", "two languages.": "بلغتين.", "Owner emailed with the details": "أُرسلت التفاصيل بالبريد إلى المسؤول",
+"Paid ads, social media and seasonal campaigns that turn attention into enquiries.": "إعلانات مدفوعة ووسائل تواصل وحملات موسمية تحوّل الاهتمام إلى استفسارات.",
+"Pick a service and we’ll ask one quick question about it.": "اختر خدمة وسنسألك سؤالاً سريعاً عنها.", "Pick a service and your brief starts here.": "اختر خدمة ليبدأ ملخصك هنا.",
+"Pick what you need and answer a quick question or two. It goes straight to our team, and we reply within 24 hours.": "اختر ما تحتاجه وأجب عن سؤال سريع أو اثنين. يصل ملخصك مباشرة إلى فريقنا، ونردّ خلال 24 ساعة.",
+"Press the button to see one enquiry handled from start to finish.": "اضغط الزر لتشاهد معالجة استفسار من البداية إلى النهاية.", "Quote sent": "أُرسل العرض", "Refresh our brand": "تحديث علامتنا",
+"Registered in Saudi Arabia?": "شركتك مسجّلة في السعودية؟", "Reminders, quotes and next steps that happen on time.": "تذكيرات وعروض أسعار وخطوات تالية في موعدها.",
+"Rimal is a sample brand, made up for this page.": "رمال علامة نموذجية ابتكرناها لهذه الصفحة.", "SEO": "تحسين البحث", "Sales and lead automation": "أتمتة المبيعات والعملاء المحتملين",
+"Sales automation": "أتمتة المبيعات", "Sales pipeline": "مسار المبيعات", "Sales, marketing and team numbers on one screen.": "أرقام المبيعات والتسويق والفريق على شاشة واحدة.",
+"See a sample identity": "شاهد هوية نموذجية", "See how it works": "شاهد كيف يعمل", "Short videos for social media": "مقاطع قصيرة لوسائل التواصل", "Snapchat": "سناب شات", "TikTok": "تيك توك",
+"Software": "البرمجيات", "Software and automation": "البرمجيات والأتمتة", "Software that runs": "برمجيات تدير", "your sales.": "مبيعاتك.", "Software, CRM and automation": "البرمجيات وCRM والأتمتة",
+"Spreadsheets": "جداول البيانات", "Start": "موعد البدء", "Video": "الفيديو", "Watch an enquiry come in": "شاهد وصول استفسار", "Website enquiry": "استفسار من الموقع",
+"Website, forms, WhatsApp, email and accounting, working together.": "الموقع والنماذج وواتساب والبريد والمحاسبة، تعمل معاً.", "Websites and online stores": "المواقع والمتاجر الإلكترونية",
+"We’ll reply within 24 hours.": "سنردّ خلال 24 ساعة.", "What are you launching?": "ماذا ستطلق؟", "WhatsApp and email automation": "أتمتة واتساب والبريد", "WhatsApp automation": "أتمتة واتساب",
+"WhatsApp only": "واتساب فقط", "WhatsApp welcome message sent": "أُرسلت رسالة ترحيب عبر واتساب", "Where are your customers?": "أين يتواجد عملاؤك؟", "Where will the video be used?": "أين سيُستخدم الفيديو؟",
+"Which languages?": "بأي لغات؟", "Won": "تم الفوز", "Yes, Arabic and English": "نعم، بالعربية والإنجليزية", "Yes, English only": "نعم، بالإنجليزية فقط",
+"Yes. We set up an existing CRM or build one around how you sell, connect your website and WhatsApp to it, and automate follow-ups, reminders and reports.": "نعم. نُعدّ نظام CRM جاهزاً أو نبني واحداً حول طريقة بيعك، ونربط به موقعك وواتساب، ونؤتمت المتابعات والتذكيرات والتقارير.",
+"Your brief so far": "ملخصك حتى الآن", "Your project brief": "ملخص مشروعك", "Your website": "موقعك الإلكتروني",
+}
+for _k, _v in AR_SOL3.items(): AR.setdefault(_k, _v)
+
 import json as _json, os as _os
 _p = _os.path.join(_os.path.dirname(_os.path.realpath(__file__)), "i18n_ar_pages.json")
 if _os.path.exists(_p):

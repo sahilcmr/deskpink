@@ -6,7 +6,8 @@ const nodemailer = require("nodemailer");
 
 const TO = process.env.SALES_TO || "sales@deskpink.com";
 const HOST = process.env.ZOHO_SMTP_HOST || "smtp.zoho.in";
-const CHANNELS = ["whatsapp", "email", "uk", "ae", "reminder", "wa_tap"];
+const CHANNELS = ["whatsapp", "email", "uk", "ae", "reminder", "wa_tap", "brief"];
+const BRIEF_CC = process.env.BRIEF_CC || "sahil@untitledbig.co";   // copy of every business solutions brief
 const LANDING = ["uk", "ae"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -38,6 +39,7 @@ module.exports = async (req, res) => {
     ref: oneLine(b.ref), offer: oneLine(b.offer), offerUntil: oneLine(b.offerUntil),
     activityDate: oneLine(b.activityDate), due: oneLine(b.due), confirmationDue: oneLine(b.confirmationDue), suspensionAfter: oneLine(b.suspensionAfter),
     crDate: oneLine(b.crDate), remindOn: oneLine(b.remindOn), message: clip(b.message, 4000),
+    phone: oneLine(b.phone), services: clip(b.services, 800), details: clip(b.details, 800), site: oneLine(b.site_url), timeline: oneLine(b.timeline), budget: oneLine(b.budget), contact: oneLine(b.contact), notes: clip(b.notes, 2000),
     ejar: oneLine(b.ejar), balady: oneLine(b.balady), market: oneLine(b.market)
   };
   const a = b.attr && typeof b.attr === "object" ? b.attr : {};
@@ -48,11 +50,13 @@ module.exports = async (req, res) => {
     email: `Email enquiry: CR ${f.cr || "-"} · ${f.activity || "-"}`,
     uk: `UK enquiry: ${f.company || f.name || email}${f.due ? " · licence due " + fmt(f.due) : ""}`,
     ae: `UAE enquiry: ${f.company || f.name || email}${f.due ? " · licence due " + fmt(f.due) : ""}`,
+    brief: `Project brief: ${f.company || f.name || email} · ${oneLine(f.services).slice(0, 90)}`,
     reminder: `Reminder request: ${email} · CR confirmation due ${fmt(f.due) || f.due}`
   }[channel] + (f.ref ? ` [${f.ref}]` : "");
 
   const rows = [
     ["Channel", channel], ["Email", email], ["Name", f.name], ["Company", f.company], ["CR or MISA number", f.cr], ["Activity", f.activity],
+    ...(channel === "brief" ? [["Mobile", f.phone], ["Best way to reach them", f.contact], ["Services", f.services], ["Details", f.details], ["Website", f.site], ["Start", f.timeline], ["Budget", f.budget], ["Notes", f.notes]] : []),
     ["Package", f.pkg], ["Documents ready", f.docs], ["Ejar lease in company name", f.ejar], ["Balady licence", f.balady], ["Activity added to CR", fmt(f.activityDate)], ["Activity licence deadline", channel !== "reminder" ? fmt(f.due) : ""],
     ["Annual confirmation due", fmt(f.confirmationDue)], ["Suspension risk after", fmt(f.suspensionAfter)],
     ["CR registration date", fmt(f.crDate)], ["Confirmation due", channel === "reminder" ? fmt(f.due) : ""], ["Send reminder on", fmt(f.remindOn)],
@@ -66,7 +70,7 @@ module.exports = async (req, res) => {
 
   const tx = nodemailer.createTransport({ host: HOST, port: 465, secure: true, auth: { user, pass } });
   try {
-    await tx.sendMail({ from: `"Desk Pink website" <${user}>`, to: TO, replyTo: EMAIL_RE.test(email) ? email : undefined, subject, text });
+    await tx.sendMail({ from: `"Desk Pink website" <${user}>`, to: TO, cc: channel === "brief" ? BRIEF_CC : undefined, replyTo: EMAIL_RE.test(email) ? email : undefined, subject, text });
   } catch (e) {
     console.error("enquiry: send to sales failed", e && e.message);
     return res.status(502).json({ ok: false, error: "send" });
@@ -80,6 +84,11 @@ module.exports = async (req, res) => {
       body = `Hello${f.name ? " " + f.name : ""},\n\nThanks for your enquiry. We'll reply with a quote within 24 hours.\n`
         + (f.due ? `\nYour dates (estimates):\n- Activity licence deadline: ${fmt(f.due)}\n- Annual CR confirmation due: ${fmt(f.confirmationDue)}\n- Suspension risk after: ${fmt(f.suspensionAfter)}\n` : "")
         + offerLine + `\nTo move faster, reply with your CR or MISA number and your activity.\n`;
+    } else if (channel === "brief") {
+      const ar = f.language === "ar";
+      subj = ar ? "استلمنا ملخص مشروعك" : "We've received your project brief";
+      body = ar ? `مرحباً${f.name ? " " + f.name : ""}،\n\nشكراً على ملخصك. سنتواصل معك خلال 24 ساعة.\n\nالخدمات: ${f.services}\n${f.timeline ? "موعد البدء: " + f.timeline + "\n" : ""}`
+        : `Hello${f.name ? " " + f.name : ""},\n\nThanks for your brief. We'll get back to you within 24 hours.\n\nServices: ${f.services}\n${f.details ? "Details: " + f.details + "\n" : ""}${f.timeline ? "Start: " + f.timeline + "\n" : ""}`;
     } else if (channel === "reminder") {
       subj = "Your CR confirmation reminder is set";
       body = `Hello,\n\nWe'll email you a reminder before your CR confirmation is due on ${fmt(f.due)}.\n` + offerLine;

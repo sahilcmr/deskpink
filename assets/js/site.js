@@ -34,7 +34,7 @@
     bHello: "السلام عليكم ديسك بينك، هذا ملخص مشروعي.", bServices: "الخدمات", bCompany: "الشركة", bStart: "موعد البدء", bBudget: "الميزانية", bNotes: "ملاحظات",
     lPhone: "الجوال", pBad: "أضف رقم جوالك مع رمز الدولة.",
     bName: "الاسم", bEmail: "البريد الإلكتروني", bPhone: "الجوال", bReach: "أفضل طريقة للتواصل معي", bWa: "واتساب",
-    bDoneH: "تم استلام ملخصك. شكراً لك.", bDoneP: c => `سنتواصل معك عبر ${c} خلال 24 ساعة.`, bChat: "تحدث معنا على واتساب الآن",
+    bDoneH: "تم استلام ملخصك. شكراً لك.", bDoneP: c => `سنتواصل معك عبر ${c} خلال 24 ساعة.`, bChat: "تحدث معنا على واتساب الآن", bSite: "الموقع", bReadyH: "ملخصك جاهز على واتساب.", bReadyP: "لم نتمكن من إرساله من هنا. اضغط إرسال في واتساب أو أرسله بالبريد.", bAgain: "شاهدها مرة أخرى",
     future: "هذا التاريخ في المستقبل. أضف تاريخ تسجيل سجلك التجاري.", dueToday: "مستحق اليوم",
     days: n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? `${fmtN(n)} أيام` : `${fmtN(n)} يوماً`,
     dayWord: n => n === 1 ? "يوم" : n === 2 ? "يومان" : n <= 10 ? "أيام" : "يوماً", capSuffix: "حتى تأكيد سجلك التجاري",
@@ -89,7 +89,7 @@
     bHello: "Hello Desk Pink, here's my project brief.", bServices: "Services", bCompany: "Company", bStart: "Start", bBudget: "Budget", bNotes: "Notes",
     lPhone: "Mobile", pBad: "Add your mobile number with the country code.",
     bName: "Name", bEmail: "Email", bPhone: "Mobile", bReach: "Best way to reach me", bWa: "WhatsApp",
-    bDoneH: "Brief received. Thank you.", bDoneP: c => `We’ll contact you by ${c.toLowerCase()} within 24 hours.`, bChat: "Chat on WhatsApp now",
+    bDoneH: "Brief received. Thank you.", bDoneP: c => `We’ll contact you by ${c === "WhatsApp" ? c : c.toLowerCase()} within 24 hours.`, bChat: "Chat on WhatsApp now", bSite: "Website", bReadyH: "Your brief is ready on WhatsApp.", bReadyP: "We couldn’t send it from here. Press send in WhatsApp, or email it instead.", bAgain: "Watch again",
     future: "That date is in the future. Add the date your CR was registered.", dueToday: "Due today",
     days: n => `${fmtN(n)} days`, dayWord: n => n === 1 ? "day" : "days", capSuffix: "until your CR confirmation",
     lastDue: (p, q) => `Your last due date was ${p}. If you haven't confirmed it yet, do it before ${q}.`,
@@ -184,9 +184,12 @@
   const offerOn = () => offerLive() && ls.get("dp_offer_on") === "1";
   const offerUntil = () => new Date(OFFER_EXP).toLocaleDateString(AR ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
   const LEAD = C.leadEndpoint || "/api/enquiry";
-  const sendLead = data => fetch(LEAD, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+  const postLead = (url, data) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
       body: JSON.stringify(Object.assign({ page: location.pathname, language: AR ? "ar" : "en", region: REGION_NAME, ref: REF, offer: offerOn() ? REF : "", offerUntil: offerOn() ? offerUntil() : "", attr: ATTR }, data)) })
     .then(r => r.ok).catch(() => false);
+  const sendLead = data => postLead(LEAD, data);
+  /* Email copy of a lead (sales@ and, for briefs, the agency copy), through the site's own /api/enquiry */
+  const mailLead = data => LEAD === "/api/enquiry" ? Promise.resolve(false) : postLead("/api/enquiry", data);
   /* Where the visitor came from (UTM tags), kept for this visit and added to the WhatsApp message */
   /* Visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude and others) are tagged too */
   const AI_REF = [["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/], ["perplexity", /(^|\.)perplexity\.ai$/], ["gemini", /(^|\.)(gemini\.google\.com|bard\.google\.com)$/],
@@ -574,31 +577,63 @@
     next.addEventListener("click", () => go(step + 1));
     prev.addEventListener("click", () => go(step - 1));
     brief.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && step < N) { e.preventDefault(); go(step + 1); } });
+    /* Smarter brief: one quick question per picked service, and a live summary beside the form */
+    const fus = $$(".bfu", brief), bhint = $("[data-bhint]", brief), sum = $("[data-sum]");
+    const details = () => fus.filter(f => !f.hidden).map(f => {
+      const v = $$(".bopt.on", f).map(x => x.dataset.v);
+      return v.length ? `${$("[data-fu-l]", f).textContent}: ${v.join(AR ? "، " : ", ")}` : "";
+    }).filter(Boolean);
+    const paintSum = () => {
+      if (!sum) return;
+      const put = (k, v) => { const row = $(`[data-s="${k}"]`, sum); if (!row) return; row.hidden = !v; $("dd", row).textContent = v || ""; };
+      put("services", state.need.join(AR ? "، " : ", "));
+      put("details", details().join(AR ? "؛ " : "; "));
+      put("company", val("company"));
+      put("timeline", seg("timeline"));
+      put("budget", brief.elements.budget && brief.elements.budget.selectedIndex > 0 ? val("budget") : "");
+      $("[data-sum-empty]", sum).hidden = !!(state.need.length || val("company"));
+    };
+    const syncFu = () => {
+      const keys = new Set($$("[data-need][data-key]").filter(c => state.need.includes(c.dataset.need)).map(c => c.dataset.key));
+      fus.forEach(f => { f.hidden = !keys.has(f.dataset.for); });
+      if (bhint) bhint.hidden = keys.size > 0;
+      paintSum();
+    };
+    document.addEventListener("dp:need", syncFu);
+    $$("[data-fu]", brief).forEach(g => $$("button", g).forEach(b => b.addEventListener("click", () => {
+      const multi = g.dataset.multi === "1";
+      $$("button", g).forEach(x => {
+        const on = x === b ? (multi ? !x.classList.contains("on") : true) : (multi && x.classList.contains("on"));
+        x.classList.toggle("on", on); x.setAttribute("aria-pressed", on);
+      });
+      paintSum();
+    })));
+    brief.addEventListener("input", paintSum);
+    brief.addEventListener("change", paintSum);
+    brief.addEventListener("click", () => setTimeout(paintSum, 0));
     brief.addEventListener("submit", async e => {
       e.preventDefault();
       if (!okStep(3)) { $('[data-err="3"]', brief).classList.add("show"); return; }
-      const d = { services: state.need.join(", "), company: val("company"), timeline: seg("timeline"), budget: val("budget"), notes: val("notes"),
+      const det = details();
+      const d = { services: state.need.join(", "), details: det.join("; "), company: val("company"), site_url: val("url"), timeline: seg("timeline"), budget: val("budget"), notes: val("notes"),
                   name: val("name"), email: val("email"), phone: phoneOf(brief).value, contact: seg("contact") || T.bWa };
-      const text = [T.bHello, "", `${T.bServices}: ${d.services}`, `${T.bCompany}: ${d.company}`, `${T.bStart}: ${d.timeline}`, `${T.bBudget}: ${d.budget}`]
+      const text = [T.bHello, "", `${T.bServices}: ${d.services}`].concat(det).concat([`${T.bCompany}: ${d.company}`])
+        .concat(d.site_url ? [`${T.bSite}: ${d.site_url}`] : []).concat([`${T.bStart}: ${d.timeline}`, `${T.bBudget}: ${d.budget}`])
         .concat(d.notes ? [`${T.bNotes}: ${d.notes}`] : [])
         .concat(["", `${T.bName}: ${d.name}`, `${T.bEmail}: ${d.email}`, `${T.bPhone}: ${d.phone}`, `${T.bReach}: ${d.contact}`]).concat(trailer()).join("\n");
-      track("generate_lead", { form_id: "brief", method: C.formEndpoint ? "form" : "whatsapp", services: d.services, timeline: d.timeline, budget: d.budget });
       const wa = waUrl(text);
       $$("[data-wa]", brief).forEach(a => a.href = wa);
       $$("[data-mail]", brief).forEach(a => { a.href = mailUrl(text); a.hidden = false; });
-      if (!C.formEndpoint) { window.open(wa, "_blank", "noopener"); brief.classList.add("sent"); return; }
-      let saved = false;
-      try {
-        const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ form: "Business solutions brief", language: AR ? "ar" : "en", region: REGION_NAME, ...d, message: text }) });
-        saved = r.ok;
-      } catch (err) {}
-      if (saved) {
-        $("[data-done-h]", brief).textContent = T.bDoneH;
-        $("[data-done-p]", brief).textContent = T.bDoneP(d.contact);
-        $("[data-wa]", brief).textContent = T.bChat;
-        $$("[data-mail]", brief).forEach(a => a.hidden = true);
-      }
+      send.disabled = true; send.setAttribute("aria-busy", "true");
+      const lead = Object.assign({ channel: "brief", message: text }, d);
+      const [crmOk, mailOk] = await Promise.all([sendLead(lead), mailLead(lead)]);
+      send.disabled = false; send.removeAttribute("aria-busy");
+      const ok = crmOk || mailOk;
+      track("generate_lead", { form_id: "brief", method: ok ? "form" : "whatsapp_fallback", services: d.services, timeline: d.timeline, budget: d.budget });
+      $("[data-done-h]", brief).textContent = ok ? T.bDoneH : T.bReadyH;
+      $("[data-done-p]", brief).textContent = ok ? T.bDoneP(d.contact) : T.bReadyP;
+      $("[data-wa]", brief).textContent = ok ? T.bChat : (AR ? "افتح واتساب" : "Open WhatsApp");
+      $$("[data-mail]", brief).forEach(a => a.hidden = ok);
       brief.classList.add("sent");
     });
     $(".edit", brief).addEventListener("click", () => { brief.classList.remove("sent"); show(1); });
@@ -1033,6 +1068,45 @@
     document.addEventListener("dp:need", paint);
     const bf = $("[data-brief]");
     if (bf && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { briefOn = e.isIntersecting; paint(); }), { rootMargin: "0px 0px -20% 0px" }).observe(bf);
+  }
+
+  /* 27. Business solutions: the sample identity, English-first or Arabic-first */
+  const bento = $("[data-bento]");
+  if (bento) {
+    const btns = $$("[data-lead-btn]");
+    const setLead = (l, anim) => {
+      const apply = () => { bento.dataset.lead = l; btns.forEach(b => b.setAttribute("aria-checked", String(b.dataset.leadBtn === l))); };
+      if (anim && !reduce && document.startViewTransition) document.startViewTransition(apply); else apply();
+    };
+    btns.forEach(b => b.addEventListener("click", () => setLead(b.dataset.leadBtn, true)));
+    if (AR) setLead("ar", false);
+  }
+  /* 28. Business solutions: one enquiry handled from start to finish in a sample CRM (plays once in view, again on request) */
+  const crm = $("[data-crm]");
+  if (crm) {
+    const deal = $("[data-deal]", crm), tag = $("[data-deal-tag]", crm), run = $("[data-crm-run]", crm);
+    const lines = $$("[data-l]", crm), hint = $("[data-log-hint]", crm), cols = $$(".col p", crm).map(p => p.textContent);
+    const nap = ms => new Promise(r => setTimeout(r, ms));
+    const at = c => { deal.style.setProperty("--col", c); tag.textContent = cols[c]; deal.classList.toggle("won", c === cols.length - 1); };
+    let busy = false;
+    const play = async () => {
+      if (busy) return; busy = true; run.disabled = true;
+      hint.hidden = true;
+      if (reduce) { lines.forEach(l => { l.hidden = false; }); deal.classList.add("in"); at(cols.length - 1); }
+      else {
+        lines.forEach(l => { l.hidden = true; }); deal.classList.remove("in"); at(0);
+        await nap(250); deal.classList.add("in");
+        const moves = { 3: 1, 5: 2, 6: 3 };
+        for (let i = 0; i < lines.length; i++) { await nap(i ? 600 : 350); lines[i].hidden = false; if (moves[i] != null) at(moves[i]); }
+      }
+      run.textContent = T.bAgain; run.disabled = false; busy = false;
+    };
+    crm.dataset.ready = "1";
+    run.addEventListener("click", play);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.55 });
+      io.observe(crm);
+    }
   }
 
   live(); onScroll();
